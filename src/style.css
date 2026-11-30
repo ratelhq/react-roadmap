@@ -463,8 +463,55 @@ html[dir="rtl"] .mob-r .sw.m.sw-lang{padding:3px 3px 3px 9px}
 
 /* ---------- v17: sticky mobile top bar ---------- */
 @media (max-width:720px){
-  .mob-top{position:sticky;top:0;z-index:40;background:var(--canvas);transition:box-shadow .2s}
+  .mob-top{display:block;position:sticky;top:0;z-index:40;background:var(--canvas);transition:box-shadow .2s}
   .mob-top.scrolled{box-shadow:0 1px 0 var(--line)}
   .mob-top .mob-progress i{border-radius:0 2px 2px 0}
   html[dir="rtl"] .mob-top .mob-progress i{margin-left:auto;border-radius:2px 0 0 2px}
 }
+
+/* fix: mobile header wrapper must not be a grid item on wide screens */
+.mob-top{display:none}
+@media (max-width:720px){.mob-top{display:block}}
+/* ===== selected lesson: motion + accent ===== */
+.selmark{display:none}
+.lrow:focus-visible,.acc-h:focus-visible{outline:2px solid var(--blue-deep)}
+/* smooth expand of the detail */
+.open{display:grid;grid-template-rows:1fr;animation:openGrow .42s cubic-bezier(.22,1,.36,1)}
+.open-clip{min-height:0;overflow:hidden;animation:openFade .42s ease both}
+@keyframes openGrow{from{grid-template-rows:0fr}to{grid-template-rows:1fr}}
+@keyframes openFade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* node: spring fill when selected */
+.step.sel:not(.isdone) .node svg{animation:nodePop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nodePop{0%{transform:scale(.4) rotate(-90deg);opacity:.3}100%{transform:none;opacity:1}}
+.step.sel .ltitle{color:var(--blue-ink);transition:color .25s}
+.ltitle{transition:color .25s}
+/* title underline draws in, left to right (no background on the row) */
+.step.sel .ltitle bdi,.step.sel .ltitle .bidi{background:none}
+.ltitle{position:relative}
+@media (max-width:720px){
+}
+/* OPTION 2: focus. The others step back, the selected one slides in a blue clover */
+.lrow{transition:opacity .3s ease}
+.path:has(.step.sel) .step:not(.sel) .lrow{opacity:.5}
+.path:has(.step.sel) .step:not(.sel) .lrow:hover{opacity:.9}
+.step.sel .ltitle .num{color:var(--blue-deep);font-size:16px;font-weight:700;animation:numIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes numIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.step.sel .chk:not(.on){color:var(--blue-deep)}
+.step.sel .lrow{animation:rowNudge .4s cubic-bezier(.22,1,.36,1)}
+@keyframes rowNudge{from{transform:translateX(0)}40%{transform:translateX(5px)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){
+.open,.open-clip,.step.sel .node svg,.step.sel .lrow,.step.sel .ltitle .num,.x{animation:none!important}
+.lrow,.ltitle{transition:none!important}
+}
+
+/* timeline nodes and line: same as the Class Organizer help sidebar (plain gray line, small gray clover, larger filled blue clover with a soft glow) */
+:root{--nd-done:#8e99a8;--nd-sel:#7cb7ec;--nd-off:#dfdfdf;--nd-line:#e4e4e7;--nd-glow:rgba(124,183,236,.55)}
+[data-theme="dark"]{--nd-done:#7d8794;--nd-sel:#7cb7ec;--nd-off:#3a3f46;--nd-line:#2c3138;--nd-glow:rgba(124,183,236,.4)}
+.path::before{background:var(--nd-line)}
+.step:not(.isdone) .node svg{width:12.2px;height:12.2px;fill:var(--nd-off);opacity:1}
+.clv-cut{display:none}
+/* finished: same small clover, neutral blue-gray, with a small check; no green */
+.step.isdone .node svg{width:12.2px;height:12.2px;fill:var(--nd-done)}
+.step.isdone .clv-tick{stroke:#fff;stroke-width:12}
+.step.isdone.sel .node svg{width:20px;height:20px;fill:var(--nd-sel);filter:drop-shadow(0 0 4px var(--nd-glow))}
+.step.sel:not(.isdone) .node svg{width:20px;height:20px;fill:var(--nd-sel);filter:drop-shadow(0 0 4px var(--nd-glow))}

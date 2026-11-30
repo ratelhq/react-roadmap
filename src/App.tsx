@@ -442,7 +442,7 @@ export default function App() {
 
           <div className="path" id="path">
             {eps.map((e) => {
-              const isDone = done.has(e.episode)
+                            const isDone = done.has(e.episode)
               const isCur = e.episode === current
               const isOpen = shown === e.episode
               const code = CODE[e.episode]
@@ -498,7 +498,7 @@ export default function App() {
                 })
               return (
                 <div key={e.episode} style={{ display: 'contents' }}>
-                  <div className="step">
+                  <div className={'step' + (isOpen ? ' sel' : '') + (isDone ? ' isdone' : '')}>
                     <span className="node">
                       <span className="mask">
                         {isDone ? (
@@ -516,6 +516,7 @@ export default function App() {
                     </span>
                     <div
                       className="lrow"
+                      aria-current={isOpen ? 'true' : undefined}
                       onClick={() => setOpenEp(isOpen ? -1 : e.episode)}
                       role="button"
                       tabIndex={0}
@@ -542,6 +543,7 @@ export default function App() {
                         <div className="ltitle">
                           <span className="num">{String(e.episode).padStart(2, '0')}</span>
                           <Bidi text={e.title} />
+                          {isOpen && <span className="selmark">{t('statusSel')}</span>}
                         </div>
                         <div className="lsum"><Bidi text={oneLine(e.summary)} /></div>
                         <div className="mmeta">
@@ -557,7 +559,8 @@ export default function App() {
                   </div>
                   {isOpen && (
                     <div className="open">
-                      <div className="open-grid">
+                      <div className="open-clip">
+                        <div className="open-grid">
                         <div>
                           <p className="lsum" style={{ whiteSpace: 'normal', margin: '0 0 12px' }}>
                             <Bidi text={e.summary} />
@@ -617,6 +620,7 @@ export default function App() {
                           <CheckIcon />
                           {isDone ? t('markUndone') : t('markDone')}
                         </button>
+                      </div>
                       </div>
                     </div>
                   )}
