@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 42,
-    "totalDurationSeconds": 17079,
+    "episodeCount": 43,
+    "totalDurationSeconds": 17914,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -49,7 +49,7 @@
       "name": "State",
       "episodeRange": [
         33,
-        42
+        43
       ]
     }
   ],
@@ -1657,6 +1657,52 @@
         "Added the paid counter to Stats"
       ],
       "note": "Auto-translation dropped several identifiers; filter semantics are as demonstrated. This ends the filters arc."
+    },
+    {
+      "episode": 43,
+      "title": "Combine Course Filters",
+      "section": "State",
+      "videoId": "0l34u8su4MY",
+      "url": "https://www.youtube.com/watch?v=0l34u8su4MY",
+      "duration": "13:55",
+      "summary": "Merging the three separate filters (search text, free/paid select, special checkbox) into one filteredCourses list. Instead of searching for matches, each condition throws out the courses you do not want with return false, and whatever remains is shown. He also covers whether to keep filters separate or combine them, and a mistake with the search condition fixed by negating it with !.",
+      "topics": [
+        {
+          "title": "Separate or combined filters",
+          "detail": "There is no right or wrong: it depends on your logic. Separate filters are easier to test case by case; with very complex logic, merging everything at once can let a case slip by unnoticed. Here the three filters (search text, free/paid, special only) get merged into one."
+        },
+        {
+          "title": "One filteredCourses variable",
+          "detail": "A new filteredCourses variable runs .filter() on the main courses data, and the old separate filtered lists are no longer used. First he logs each course to the console and returns true, so every course stays. Then he passes filteredCourses to both the Stats component and the courses list on the page."
+        },
+        {
+          "title": "Early return: remove what you do not want",
+          "detail": "Instead of looking for the courses that match, the callback reverses the logic: if a course fails a condition, return false and it is removed. Whatever is left at the end is the data you need. The callback ends with return true for every course that survives."
+        },
+        {
+          "title": "Search condition and the ! fix",
+          "detail": "Checking whether the lowercased title includes the search text and returning false removes the matching courses, the opposite of what is wanted (typing 'tm' removes the HTML course). Negating the condition with ! fixes it: return false when the title does not include the search text. Typing 'it' then leaves only Git and GitHub."
+        },
+        {
+          "title": "Free/paid and special conditions",
+          "detail": "Each filter removes a course only when two things are true. Free selected and the price is not zero: remove. Paid selected and the price equals zero: remove. Special only checked and the course is not special (isSpecial is false): remove. The free option shows three courses, two of them special."
+        },
+        {
+          "title": "All filters together",
+          "detail": "He tests the filters combined: free or paid, plus special only, plus a search letter all work on the same list at once. His closing advice: when you are stuck finding what to show, throw out what you do not want first and work with what is left."
+        }
+      ],
+      "instructorExamples": [
+        "Typing 'it' in the search box: only Git and GitHub remain.",
+        "Selecting 'free': three courses remain, and two of them (Command Line and React) are special.",
+        "Using the first (wrong) condition without !: typing 'tm' removes the HTML course instead of keeping it."
+      ],
+      "projectSteps": [
+        "Created filteredCourses with .filter() on the main courses data and passed it to Stats and the course list",
+        "Rewrote the search, free/paid and special conditions as early return false checks",
+        "Fixed the search condition by negating it with !"
+      ],
+      "note": "Built from the original Arabic transcript of the video; variable names are as spoken, so exact spelling on screen may differ slightly."
     }
   ]
 }
