@@ -1,0 +1,207 @@
+{
+  "11": {
+    "title": "أساسيات Props",
+    "summary": "أساسيات props: البيانات التي يرسلها الـ component الأب إلى الـ component الابن. يعطي كل بطاقة من بطاقات CourseCard الأربع بياناتها الخاصة (title وlessons وprice)، ويُظهر وصول الـ props object إلى الابن، والفرق بين string وnumber (علامات الاقتباس مقابل الأقواس المعقوفة) باختباره بـ typeof.",
+    "topics": [
+      { "title": "ما هي props", "detail": "الـ props (اختصار properties) هي البيانات التي يرسلها الـ component الأب إلى الـ component الابن، فيستقبلها ويعالجها ويعرضها. هنا: App هو الأب وCourseCard هو الابن." },
+      { "title": "إرسال props", "detail": "الـ attributes على وسم JSX (مثل title=\"HTML\") يجمعها React في object واحد ويمرّرها إلى دالة الـ component كمعامل (parameter). ويمكن تسمية المعامل بأي اسم (props أو courseDetails ...)." },
+      { "title": "فحص props", "detail": "استخدم console.log على المعامل لرؤية الـ object المجمّع في console المتصفح." },
+      { "title": "النصوص مقابل الأرقام", "detail": "title=\"HTML\" يرسل string؛ أما lessons={60} (بأقواس معقوفة) فيرسل number يمكن ضربه لاحقًا. وقد تُحقق من ذلك مباشرة بـ typeof: القيمة بين علامتي اقتباس 'string' والقيمة بين الأقواس 'number'." }
+    ],
+    "instructorExamples": [
+      "أربع بطاقات كورسات: HTML (30 درسًا، 15 جنيهًا)، وCSS (60 درسًا، 35 جنيهًا)، وJS (80 درسًا، 50 جنيهًا)، وReact (70 درسًا، 40 جنيهًا).",
+      "اختبار typeof يثبت الفرق بين lessons=\"30\" وlessons={30}."
+    ],
+    "projectSteps": [
+      "استبدال الـ course object المكتوب يدويًا بعرض يعتمد على props",
+      "إعطاء كل بطاقة من بطاقات CourseCard الأربع title وlessons وprice خاصة بها",
+      "طباعة الـ props object في console لمشاهدة وصوله"
+    ]
+  },
+  "12": {
+    "title": "بناء صفحة وتنظيم المكونات",
+    "summary": "بناء تخطيط صفحة حقيقي مع التدرّب على الـ components: مجلد components/layout يضم Header وFooter، وcomponent باسم Navbar داخل Header، وملفات CSS لكل component، ولماذا تتفوق الـ CSS الخاصة بكل component على وضع كل شيء في التنسيقات العامة (global styles).",
+    "topics": [
+      { "title": "تنظيم الـ layout", "detail": "مع نمو الموقع، اجمع أجزاء التخطيط (header وfooter وsidebar) في components/layout/. ويرجع Header.jsx عنصر header فيه div للشعار ('Elzero Web School') وروابط التنقل (Home وCourses وAbout)؛ أما Footer.jsx فيحتوي فقرة واحدة لحقوق النشر." },
+      { "title": "Prettier أثناء العمل", "detail": "إضافة التنسيق من الدرس 3 تعيد ترتيب إزاحة الملف كله عند الحفظ (يفضّل إزاحة 2 مسافات؛ ويمكن تعديلها من الإعدادات)." },
+      { "title": "الاستيراد والتركيب في App", "detail": "استورد Header/Footer في App.jsx، وضع Header فوق الكورسات وFooter تحتها، داخل الـ Fragment." },
+      { "title": "CSS خاصة بالـ component", "detail": "يحصل Header على ملف header.css خاص به يستورده الـ component نفسه. والسبب: بعض الصفحات (مثل صفحات التقارير) لا تحتوي header، فالـ CSS العامة ستحمّل selectors غير مستخدمة هناك؛ أما حصر التنسيق فيجعله يُحمَّل حيث يُستخدم الـ component فقط." },
+      { "title": "component داخل component", "detail": "يُستخرج بلوك الـ nav إلى Navbar.jsx ويُعرض داخل Header — تدرّب على التركيب المتداخل (nested composition). والعناصر nav/ul/li عناصر HTML عادية لا علاقة لها بـ React نفسه." },
+      { "title": "مرحلة التنسيق", "detail": "تنسيق CSS تم خارج التسجيل: خلفية وألوان الـ header، وتنسيق قائمة الـ navbar، وإعادة ضبط margin لـ body وfont-family في index.css. شكلي بحت ولا قيمة تعليمية فيه لـ React — يمكن تخطيه." }
+    ],
+    "instructorExamples": [
+      "Header فيه شعار 'Elzero Web School' وروابط Home / Courses / About.",
+      "استخراج الـ nav إلى Navbar ومشاهدة الصفحة تبقى كما هي بعد إعادة الهيكلة (refactor)."
+    ],
+    "projectSteps": [
+      "إنشاء components/layout/ مع Header.jsx وFooter.jsx",
+      "استخراج Navbar.jsx وتضمينه داخل Header",
+      "إضافة header.css يستورده component الـ Header",
+      "تمريرة CSS أساسية: header وnavbar وإعادة ضبط body وfooter وبطاقات الكورسات"
+    ]
+  },
+  "13": {
+    "title": "إنشاء التصميم ومناقشته",
+    "summary": "فيديو مراجعة وتصميم فقط: لا يوجد React جديد. يعرض تمريرة التنسيق التي أنجزها خارج التسجيل (شبكة كورسات بـ display:grid بواقع 3 في الصف، وكورسات تجريبية أكثر، وروابط navbar تنتقل إلى #courses، وfooter بسنة ديناميكية عبر JavaScript، وظل box-shadow عند hover على البطاقة)، ويشرح في أي ملف CSS ينتمي كل تنسيق.",
+    "topics": [
+      { "title": "أين يوضع كل تنسيق", "detail": "التنسيقات الخاصة بما يوجد في الصفحة الرئيسية فقط (الـ div المغلِّف للكورسات) تذهب إلى App.css؛ وعنصر main المستخدم كحاوية في كل الصفحات يذهب إلى index.css؛ وbody والقواعد العامة الأخرى تذهب أيضًا إلى index.css. أما ملفات كل component (header.css وfooter.css وتنسيقات CourseCard) فتبقى مع components الخاصة بها." },
+      { "title": "هيكل الصفحة المضاف", "detail": "عنصر main يغلّف محتوى الصفحة تحت الـ header؛ وdiv الكورسات يأخذ class باسم 'courses' وid باسم 'courses' لتنتقل إليه روابط الـ navbar عبر anchor." },
+      { "title": "تفاصيل الـ footer", "detail": "تعبير JavaScript داخل JSX يطبع السنة الحالية بجوار 'All rights reserved'. وعن inline مقابل block: عنصر strong (inline) يقف بجوار النص، وp (block) ينتقل إلى سطر جديد — وقد ظهر ذلك مباشرة عندما غيّر حذف فقرة التخطيط." },
+      { "title": "تنسيق البطاقة", "detail": "class على بطاقة الكورس مع CSS تتضمن box-shadow عند hover. وكل أكواد الدرس موجودة على منصة Elzero." }
+    ],
+    "instructorExamples": [
+      "الضغط على رابط Courses في الـ navbar للانتقال إلى #courses (يظهر فقط في الصفحات الطويلة).",
+      "حذف فقرة في الـ footer ومشاهدة تغيّر التخطيط بسبب سلوك inline مقابل block."
+    ],
+    "projectSteps": [
+      "أربعة كورسات تجريبية فأكثر ببيانات حقيقية داخل CSS grid بواقع 3 في الصف",
+      "روابط navbar وfooter بسنة ديناميكية وظلال hover للبطاقات",
+      "تكليف: أعد تنفيذ هذا التخطيط بنفسك واجعله أجمل؛ ولا بأس باستخدام AI للـ CSS الشكلية"
+    ]
+  },
+  "14": {
+    "title": "Destructuring لـ Object Props",
+    "summary": "عمل destructuring للـ props object: تفكيك الـ props object الوارد إلى متغيرات مستقلة، سواء داخل جسم الدالة أو مباشرة في قائمة المعاملات، وإعادة تسمية مفتاح بعد التفكيك، ولماذا لا يهم الترتيب (المهم الأسماء).",
+    "topics": [
+      { "title": "Destructuring لـ props", "detail": "const { title, lessons, price } = props يحوّل الـ object الوارد إلى متغيرات مستقلة؛ ثم تستخدم الأسماء المجردة في JSX بدل props.title." },
+      { "title": "Destructuring في قائمة المعاملات", "detail": "function CourseCard({ title, lessons, price }) تؤدي الاستخراج نفسه في توقيع الدالة؛ وما زال React يرسل object واحدًا — أنت تفكّه ولا تستقبل ثلاث قيم منفصلة." },
+      { "title": "إعادة تسمية المفاتيح", "detail": "{ title: courseName } يعيد التسمية أثناء الـ destructuring، وهو مفيد حين قد يسبب الاسم الوارد لبسًا أو تعارضًا." },
+      { "title": "الترتيب غير مهم", "detail": "الـ destructuring يطابق باسم المفتاح، فكتابة price قبل title لا تغيّر شيئًا." }
+    ],
+    "instructorExamples": [
+      "تعطيل استخدامات props.* بعد التحويل إلى المتغيرات المفككة والتأكد من أن الصفحة ما زالت تعرض 30 و15 و35.",
+      "إعادة تسمية title إلى courseInfo أثناء الـ destructuring واستخدام الاسم الجديد في الـ markup."
+    ],
+    "projectSteps": [
+      "إعادة هيكلة CourseCard لتفكيك props، ثم نقل الـ destructuring إلى قائمة المعاملات"
+    ]
+  },
+  "15": {
+    "title": "القيم الافتراضية لـ Props",
+    "summary": "القيم الافتراضية للـ props: ماذا يحدث عندما لا تُرسل prop (تكون undefined)، وضبط قيم بديلة (fallbacks) في الـ destructuring، والفرق الجوهري بين prop مفقودة وقيمة فارغة أُرسلت صراحةً.",
+    "topics": [
+      { "title": "الـ props المفقودة قيمتها undefined", "detail": "إضافة بطاقة كورس جديدة بلا أي attributes ترسل object فارغًا؛ وكل قراءة تطبع undefined (ظهرت ست مرات في console). هذا سلوك دوال JavaScript العادي وليس سحرًا في React — دليل آخر على أن إتقان JS يفيد في React." },
+      { "title": "القيم الافتراضية في destructuring", "detail": "{ title = 'Course Name', lessons = 0, price = 0 }: الـ prop المفقودة ترجع إلى قيمتها الافتراضية؛ والـ prop المرسلة تفوز دائمًا أيًّا كان نوعها." },
+      { "title": "مفقودة مقابل فارغة صراحةً", "detail": "إرسال price بقيمة فارغة (مثل string فارغ) ليس مثل إغفالها: القيمة الفارغة توضع كما هي (فلا يُعرض شيء)، أما المفتاح المُغفَل فهو undefined ويفعّل القيمة الافتراضية. وقد عُرض ذلك ببطاقتين: 'Unit Test' (lessons 10 بلا price ← تطبع القيمة الافتراضية 0) مقابل بطاقة أُعطيت price فارغة (تُعرض فارغة)." },
+      { "title": "الجمع بين إعادة التسمية والقيمة الافتراضية", "detail": "{ title: courseName = '...' } يعيد التسمية ويضبط قيمة بديلة في خطوة واحدة؛ وعلامة = تأتي ببساطة بعد الاسم الجديد." }
+    ],
+    "instructorExamples": [
+      "بطاقة كورس جديدة فارغة تطبع undefined لكل حقل.",
+      "كورس 'Unit Test' (10 دروس بلا price) يعرض القيمة الافتراضية 0 بينما تظهر بطاقة بـ price فارغة صراحةً خالية."
+    ],
+    "projectSteps": [
+      "إضافة قيم افتراضية إلى destructuring في CourseCard واختبار الـ props المفقودة مقابل الفارغة"
+    ]
+  },
+  "16": {
+    "title": "تمرير Objects كـ Props",
+    "summary": "تمرير objects كاملة كـ props: تعريف course object في App وتمريره إلى CourseCard كـ prop واحدة، ثم فتحه في الابن — أولًا بالوصول إلى props.course.title، ثم destructuring للـ object المتداخل، ثم destructuring ثانٍ إلى المتغيرات النهائية. وينتهي بتعريف course objectين وعرض بطاقتين، تمهيدًا لنمط البيانات المحرَّكة لاحقًا.",
+    "topics": [
+      { "title": "تمرير object كـ prop", "detail": "بدل title=... lessons=... price=... عرّف const htmlCourse = { title, lessons, price } في الأب ومرّر course={htmlCourse}. فيستقبل الابن props object مفتاح 'course' فيه يحمل الـ object الداخلي كله." },
+      { "title": "قراءة البيانات المتداخلة خطوة بخطوة", "detail": "أولًا اقرأ props.course.title (object داخل object). ثم اعمل destructuring للـ object الداخلي من props. ثم اعمل destructuring لـ title/lessons/price من كائن course إلى متغيرات قابلة للاستخدام." },
+      { "title": "اسم الـ prop", "detail": "اسم الـ prop على الوسم من اختيارك (course={htmlCourse})؛ والمهم ما يفككه الابن." },
+      { "title": "لماذا هذا هو النمط الحقيقي", "detail": "التطبيقات الحقيقية تحمل objects بيانات كثيرة؛ وتمرر كل واحد منها إلى الـ component الخاص به. وقد عرّف object ثانيًا (40 درسًا وprice 25) وعرض بطاقة لكل object — وهذا شكل المستقبل المعتمد على API." }
+    ],
+    "instructorExamples": [
+      "تمرير object اسمه htmlCourse كـ prop واحدة، ثم فكّه طبقة بطبقة مع فحوص console عند كل مرحلة.",
+      "عرض course objectين كبطاقتين عبر CourseCard نفسه."
+    ],
+    "projectSteps": [
+      "إعادة هيكلة App لتعريف course objects وتمريرها كاملة",
+      "إعادة هيكلة CourseCard لعمل destructuring لـ course prop المتداخلة إلى متغيرات",
+      "عرض بطاقتين محركتين بالـ objects"
+    ]
+  },
+  "17": {
+    "title": "تدريب على تمرير Objects",
+    "summary": "مراجعة تثبيت لتمرير objects كـ props: إعادة اشتقاق الـ destructuring على مرحلتين (استخراج course من props، ثم استخراج title/lessons/price من course)، وكتابة course object مباشرة داخل وسم JSX، وإعادة تطبيق القيم الافتراضية عند نقص الحقول.",
+    "topics": [
+      { "title": "ملخص destructuring على مرحلتين", "detail": "المرحلة 1: const { course } = props (أو { course } في قائمة المعاملات) يسحب الـ object الداخلي. المرحلة 2: destructuring لـ title وlessons وprice من course. العملية نفسها على مستويين." },
+      { "title": "Objects مباشرة (inline) في JSX", "detail": "يمكنك تجاوز المتغير المسمّى وكتابة الـ object مباشرة في الوسم: course={{ title: 'JS', lessons: 60, price: 50 }}. الأقواس الخارجية هي أقواس JSX لـ 'نفّذ JavaScript'، والداخلية هي الـ object literal — زوجان مختلفان." },
+      { "title": "القيم الافتراضية مرة أخرى", "detail": "بطاقة بلا price (React JS بدون price) ترجع إلى القيم الافتراضية في الـ destructuring (price = 0)؛ و object فارغ تمامًا يعرض كل القيم الافتراضية (none، 0، 0)؛ وبطاقة بعنوان فقط (TypeScript) تعرض العنوان مع القيم الافتراضية." }
+    ],
+    "instructorExamples": [
+      "بناء كورس ثالث (JS، 60 درسًا، 50 جنيهًا) مباشرة داخل الوسم بلا متغير.",
+      "prop من نوع object فارغ تعرض المجموعة الكاملة من القيم الافتراضية."
+    ],
+    "projectSteps": [
+      "إضافة كورسين ثالث ورابع مباشرة والتأكد من عمل القيم الافتراضية للحقول المفقودة"
+    ]
+  },
+  "18": {
+    "title": "Spreading لـ Props",
+    "summary": "عمل spread للـ props: إرسال حقول مختارة من object واحدًا واحدًا، وعمل spread للـ object كاملًا بالـ spread operator، وما يحدث عندما يتجاوز attribute صريح يأتي بعد الـ spread قيمةً من الـ spread.",
+    "topics": [
+      { "title": "تمرير حقول مختارة", "detail": "بدل الـ object كاملًا أرسل ما تحتاجه فقط: title={data.title} lessons={data.lessons}. ويفكك الابن هذه المفاتيح بالضبط — الآلية نفسها كما قبل، وقد كُررت عمدًا." },
+      { "title": "عمل spread لـ object كامل", "detail": "{...course} يمرر كل مفتاح في الـ object كـ prop مستقلة. ويستقبلها الابن ويفككها تمامًا كما لو كُتبت واحدة واحدة." },
+      { "title": "الترتيب مهم عند التجاوز (override)", "detail": "الـ attribute الصريح الموضوع بعد الـ spread يفوز على قيمة الـ spread (مثل {...course} duration={50}: الـ object ليس فيه duration فتُضاف 50؛ والمفتاح الصريح اللاحق يتجاوز مفتاح الـ spread السابق إن تطابق الاسم)." },
+      { "title": "إطار الدرس", "detail": "تدريب متكرر عمدًا على إرسال ← استقبال ← destructuring حتى تصير الآلية تلقائية قبل بدء العمل على بيانات حقيقية." }
+    ],
+    "instructorExamples": [
+      "تمرير title وlessons فقط من object البيانات مع تعليق الباقي.",
+      "إضافة duration={50} بعد الـ spread ليستقبل الابن مفتاحًا لم يكن في الـ object أصلًا."
+    ],
+    "projectSteps": [
+      "التبديل بين تمرير الحقول المختارة وعمل spread للـ object كاملًا مع التحقق من تطابق الناتج"
+    ]
+  },
+  "19": {
+    "title": "الـ Children Prop",
+    "summary": "الـ children prop: تمرير محتوى حر بين وسمي فتح وإغلاق الـ component، ولماذا وُجدت (بطاقات تختلف في الهيكل وليس في البيانات فقط)، وتحويل الوسوم ذاتية الإغلاق إلى حاويات، وعرض props.children داخل الـ component حيث تريد.",
+    "topics": [
+      { "title": "لماذا توجد children", "detail": "في منصة Elzero الجديدة تختلف بعض بطاقات الكورسات في الهيكل: واحدة فيها تحديات، وأخرى فيها عدد تطبيقات، وثالثة فيها رابط خارجي. الـ props للبيانات وحدها لا تعبّر عن اختلاف المحتوى بين البطاقات — تحتاج إلى تمرير المحتوى نفسه." },
+      { "title": "ذاتي الإغلاق مقابل حاوية", "detail": "<CourseCard /> ذاتي الإغلاق ولا يقبل محتوى. وكتابة <CourseCard> ... </CourseCard> تحوّله إلى حاوية مثل أي عنصر HTML." },
+      { "title": "استقبال children", "detail": "يضع React كل ما بين الوسمين في props.children (اسم اختاره React). اعرض {children} (عبر destructuring) في أي مكان داخل الـ component؛ ويتبع موضعه في البطاقة المكان الذي تضعه فيه." },
+      { "title": "الـ children اختيارية وحرة", "detail": "بعض البطاقات تأخذ محتوى وبعضها لا — وكلاهما مقبول. ويمكن أن يكون المحتوى أي JSX: نصًا أو روابط أو عناصر." }
+    ],
+    "instructorExamples": [
+      "بطاقات المنصة كدافع: واحدة تعرض 'This course has challenges' وأخرى رابطًا إلى elzero.org بعنوان 'Elzero Course'.",
+      "ثلاث بطاقات: بطاقة HTML تأخذ رابطًا كـ child، وكورس CSS (object اسمه cssCourse: CSS و50 درسًا و25 جنيهًا) يأخذ جملة نصية، وكورس JS (60 درسًا و28 جنيهًا) لا يأخذ شيئًا — وكلها تُعرض صحيحة.",
+      "تلوين CSS الخاصة بالسعر للرابط المحقون بالخطأ لأنها استهدفت 'العنصر الأخير' — ملاحظة جانبية في التنسيق وليست مشكلة في React."
+    ],
+    "projectSteps": [
+      "تحويل وسوم CourseCard من ذاتية الإغلاق إلى حاويات",
+      "عرض {children} داخل البطاقة",
+      "إعطاء children مختلفة لبطاقات مختلفة (رابط، ملاحظة، لا شيء)"
+    ]
+  },
+  "20": {
+    "title": "العرض الشرطي (Conditional Rendering)",
+    "summary": "العرض الشرطي: بناء الواجهة من شروط. استخدام if/else قبل return لتجهيز القيم، وقيم افتراضية تغذّي الشرط (لا price ← 0 ← 'Free')، وفحص undefined للـ props غير المرسلة، والـ ternary operator للشروط المباشرة داخل JSX (فجملة if العادية لا تُكتب داخل JSX).",
+    "topics": [
+      { "title": "فكرة العرض الشرطي", "detail": "عرض محتوى بحسب شرط. ويشرح ذلك بالـ price: إذا كان price يساوي 0 (قيمته الافتراضية عند عدم الإرسال) اعرض 'Free'؛ وإلا اعرض السعر مع العملة." },
+      { "title": "تجهيز القيم بـ if/else قبل return", "detail": "عرّف متغيرًا فوق return، ثم if (price === 0) اجعله 'Free'، وإلا اجعله JSX يحتوي السعر و'EGP'. ثم اعرض المتغير في البطاقة." },
+      { "title": "فحوص undefined للـ props غير المرسلة", "detail": "كورس بلا attribute باسم lessons يصل بقيمة undefined؛ و lessons === undefined تعني أن أحدًا لم يكتبها، فيمكن استبدال الرسالة كلها بجملة بديلة. وconsole.log لـ lessons في كل بطاقة يثبت القيم الأربع: 30 و50 و60 وundefined." },
+      { "title": "الـ ternary operator داخل JSX", "detail": "داخل JSX لا يمكنك كتابة جملة if عادية؛ استخدم الـ ternary: الشرط ? حالة الصواب : حالة الخطأ. وقد طُبّق على price (0 ← 'Free'، وإلا السعر + العملة) وعلى lessons (undefined ← رسالة بديلة، وإلا العدد)، ثم لُصق مباشرة داخل الـ markup." },
+      { "title": "Boolean props كتمرين", "detail": "بدل تمرير محتوى فقرة مختلف لكل كورس، مرّر boolean prop ودع الـ component يقرر ما يعرضه — ترك كتمرين للمشاهد (وهو محلول فعليًا بالنمط الشرطي نفسه)." }
+    ],
+    "instructorExamples": [
+      "أربعة كورسات: HTML (30، 15)، وCSS (50، 25)، وJS (60، بلا price ← 'Free')، وReact JS (بلا lessons وبلا price ← رسالة بديلة).",
+      "إثبات في console أن lessons غير المرسلة قيمتها undefined حرفيًا.",
+      "نسخ الـ ternary من متغير تجريبي ولصقه مباشرة في JSX، ثم تقصير النص ليبقى السطر مقروءًا."
+    ],
+    "projectSteps": [
+      "تنفيذ شرط price (0 ← 'Free') بـ if/else، ثم بـ ternary مباشر",
+      "تنفيذ البديل لـ lessons بفحص undefined، ثم بـ ternary مباشر",
+      "حذف المتغيرات التجريبية بعد دمج الـ ternary في الـ markup"
+    ]
+  },
+  "21": {
+    "title": "إظهار المحتوى وإخفاؤه",
+    "summary": "إظهار/إخفاء المحتوى بالشروط، مع حل التمرين السابق: prop باسم 'challenges' تُعرض كرسالة نعم/لا عبر ternary، وشارة (badge) كورس مميّز تُعرض فقط عند ضبط boolean prop — بـ ternary يرجع null، ثم بنمط && الأقصر.",
+    "topics": [
+      { "title": "حل التمرين: prop شبه boolean", "detail": "بدل تمرير محتوى لكل بطاقة، مرّر challenges=\"yes\" (أو أغفلها). وداخل البطاقة: challenges === 'yes' ? 'Has challenges' : 'No challenges'. والبطاقات بلا الـ prop تقرأ undefined وتعرض حالة الخطأ." },
+      { "title": "عرض عنصر بشرط", "detail": "لشارة يجب أن تظهر في الكورسات المميزة فقط: مرّر boolean prop (قيمتها الافتراضية false) واعرض { isFeatured ? <span>Featured</span> : null }. و null لا يعرض شيئًا — لا فراغ ولا عنصر بديل." },
+      { "title": "اختصار &&", "detail": "{ isFeatured && <span>Featured</span> } تؤدي المهمة نفسها: إذا كان الطرف الأيسر truthy اعرض الأيمن؛ وإلا لا تعرض شيئًا. وهي مكافئة لنسخة الـ ternary مع null." },
+      { "title": "تنسيق الشارة", "detail": "تُنسَّق شارة الكورس المميز بـ position absolute (مع إزاحات top/right) نسبةً إلى البطاقة — ملصق برتقالي بسيط؛ والقيم الدقيقة ارتجلها المدرّس مباشرة." }
+    ],
+    "instructorExamples": [
+      "كل الكورسات تأخذ challenges=\"yes\" عدا الأول الذي يُغفل الـ prop — فيعرض console القيمة 'yes' ثلاث مرات وundefined مرة.",
+      "تمييز أول كورسين كمميّزين ومشاهدة شارتيهما فقط تظهران."
+    ],
+    "projectSteps": [
+      "حل تمرين challenges برسالة ternary",
+      "إضافة شارة الكورس المميز بـ ternary/null، ثم إعادة هيكلتها إلى &&"
+    ]
+  }
+}

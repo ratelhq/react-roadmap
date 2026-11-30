@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import data from './data.json'
 import { CLOVER, EP8_CODE } from './clover'
+import { useTranslation } from 'react-i18next'
+import { applyLang, type Lang } from './i18n'
+import { Bidi } from './Bidi'
+import { arEpisodes, arMeta } from './arContent'
 
 type Topic = { title: string; detail: string }
 type Episode = {
@@ -96,13 +100,85 @@ const Sparkle = () => (
   </svg>
 )
 
-function CopyBtn({ text, cls, label = 'Copy code' }: { text: string; cls: string; label?: string }) {
+const Dur = ({ d, m }: { d: string; m?: boolean }) => (
+  <span className={'dur-pill' + (m ? ' m' : '')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+    <b className="ltr">{d}</b>
+  </span>
+)
+
+const Swap = () => (
+  <svg className="sw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7" />
+  </svg>
+)
+
+function LangChip({ lang, onChange, label, cls = '' }: { lang: Lang; onChange: (l: Lang) => void; label: string; cls?: string }) {
+  const name = lang === 'en' ? 'English' : 'العربية'
+  const next: Lang = lang === 'en' ? 'ar' : 'en'
+  return (
+    <button type="button" className={'sw sw-lang ' + cls} onClick={() => onChange(next)} aria-label={`${label}: ${name}`} title={`${label}: ${name}`}>
+      <span className="sw-badge" key={lang}>
+        {lang === 'en' ? 'EN' : 'ع'}
+      </span>
+      <svg className="sw-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18" /></svg>
+      <span className="sw-txt">{name}</span>
+      <Swap />
+    </button>
+  )
+}
+
+function MobLang({ lang, onChange, label }: { lang: Lang; onChange: (l: Lang) => void; label: string }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const h = () => setOpen(false)
+    const id = setTimeout(() => document.addEventListener('click', h), 0)
+    return () => { clearTimeout(id); document.removeEventListener('click', h) }
+  }, [open])
+  const opts: { l: Lang; name: string }[] = [{ l: 'en', name: 'English' }, { l: 'ar', name: 'العربية' }]
+  return (
+    <div className="mlang">
+      <button type="button" className="sw m sw-lang" aria-label={label} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="sw-badge">{lang === 'en' ? 'EN' : 'ع'}</span>
+      </button>
+      {open && (
+        <div className="mlang-menu" role="listbox" aria-label={label}>
+          {opts.map((o) => (
+            <button key={o.l} type="button" role="option" aria-selected={o.l === lang} className={'mlang-opt' + (o.l === lang ? ' on' : '')} onClick={() => { onChange(o.l); setOpen(false) }}>
+              {o.name}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ThemeChip({ dark, onToggle, label, text, cls = '' }: { dark: boolean; onToggle: () => void; label: string; text: string; cls?: string }) {
+  return (
+    <button type="button" className={'sw sw-theme ' + cls} onClick={onToggle} aria-label={label} title={label}>
+      <span className="sw-badge" key={String(dark)}>
+        {dark ? <Moon /> : <Sun />}
+      </span>
+      <span className="sw-txt">{text}</span>
+      <Swap />
+    </button>
+  )
+}
+
+function CopyBtn({ text, cls }: { text: string; cls: string }) {
+  const { t } = useTranslation()
   const [ok, setOk] = useState(false)
+  const label = t('copy')
   return (
     <button
       className={cls + (ok ? ' ok' : '')}
-      aria-label={ok ? 'Copied' : label}
-      title={ok ? 'Copied' : 'Copy'}
+      aria-label={ok ? t('copied') : label}
+      title={ok ? t('copied') : label}
       onClick={() => {
         navigator.clipboard?.writeText(text).catch(() => {})
         setOk(true)
@@ -115,6 +191,17 @@ function CopyBtn({ text, cls, label = 'Copy code' }: { text: string; cls: string
 }
 
 export default function App() {
+  const { t, i18n } = useTranslation()
+  const lang: Lang = i18n.language === 'ar' ? 'ar' : 'en'
+  const isAr = lang === 'ar'
+  const setLang = (l: Lang) => {
+    if (l === lang) return
+    i18n.changeLanguage(l)
+    applyLang(l)
+  }
+  const loc = (e: Episode): Episode => (isAr && arEpisodes[e.episode] ? ({ ...e, ...arEpisodes[e.episode] } as Episode) : e)
+  const secName = (i: number) => (isAr ? arMeta.sections[i] || sections[i].name : sections[i].name)
+  const secIntro = (i: number) => (isAr ? arMeta.intros[i] || SECTION_INTRO[i] : SECTION_INTRO[i])
   const init = useMemo(load, [])
   const [done, setDone] = useState<Set<number>>(new Set(init.done))
   const [sec, setSec] = useState(Math.min(Math.max(init.section, 0), sections.length - 1))
@@ -157,7 +244,7 @@ export default function App() {
 
   const secEps = (i: number) => episodes.filter((e) => e.episode >= sections[i].episodeRange[0] && e.episode <= sections[i].episodeRange[1])
   const secDone = (i: number) => secEps(i).filter((e) => done.has(e.episode)).length
-  const eps = secEps(sec)
+  const eps = secEps(sec).map(loc)
   const doneHere = secDone(sec)
   const total = episodes.length
   const totalDone = done.size
@@ -190,7 +277,7 @@ export default function App() {
             key={s.name}
             href="#"
             className={cls}
-            title={s.name}
+            title={secName(i)}
             aria-current={i === sec ? 'page' : undefined}
             onClick={(ev) => {
               ev.preventDefault()
@@ -200,10 +287,10 @@ export default function App() {
             <Clover cls="glyph" />
             {variant === 'side' ? (
               <>
-                <span className="nm">{s.name}</span>
+                <span className="nm">{secName(i)}</span>
                 <span className="pr">
                   <span className="pc">
-                    {d}/{n}
+                    <bdi className="ltr">{d}/{n}</bdi>
                   </span>
                   <span className="pt">
                     <i style={{ width: `${(d / n) * 100}%` }} />
@@ -212,9 +299,9 @@ export default function App() {
               </>
             ) : (
               <>
-                {s.name}
+                {secName(i)}
                 <span className="ct">
-                  {d}/{n}
+                  <bdi className="ltr">{d}/{n}</bdi>
                 </span>
               </>
             )}
@@ -234,12 +321,12 @@ export default function App() {
           <div className="brand">
             <span className="mark">&lt;R&gt;</span>
             <span className="bt">
-              React Roadmap<small>Elzero &middot; {total} lessons</small>
+              React Roadmap<small>{t('tagline', { n: total })}</small>
             </span>
           </div>
           <div className="micro">
-            <span>Sections &middot; {sections.length}</span>
-            <button className="nav-toggle" aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setMini(!mini)}>
+            <span>{t('sections', { n: sections.length })}</span>
+            <button className="nav-toggle" aria-label={mini ? t('expand') : t('collapse')} onClick={() => setMini(!mini)}>
               <svg className="ic-col" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m14 7-5 5 5 5" />
                 <path d="m19 7-5 5 5 5" />
@@ -251,22 +338,24 @@ export default function App() {
             </button>
           </div>
           {rail('side')}
+          <div className="side-sw">
+            <LangChip lang={lang} onChange={setLang} label={t('langLabel')} />
+            <ThemeChip dark={dark} onToggle={() => setDark(!dark)} label={t('toggleTheme')} text={dark ? t('dark') : t('light')} />
+          </div>
           <div className="side-card">
             <div className="sc-top">
-              <span>Course progress</span>
-              <b>{pct}%</b>
+              <span>{t('courseProgress')}</span>
+              <b className="ltr">{pct}%</b>
             </div>
             <div className="pbar">
               <i style={{ width: `${pct}%` }} />
             </div>
-            <small>
-              {totalDone} of {total} lessons
-            </small>
+            <small>{t('lessonsOf', { done: totalDone, total })}</small>
           </div>
         </aside>
 
         <header className="mob-nav">
-          <button className="icon-btn" aria-label="Open sections menu" onClick={() => setSheet(true)}>
+          <button className="icon-btn" aria-label={t('openMenu')} onClick={() => setSheet(true)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
               <path d="M4 7h16M4 12h16M4 17h10" />
             </svg>
@@ -277,9 +366,10 @@ export default function App() {
             </span>{' '}
             React Roadmap
           </div>
-          <button className="icon-btn dim" aria-label="Toggle theme" onClick={() => setDark(!dark)}>
-            {dark ? <Moon /> : <Sun />}
-          </button>
+          <div className="mob-r">
+            <LangChip lang={lang} onChange={setLang} label={t('langLabel')} cls="m" />
+            <ThemeChip dark={dark} onToggle={() => setDark(!dark)} label={t('toggleTheme')} text={dark ? t('dark') : t('light')} cls="m" />
+          </div>
         </header>
         <div className="mob-progress">
           <i style={{ width: `${pct}%` }} />
@@ -287,34 +377,31 @@ export default function App() {
 
         <main className="main">
           <div className="top">
-            <div className="crumb">Roadmap / Section {sec + 1}</div>
-            <button className="toggle" onClick={() => setDark(!dark)} aria-label="Toggle theme">
-              {dark ? <Moon /> : <Sun />}
-              <span className="tl">{dark ? 'Dark' : 'Light'}</span>
-            </button>
+            <div className="crumb">{t('roadmapSec', { n: sec + 1 })}</div>
+
           </div>
 
           <div className="counter">
-            Section {sec + 1} · {doneHere} of {eps.length} done
+            {t('counter', { n: sec + 1, d: doneHere, t: eps.length })}
           </div>
           <div className="sec-head">
             <div className="txt">
               <h1>
                 <span className="sq" />
-                {sections[sec].name}
+                <Bidi text={secName(sec)} />
               </h1>
               <p className="sub">
-                Lessons {sections[sec].episodeRange[0]}–{sections[sec].episodeRange[1]} from Elzero's React playlist. {SECTION_INTRO[sec]}
+                {t('lessonsRange', { a: sections[sec].episodeRange[0], b: sections[sec].episodeRange[1] })} <Bidi text={secIntro(sec)} />
               </p>
               <div className="meta-line">
                 <span>
-                  <b>{eps.length}</b> lessons
+                  <b>{eps.length}</b> {t('lessons')}
                 </span>
                 <span>
-                  <b>{fmtTotal(totalDur)}</b> total
+                  <b className="ltr">{fmtTotal(totalDur)}</b> {t('total')}
                 </span>
                 <span>
-                  <b>{doneHere}</b> completed
+                  <b>{doneHere}</b> {t('completed')}
                 </span>
               </div>
             </div>
@@ -339,23 +426,23 @@ export default function App() {
               const status = isDone ? (
                 <span className="status done">
                   <i />
-                  Completed
+                  {t('statusDone')}
                 </span>
               ) : isCur ? (
                 <span className="status cur">
                   <i />
-                  Current
+                  {t('statusCur')}
                 </span>
               ) : null
               const accs: { id: string; label: string; body: React.ReactNode }[] = [
                 {
                   id: 'topics',
-                  label: 'Topics covered',
+                  label: t('topics'),
                   body: (
                     <ul>
                       {e.topics.map((t) => (
                         <li key={t.title}>
-                          <b>{t.title}.</b> {t.detail}
+                          <b><Bidi text={t.title} />.</b> <Bidi text={t.detail} />
                         </li>
                       ))}
                     </ul>
@@ -365,11 +452,11 @@ export default function App() {
               if (e.instructorExamples?.length)
                 accs.push({
                   id: 'ex',
-                  label: "Instructor's examples",
+                  label: t('examples'),
                   body: (
                     <ul>
                       {e.instructorExamples.map((x) => (
-                        <li key={x}>{x}</li>
+                        <li key={x}><Bidi text={x} /></li>
                       ))}
                     </ul>
                   ),
@@ -377,11 +464,11 @@ export default function App() {
               if (e.projectSteps?.length)
                 accs.push({
                   id: 'steps',
-                  label: 'Project steps',
+                  label: t('steps'),
                   body: (
                     <ol>
                       {e.projectSteps.map((x) => (
-                        <li key={x}>{x}</li>
+                        <li key={x}><Bidi text={x} /></li>
                       ))}
                     </ol>
                   ),
@@ -419,7 +506,7 @@ export default function App() {
                     >
                       <button
                         className={'chk' + (isDone ? ' on' : '')}
-                        aria-label={isDone ? `Mark lesson ${e.episode} not done` : `Mark lesson ${e.episode} done`}
+                        aria-label={isDone ? t('unmarkAria', { n: e.episode }) : t('markAria', { n: e.episode })}
                         aria-pressed={isDone}
                         onClick={(ev) => {
                           ev.stopPropagation()
@@ -431,27 +518,44 @@ export default function App() {
                       <div className="lmain">
                         <div className="ltitle">
                           <span className="num">{String(e.episode).padStart(2, '0')}</span>
-                          {e.title}
+                          <Bidi text={e.title} />
                         </div>
-                        <div className="lsum">{oneLine(e.summary)}</div>
+                        <div className="lsum"><Bidi text={oneLine(e.summary)} /></div>
                         <div className="mmeta">
-                          <span>{e.duration}</span>
+                          <Dur d={e.duration} m />
                           {status}
                         </div>
                       </div>
                       <div className="lright">
-                        <span className="dur">{e.duration}</span>
+                        <Dur d={e.duration} />
                         {status}
                       </div>
                     </div>
                   </div>
                   {isOpen && (
                     <div className="open">
-                      <div className="open-grid" style={code ? undefined : { gridTemplateColumns: 'minmax(0,1fr)' }}>
+                      <div className="open-grid">
                         <div>
                           <p className="lsum" style={{ whiteSpace: 'normal', margin: '0 0 12px' }}>
-                            {e.summary}
+                            <Bidi text={e.summary} />
                           </p>
+
+{code && (
+                          <div className="code">
+                            <div className="code-h">
+                              <span>{code.file.toUpperCase()}</span>
+                              <span className="code-acts">
+                                <button className="fs-open" aria-label={t('fullscreen')} title={t('fullscreen')} onClick={() => setFs(e.episode)}>
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                                  </svg>
+                                </button>
+                                <CopyBtn cls="copy" text={stripTags(code.html)} />
+                              </span>
+                            </div>
+                            <pre dangerouslySetInnerHTML={{ __html: code.html }} />
+                          </div>
+                        )}
                           {accs.map((a) => {
                             const k = e.episode + a.id
                             const o = acc[k] ?? a.id === 'topics'
@@ -478,33 +582,17 @@ export default function App() {
                             )
                           })}
                         </div>
-                        {code && (
-                          <div className="code">
-                            <div className="code-h">
-                              <span>{code.file.toUpperCase()}</span>
-                              <span className="code-acts">
-                                <button className="fs-open" aria-label="View code full screen" title="Full screen" onClick={() => setFs(e.episode)}>
-                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-                                  </svg>
-                                </button>
-                                <CopyBtn cls="copy" text={stripTags(code.html)} />
-                              </span>
-                            </div>
-                            <pre dangerouslySetInnerHTML={{ __html: code.html }} />
-                          </div>
-                        )}
-                      </div>
+                                              </div>
                       <div className="actions">
                         <a className="btn primary" href={e.url} target="_blank" rel="noreferrer">
                           <svg viewBox="0 0 24 24" fill="currentColor">
                             <path d="M8 5v14l11-7z" />
                           </svg>
-                          Watch on YouTube
+                          {t('watch')}
                         </a>
                         <button className="btn" onClick={() => toggle(e.episode)}>
                           <CheckIcon />
-                          {isDone ? 'Mark not done' : 'Mark complete'}
+                          {isDone ? t('markUndone') : t('markDone')}
                         </button>
                       </div>
                     </div>
@@ -517,12 +605,12 @@ export default function App() {
           <div className="next">
             {sec > 0 ? (
               <a className="nl" href="#" onClick={(ev) => { ev.preventDefault(); go(sec - 1) }}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <svg className="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="m15 18-6-6 6-6" />
                 </svg>
                 <span>
-                  {sections[sec - 1].name}
-                  <small>Previous section</small>
+                  {secName(sec - 1)}
+                  <small>{t('prev')}</small>
                 </span>
               </a>
             ) : (
@@ -530,11 +618,11 @@ export default function App() {
             )}
             {sec < sections.length - 1 ? (
               <a className="nl" href="#" onClick={(ev) => { ev.preventDefault(); go(sec + 1) }}>
-                <span style={{ textAlign: 'right' }}>
-                  {sections[sec + 1].name}
-                  <small>Next section</small>
+                <span className="nx">
+                  {secName(sec + 1)}
+                  <small>{t('next')}</small>
                 </span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <svg className="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="m9 18 6-6-6-6" />
                 </svg>
               </a>
@@ -556,18 +644,16 @@ export default function App() {
             React Roadmap
           </div>
           <div className="micro" style={{ padding: 0 }}>
-            Sections · {sections.length}
+            {t('sections', { n: sections.length })}
           </div>
         </div>
         {rail('sheet')}
         <div className="foot">
-          <small>Course progress</small>
+          <small>{t('courseProgress')}</small>
           <div className="pbar">
             <i style={{ width: `${pct}%` }} />
           </div>
-          <small>
-            {totalDone} of {total} lessons · {pct}%
-          </small>
+          <small>{t('lessonsOfPct', { done: totalDone, total, pct })}</small>
         </div>
       </div>
 
@@ -585,7 +671,7 @@ export default function App() {
           </span>
           <span className="cf-acts">
             {fsCode && <CopyBtn cls="cf-copy" text={stripTags(fsCode.html)} />}
-            <button className="cf-close" aria-label="Close full screen" title="Close" onClick={() => setFs(null)}>
+            <button className="cf-close" aria-label={t('closeFs')} title={t('closeFs')} onClick={() => setFs(null)}>
               <svg viewBox="0 0 100 100">
                 <path className="clv-bg" d={CLOVER} />
                 <path className="clv-x" d="M35 35 L65 65 M65 35 L35 65" />
@@ -605,9 +691,9 @@ export default function App() {
             <svg viewBox="0 0 100 100">
               <path d={CLOVER} />
             </svg>
-            {fs ? `Lesson ${String(fs).padStart(2, '0')} · ${episodes[fs - 1].title}` : ''}
+            {fs ? t('lessonLine', { n: String(fs).padStart(2, '0'), title: loc(episodes[fs - 1]).title }) : ''}
           </span>
-          <span>{fsLines.length} lines</span>
+          <span>{t('linesN', { n: fsLines.length })}</span>
         </div>
       </div>
     </>
