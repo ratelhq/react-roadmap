@@ -223,6 +223,27 @@ export default function App() {
     document.body.classList.toggle('nav-mini', mini)
   }, [mini])
   useEffect(() => {
+    const upd = () => {
+      const bar = document.querySelector<HTMLElement>('.mob-top')
+      const mob = window.matchMedia('(max-width:720px)').matches
+      const bh = mob && bar ? bar.offsetHeight : 0
+      document.documentElement.style.setProperty('--bar', bh + 'px')
+      const doc = document.documentElement
+      const rp = Math.min(Math.max(window.scrollY / Math.max(doc.scrollHeight - window.innerHeight, 1), 0), 1)
+      bar?.style.setProperty('--rp', rp.toFixed(4))
+      bar?.classList.toggle('scrolled', window.scrollY > 4)
+    }
+    upd()
+    window.addEventListener('scroll', upd, { passive: true })
+    window.addEventListener('resize', upd)
+    const id = window.setInterval(upd, 400)
+    return () => {
+      window.removeEventListener('scroll', upd)
+      window.removeEventListener('resize', upd)
+      window.clearInterval(id)
+    }
+  }, [])
+  useEffect(() => {
     const q = new URLSearchParams(location.search)
     if (q.get('section')) setSec(Math.min(Math.max(Number(q.get('section')) - 1, 0), sections.length - 1))
     if (q.get('open')) setOpenEp(Number(q.get('open')))
@@ -354,6 +375,7 @@ export default function App() {
           </div>
         </aside>
 
+        <div className="mob-top">
         <header className="mob-nav">
           <button className="icon-btn" aria-label={t('openMenu')} onClick={() => setSheet(true)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
@@ -373,6 +395,7 @@ export default function App() {
         </header>
         <div className="mob-progress">
           <i style={{ width: `${pct}%` }} />
+        </div>
         </div>
 
         <main className="main">
