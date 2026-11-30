@@ -1,0 +1,1662 @@
+{
+  "course": {
+    "title": "Learn Reactjs",
+    "author": "Elzero Web School (Osama Elzero)",
+    "language": "Arabic",
+    "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
+    "episodeCount": 42,
+    "totalDurationSeconds": 17079,
+    "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
+    "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
+  },
+  "sections": [
+    {
+      "name": "Introduction & Setup",
+      "episodeRange": [
+        1,
+        6
+      ]
+    },
+    {
+      "name": "JSX & Components",
+      "episodeRange": [
+        7,
+        10
+      ]
+    },
+    {
+      "name": "Props",
+      "episodeRange": [
+        11,
+        19
+      ]
+    },
+    {
+      "name": "Rendering & Lists",
+      "episodeRange": [
+        20,
+        28
+      ]
+    },
+    {
+      "name": "Events",
+      "episodeRange": [
+        29,
+        32
+      ]
+    },
+    {
+      "name": "State",
+      "episodeRange": [
+        33,
+        42
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "Introduction To The Course",
+      "section": "Introduction & Setup",
+      "videoId": "PmZdQ4MiqwQ",
+      "url": "https://www.youtube.com/watch?v=PmZdQ4MiqwQ",
+      "duration": "12:18",
+      "summary": "Course kickoff: why Elzero made a React course now, why React (huge community, job market, moderate learning curve made easier in the AI era), and how to learn in the age of AI. He announces assignments after each group of lessons, section challenges, a final big practical project, and a written version of the course on the Elzero platform with all lesson code linked in each video description.",
+      "topics": [
+        {
+          "title": "Why React",
+          "detail": "Very popular library with great support, a large community and many learning resources; in demand at companies and on freelance platforms (Egypt, Gulf, Europe). Learning curve is moderate (steeper than Vue.js) but manageable with AI tools and a structured course."
+        },
+        {
+          "title": "How the course works",
+          "detail": "No pure theory: every concept is shown in a practical example. Assignments after each group of lessons, challenges per section, and one major practical project at the end. All code is on the Elzero platform, linked from each video description. A written (text + images) version of the course will also be published."
+        },
+        {
+          "title": "Learning in the AI era",
+          "detail": "Write the code yourself the first time instead of letting AI generate it; use AI to re-explain anything unclear (once, twice, ten times, with drawings). Solve assignments yourself; if stuck, ask AI for a hint (what to look for), never for the solution. Never use code you do not understand."
+        },
+        {
+          "title": "Concepts over memorization",
+          "detail": "Learn the concept behind a command (e.g. 'this installs a library') rather than the exact command, so you can adapt when tools change. Skip nothing: any point you miss, take to an AI tool until it is clear."
+        }
+      ],
+      "instructorExamples": [
+        "PHP frameworks era (Yii, Symfony, Laravel): people chose frameworks by availability of learning resources; today React has abundant resources, and AI removes that problem entirely.",
+        "A command that installs a library may change over time; if you learned the concept ('download a library') you look up the new command instead of being stuck."
+      ],
+      "projectSteps": [],
+      "note": "Pure orientation video; no code."
+    },
+    {
+      "episode": 2,
+      "title": "What You Need to Know Before You Start",
+      "section": "Introduction & Setup",
+      "videoId": "vXL-E4JLPj8",
+      "url": "https://www.youtube.com/watch?v=vXL-E4JLPj8",
+      "duration": "5:40",
+      "summary": "What you need to know before starting: the front-end developer role and the exact prerequisite skills. Required: HTML, CSS and solid JavaScript fundamentals. Optional but useful: TypeScript, command line, Git & GitHub. He stresses reviewing specific JavaScript concepts because they are used constantly in React.",
+      "topics": [
+        {
+          "title": "What a front-end developer does",
+          "detail": "Responsible for the front interface you see on any website. React is one of the technologies on the front-end learning path."
+        },
+        {
+          "title": "Required: HTML, CSS, JavaScript",
+          "detail": "Non-negotiable. Learning React without JavaScript means learning a library and programming logic at the same time, which doubles the difficulty and breaks understanding."
+        },
+        {
+          "title": "JavaScript concepts to master first",
+          "detail": "Review the JS fundamentals and anything you missed (arrays, functions, objects, destructuring, modules etc.) because they are used heavily in React; use ChatGPT or the Elzero JS course to fill gaps."
+        },
+        {
+          "title": "Optional skills",
+          "detail": "TypeScript ('JavaScript with types' — watch the first video of the channel's TS course), the command-line course (nice to have; commands used in the course are explained anyway), Git & GitHub (essential life skills; not required before React, but the course is a good chance to practice pushing your work)."
+        },
+        {
+          "title": "HTML/CSS depth",
+          "detail": "Concepts matter, but no deep dive needed: you will see a different way of writing them in React (JSX)."
+        }
+      ],
+      "instructorExamples": [
+        "Someone who learned the big Elzero front-end course may have missed concepts across its many videos; this is the moment to review them before React."
+      ],
+      "projectSteps": [],
+      "note": "Orientation video; no code. No specific JS concept list is enumerated on screen in the transcript beyond 'the fundamentals'."
+    },
+    {
+      "episode": 3,
+      "title": "Setting Up The Development Environment",
+      "section": "Introduction & Setup",
+      "videoId": "EWfxlhtcqTE",
+      "url": "https://www.youtube.com/watch?v=EWfxlhtcqTE",
+      "duration": "7:00",
+      "summary": "Setting up the development environment: the code editor, Node.js, Git Bash, browser, editor extensions (code formatter, ESLint, React Developer Tools), and verifying everything with version checks from the terminal.",
+      "topics": [
+        {
+          "title": "Code editor and browser",
+          "detail": "VS Code to open the project folder and edit files (any editor works; learn the concept and find the equivalent) and a modern browser like Chrome to view the result."
+        },
+        {
+          "title": "Node.js and npm",
+          "detail": "Node.js (choose a recent supported LTS) runs the development tools and everything added while learning React; npm comes bundled with it to install libraries and run project commands. Vite, the build tool used to create the React project, also runs on Node."
+        },
+        {
+          "title": "Git Bash (Windows)",
+          "detail": "Optional but recommended: the bash terminal where Git commands are written; PowerShell also works."
+        },
+        {
+          "title": "Editor extensions",
+          "detail": "Prettier (formats messy, inconsistent code), ESLint (flags code that violates the project's coding rules), Error Lens (optional: shows error messages inline next to the line), and the React Developer Tools browser extension (inspect the React app's components in the browser). More extensions come later, introduced exactly when needed."
+        },
+        {
+          "title": "Verify the setup",
+          "detail": "Open a new terminal in VS Code (Terminal > New Terminal, choose Git Bash from the arrow next to the +) and run node --version and npm --version. If a version prints for each, the tools are ready. If a command is unknown, recheck the Node.js install and open a fresh terminal; if Vite later asks for a newer Node, upgrade to a supported LTS."
+        }
+      ],
+      "instructorExamples": [
+        "Searching the Extensions tab for an extension by name and installing it.",
+        "Checking installed tool versions from the terminal before starting."
+      ],
+      "projectSteps": [],
+      "note": "Tool and extension names verified against the official written lesson (elzero.org/text-courses/reactjs/introduction/development-environment): VS Code, Chrome, Node.js LTS, npm, Git For Windows (Git Bash), Prettier, ESLint, Error Lens (optional), React Developer Tools.",
+      "examples": [
+        "Searching the Extensions tab for an extension by name and installing it.",
+        "Running node --version and npm --version in Git Bash inside VS Code to confirm the toolchain."
+      ]
+    },
+    {
+      "episode": 4,
+      "title": "Creating Your First React App",
+      "section": "Introduction & Setup",
+      "videoId": "FaSRY19XOBY",
+      "url": "https://www.youtube.com/watch?v=FaSRY19XOBY",
+      "duration": "10:39",
+      "summary": "Creating the first React app with the Vite build tool: folder organization, npm create vite@latest, picking React + JavaScript + ESLint, running the dev server, the cd/pwd/npm run dev workflow, and why you must always know which folder your terminal is in.",
+      "topics": [
+        {
+          "title": "Project folder organization",
+          "detail": "One main folder (his: Documents/ReactJS) holding all course projects as subfolders. Always know your current directory before running commands so you don't install libraries in the wrong place."
+        },
+        {
+          "title": "Build tools and Vite",
+          "detail": "A build tool (Vite, French for 'quick') installs React with all its requirements and saves setup time. React can be installed without it, but the tool handles the difficult parts. @latest pulls the current latest version — be aware versions change over time; for a client project on an old version, install that same version."
+        },
+        {
+          "title": "npm = Node Package Manager",
+          "detail": "Like the Windows program manager, but for packages: install, remove, update."
+        },
+        {
+          "title": "Creating the app",
+          "detail": "npm create vite@latest, project name 'fundamentals', framework React, language JavaScript for now (TypeScript later), linter ESLint; let it install and start the dev server. Ctrl+C stops the server."
+        },
+        {
+          "title": "Daily workflow commands",
+          "detail": "cd <folder> (with Tab completion) to enter the project, pwd to print the working directory, npm run dev to start the dev server (localhost:5173), Ctrl+C to stop. The React DevTools extension shows a Components panel (with 'App') in browser Inspect."
+        },
+        {
+          "title": "Advanced tip",
+          "detail": "The create command accepts flags (e.g. -- --template react) to pass all choices at once."
+        }
+      ],
+      "instructorExamples": [
+        "Running npm create vite@latest first in the Windows command prompt to prove it works everywhere, then switching to Git Bash.",
+        "Opening the running app, checking the Components tab in React DevTools.",
+        "Practice task: create 2-3 throwaway projects (even a Vue one to compare), edit the App text to your name, then delete them."
+      ],
+      "projectSteps": [
+        "Created the 'fundamentals' project inside the ReactJS folder",
+        "Ran the dev server and viewed the default Vite + React page",
+        "Edited the App component text (personalized sentence)",
+        "Stopped and restarted the server with cd/npm run dev"
+      ]
+    },
+    {
+      "episode": 5,
+      "title": "Understanding And Managing Packages",
+      "section": "Introduction & Setup",
+      "videoId": "oLkthLKyjIs",
+      "url": "https://www.youtube.com/watch?v=oLkthLKyjIs",
+      "duration": "6:14",
+      "summary": "What a package is and how to manage packages in the project: npm install / npm uninstall (npm i), where packages land (node_modules), what npm changes in package.json and the lock file, and where npm scripts like 'dev' actually live.",
+      "topics": [
+        {
+          "title": "What a package is",
+          "detail": "A ready-made software bundle you add to a project to perform a specific task, written by people who already handled the edge cases (e.g. date formatting with time zones). npmjs.com hosts ~4.5 million packages; each package page shows install instructions, GitHub repo, weekly downloads."
+        },
+        {
+          "title": "Install / uninstall",
+          "detail": "npm install <name> (short: npm i <name>) downloads the package, records it with its version in package.json dependencies, updates the lock file, and puts its files in node_modules. npm uninstall <name> removes it."
+        },
+        {
+          "title": "Location matters (applied)",
+          "detail": "Running npm install in the wrong folder (the parent ReactJS folder instead of the project) creates stray package.json/lock/node_modules there — demonstrated live, then cleaned up and re-run correctly inside fundamentals after cd fundamentals."
+        },
+        {
+          "title": "Where npm run dev comes from",
+          "detail": "The 'dev' command is a script defined in package.json's scripts section; it can even be launched from the editor's script runner, but the course sticks to typing it in Git Bash."
+        }
+      ],
+      "instructorExamples": [
+        "date-fns as a throwaway example package: installed in the wrong place on purpose, removed, then installed correctly inside fundamentals and verified in package.json and node_modules.",
+        "npm run dev failing outside a project folder, proving scripts run from the project's package.json."
+      ],
+      "projectSteps": [
+        "Installed and removed the date-fns package to practice install/uninstall",
+        "Verified the dependency entry in package.json and files in node_modules"
+      ]
+    },
+    {
+      "episode": 6,
+      "title": "Understanding The Project Structure",
+      "section": "Introduction & Setup",
+      "videoId": "z-uPdD3w5h8",
+      "url": "https://www.youtube.com/watch?v=z-uPdD3w5h8",
+      "duration": "6:53",
+      "summary": "Tour of the Vite React project structure: node_modules, public, .gitignore, config files, README, index.html with the #root div, and src/main.jsx rendering App.jsx into #root, with a diagram of the render flow. This is orientation only; real coding starts next.",
+      "topics": [
+        {
+          "title": "node_modules",
+          "detail": "Holds all downloaded packages. Never upload it to GitHub (huge); anyone can rebuild it with npm install from package.json."
+        },
+        {
+          "title": "public folder",
+          "detail": "Files here are reachable by direct URL (e.g. /image.png). Contrasts with routed app pages, where the URL does not mirror the folder tree (routing preview)."
+        },
+        {
+          "title": ".gitignore",
+          "detail": "Lists what Git must not upload (node_modules, log files) because they are machine-specific or reproducible."
+        },
+        {
+          "title": "Config & docs files",
+          "detail": "ESLint and Vite config files configure those tools; README.md is the first file a visitor reads — put run instructions and notes there."
+        },
+        {
+          "title": "The render chain",
+          "detail": "index.html contains <div id=\"root\">. src/main.jsx selects that element with document.getElementById('root') and renders the App component (imported from App.jsx) into it. App.jsx holds the page content; App.css styles App, index.css holds general styles. Saving a style change updates the page instantly."
+        }
+      ],
+      "instructorExamples": [
+        "Editing a general style in index.css to an ugly color to watch it apply live.",
+        "A generated diagram showing: index.html container → main.jsx renders App.jsx → into #root → browser displays the result."
+      ],
+      "projectSteps": [],
+      "note": "Theory tour; he explicitly says all of it will be re-explained while writing real code."
+    },
+    {
+      "episode": 7,
+      "title": "Introduction To JSX",
+      "section": "JSX & Components",
+      "videoId": "97NdOeGCpfQ",
+      "url": "https://www.youtube.com/watch?v=97NdOeGCpfQ",
+      "duration": "9:43",
+      "summary": "First real JSX: clearing the default files, writing the App component from scratch, exporting/importing it, the single-root-element rule and Fragments, applying CSS via a className from an imported CSS file, and how to read unfamiliar JSX you find online.",
+      "topics": [
+        {
+          "title": "Editor setup for teaching",
+          "detail": "Terminal moved to external Git Bash, mini-map hidden, high zoom for mobile viewers; learners can keep the normal VS Code terminal."
+        },
+        {
+          "title": "What JSX is",
+          "detail": "JavaScript XML: a syntax extension that lets you write HTML inside JavaScript. Files use the .jsx extension."
+        },
+        {
+          "title": "First component",
+          "detail": "Cleared App.css/index.css content, then wrote function App() returning an <h1>Learn React</h1>, and export default App. main.jsx imports it and renders it into #root. Alternative: export default function App() inline — he prefers define-then-export for organization."
+        },
+        {
+          "title": "One root element rule",
+          "detail": "Returning an <h1> plus a <p> errors: JSX must return a single parent. Fix 1: wrap in a <div>. Fix 2: a Fragment (<>...</>) groups elements without adding a real element to the DOM — shown in Inspect that no div is added."
+        },
+        {
+          "title": "Styling in JSX",
+          "detail": "Styles come from the imported CSS file; the import line is what loads it — remove it and the styles disappear. Class is applied via React's attribute (className) referencing a class defined in App.css."
+        }
+      ],
+      "instructorExamples": [
+        "Building App.jsx live: h1 'Learn React' + a paragraph, first causing the multi-element error, then fixing with a div, then with a Fragment.",
+        "Reading a stranger's JSX snippet from Google (div > header, paragraph, span inside a Fragment, inline style object) to get used to real-world code."
+      ],
+      "projectSteps": [
+        "Cleared the default Vite styles",
+        "Rewrote App.jsx from scratch with a heading and paragraph",
+        "Practiced div wrapper vs Fragment and styling via imported CSS"
+      ]
+    },
+    {
+      "episode": 8,
+      "title": "JavaScript Inside JSX",
+      "section": "JSX & Components",
+      "videoId": "X-uW8sMnBO8",
+      "url": "https://www.youtube.com/watch?v=X-uW8sMnBO8",
+      "duration": "4:27",
+      "summary": "Writing JavaScript inside JSX with curly braces: embedding variables and expressions, calling built-in methods, and a full mini-exercise with a course object whose values are rendered and computed in the markup. He stresses this exact pattern is what you will do all the time in React.",
+      "topics": [
+        {
+          "title": "JS expressions in JSX",
+          "detail": "Any JavaScript can go inside { } in JSX: variables, arithmetic (50 * 50 renders 2500), and built-in methods like converting a string to upper case."
+        },
+        {
+          "title": "Editor hints",
+          "detail": "An unused-variable hint appears when you declare a variable without using it."
+        },
+        {
+          "title": "The course-data mini exercise",
+          "detail": "Create an object holding a course name, number of lessons (60) and per-lesson duration (10 minutes); render the values inside paragraphs with { }, including computed expressions like lessons * duration to show the total 600 minutes."
+        },
+        {
+          "title": "Why it matters",
+          "detail": "This simple render-data-into-markup pattern is the core of everyday React work; master it here."
+        },
+        {
+          "title": "Rule for JSX braces",
+          "detail": "Only expressions go inside { } in JSX: no variable declarations, no if statements. Prepare variables and calculations before the return; inside JSX place something that produces a value."
+        }
+      ],
+      "instructorExamples": [
+        "50 * 50 inside braces rendering 2500.",
+        "A string converted to upper case with a built-in method inside JSX.",
+        "course = { name, lessons: 60, lessonDuration: 10 } rendered as: course name, lessons count, and lessons * 10 = 600 total minutes."
+      ],
+      "projectSteps": [
+        "Built the course-info JSX snippet rendering object data and computed totals"
+      ],
+      "note": "The video's exact variable names are lost in auto-translation; the concept is confirmed by the official written lesson (elzero.org/text-courses/reactjs/introduction/javascript-inside-jsx), which uses const courseName = 'React' and const schoolName = 'Elzero Web School' rendered with { }, plus {2 + 3} -> 5 and a className={descriptionClass} attribute example."
+    },
+    {
+      "episode": 9,
+      "title": "Start Using Components",
+      "section": "JSX & Components",
+      "videoId": "QOOE1syC-7s",
+      "url": "https://www.youtube.com/watch?v=QOOE1syC-7s",
+      "duration": "7:02",
+      "summary": "What a component is: a unit that gathers its code and logic in one place so it can be used once or many times. He builds the CourseCard component inside App.jsx, renders it once, then three times, revisiting the single-parent rule with div vs Fragment.",
+      "topics": [
+        {
+          "title": "What a component is",
+          "detail": "A unit that isolates all code and logic for one piece of UI in a single place, reusable once or in many places, in the same file or its own file."
+        },
+        {
+          "title": "Why reuse matters",
+          "detail": "A header/footer/sidebar copied into every page means editing every page for one change. One component file imported everywhere: edit once, updates everywhere. Single-use components are also fine — separation itself has value."
+        },
+        {
+          "title": "Components nest",
+          "detail": "App itself is a component (the parent), rendered by main.jsx; components can contain other components."
+        },
+        {
+          "title": "Naming convention",
+          "detail": "Component names use PascalCase: every word starts with a capital letter (CourseCard)."
+        },
+        {
+          "title": "Rendering multiple components",
+          "detail": "Calling <CourseCard /> three times hits the same single-parent rule; wrap them in a div or a Fragment. Preview of the future: data from an API will be looped to render many cards."
+        }
+      ],
+      "instructorExamples": [
+        "Site pages all importing the same header/footer/sidebar instead of duplicating them.",
+        "Rendering three CourseCards inside a div, then swapping to a Fragment and comparing the DOM in Inspect (Fragment adds no element)."
+      ],
+      "projectSteps": [
+        "Created function CourseCard in App.jsx reading from the course object (title, lessons, duration, added price: 100)",
+        "Emptied App to return just the CourseCard",
+        "Rendered one card, then three cards, practicing div wrapper vs Fragment"
+      ]
+    },
+    {
+      "episode": 10,
+      "title": "Separating Components into Files",
+      "section": "JSX & Components",
+      "videoId": "KMBdcSgQ9og",
+      "url": "https://www.youtube.com/watch?v=KMBdcSgQ9og",
+      "duration": "5:24",
+      "summary": "Moving a component into its own file: why (too many components per file, organization, reuse elsewhere), creating src/components, moving CourseCard into CourseCard.jsx with export/import, understanding relative paths (./), and the fact that a default export can be imported under any name.",
+      "topics": [
+        {
+          "title": "Why separate files",
+          "detail": "1) A page can't hold the code of dozens of components. 2) Organization: jump to any file with Ctrl+P instead of hunting through giant files. 3) Reuse: a component in its own file can be imported anywhere. Always ask 'why' before following any instruction — research or ask AI when nobody can answer."
+        },
+        {
+          "title": "The components folder",
+          "detail": "Create src/components (a common organizational convention, not enforced) and one .jsx file per component."
+        },
+        {
+          "title": "Move + export + import",
+          "detail": "Cut the CourseCard function into components/CourseCard.jsx, export default it, then import CourseCard in App.jsx — the editor auto-suggests the path. './' means the current file's location; '../' goes one level up."
+        },
+        {
+          "title": "Default exports are name-agnostic",
+          "detail": "With export default, the importing file may use any name and the code still works, because exactly one thing is exported. Renaming on import is sometimes used for consistency in big projects, but keep names matching for clarity."
+        }
+      ],
+      "instructorExamples": [
+        "Ctrl+P file search to reach a component instantly.",
+        "Pause-and-think quiz: importing the default export under a different name still works — proven live."
+      ],
+      "projectSteps": [
+        "Created src/components/CourseCard.jsx and moved the component into it",
+        "Imported it in App.jsx and confirmed the three cards still render",
+        "Practice: create 2-3 more components, import them, then delete them"
+      ]
+    },
+    {
+      "episode": 11,
+      "title": "Props Basics",
+      "section": "Props",
+      "videoId": "GUx89takPiA",
+      "url": "https://www.youtube.com/watch?v=GUx89takPiA",
+      "duration": "6:56",
+      "summary": "Props basics: the data a parent component sends to a child. He gives each of the four CourseCards its own data (title, lessons, price), shows the props object arriving in the child, and the string-vs-number distinction (quotes vs curly braces) tested with typeof.",
+      "topics": [
+        {
+          "title": "What props are",
+          "detail": "Props (properties) are the data the parent component sends to the child component, which receives, processes and displays them. Here: App is the parent, CourseCard the child."
+        },
+        {
+          "title": "Sending props",
+          "detail": "Attributes on the JSX tag (title=\"HTML\") are gathered by React into one object and passed to the component function as its parameter. The parameter can be named anything (props, courseDetails...)."
+        },
+        {
+          "title": "Inspecting props",
+          "detail": "console.log the parameter to see the gathered object in the browser console."
+        },
+        {
+          "title": "Strings vs numbers",
+          "detail": "title=\"HTML\" sends a string; lessons={60} (curly braces) sends a number you can multiply later. Verified live with typeof: quoted value is 'string', braced value is 'number'."
+        }
+      ],
+      "instructorExamples": [
+        "Four course cards: HTML (30 lessons, 15 EGP), CSS (60 lessons, 35 EGP), JS (80 lessons, 50 EGP), React (70 lessons, 40 EGP).",
+        "typeof test proving the difference between lessons=\"30\" and lessons={30}."
+      ],
+      "projectSteps": [
+        "Replaced the hard-coded course object with props-driven rendering",
+        "Gave each of the four CourseCards its own title, lessons and price",
+        "Logged the props object to the console to watch it arrive"
+      ]
+    },
+    {
+      "episode": 12,
+      "title": "Build A Page And Organize Components",
+      "section": "Props",
+      "videoId": "Z7sMsqo6pjw",
+      "url": "https://www.youtube.com/watch?v=Z7sMsqo6pjw",
+      "duration": "9:36",
+      "summary": "Building a real page layout while practicing components: a components/layout folder with Header and Footer, a Navbar component nested inside Header, per-component CSS files, and why component-scoped CSS beats dumping everything in global styles.",
+      "topics": [
+        {
+          "title": "Layout organization",
+          "detail": "As the site grows, group layout pieces (header, footer, sidebar) in components/layout/. Header.jsx returns a header element with a logo div ('Elzero Web School') and nav links (Home, Courses, About); Footer.jsx holds a single copyright paragraph."
+        },
+        {
+          "title": "Prettier in action",
+          "detail": "The formatter extension from lesson 3 re-indents the whole file on save (he prefers 2-space indentation; adjustable in settings)."
+        },
+        {
+          "title": "Import and compose in App",
+          "detail": "import Header/Footer into App.jsx, place Header above the courses and Footer below, inside the Fragment."
+        },
+        {
+          "title": "Component-scoped CSS",
+          "detail": "Header gets its own header.css imported by the component itself. Rationale: some pages (e.g. report pages) have no header, so global CSS would load unused selectors there; scoping means the styles load only where the component is used."
+        },
+        {
+          "title": "Component inside a component",
+          "detail": "The nav block is extracted into Navbar.jsx and rendered inside Header — practicing nested composition. nav/ul/li are plain HTML elements, unrelated to React itself."
+        },
+        {
+          "title": "Styling pass",
+          "detail": "Off-camera CSS: header background/colors, navbar list styling, body margin reset and font-family in index.css. Purely cosmetic, no React learning value — skippable."
+        }
+      ],
+      "instructorExamples": [
+        "Header with logo 'Elzero Web School' and links Home / Courses / About.",
+        "Extracting the nav into Navbar and watching the page stay identical after the refactor."
+      ],
+      "projectSteps": [
+        "Created components/layout/ with Header.jsx and Footer.jsx",
+        "Extracted Navbar.jsx and nested it inside Header",
+        "Added header.css imported by the Header component",
+        "Basic CSS pass: header, navbar, body reset, footer, course cards"
+      ]
+    },
+    {
+      "episode": 13,
+      "title": "Create Design And Discussion",
+      "section": "Props",
+      "videoId": "VqOqcn7c8dQ",
+      "url": "https://www.youtube.com/watch?v=VqOqcn7c8dQ",
+      "duration": "5:06",
+      "summary": "A pure review/design catch-up video: no new React. He shows the styling pass he did off-camera (courses grid with display:grid, 3 per row, more sample courses, navbar anchor scrolling to #courses, footer with dynamic year via JavaScript, card hover box-shadow) and explains which CSS file each style belongs in.",
+      "topics": [
+        {
+          "title": "Where each style goes",
+          "detail": "Styles for something that exists only on the main page (the courses wrapper div) go in App.css; the main element used as a container on every page goes in index.css; body and other global rules also go in index.css. Per-component files (header.css, footer.css, CourseCard styles) stay with their components."
+        },
+        {
+          "title": "Page structure added",
+          "detail": "A main element wraps the page content below the header; the courses div gets class 'courses' and id 'courses' so navbar links can scroll to it via anchor."
+        },
+        {
+          "title": "Footer details",
+          "detail": "A JavaScript expression in JSX prints the current year next to 'All rights reserved'. Inline vs block elements: a strong (inline) sits beside text, a p (block) breaks to a new line — shown live when a paragraph removal changes the layout."
+        },
+        {
+          "title": "Card styling",
+          "detail": "A class on the course card plus CSS including a hover box-shadow. All lesson code is on the Elzero platform."
+        }
+      ],
+      "instructorExamples": [
+        "Clicking the navbar Courses link to scroll to #courses (visible only on long pages).",
+        "Removing a paragraph in the footer and watching inline vs block behavior change the layout."
+      ],
+      "projectSteps": [
+        "Four+ sample courses with real data in a CSS grid, 3 per row",
+        "Navbar links, footer with dynamic year, card hover shadows",
+        "Assignment: reproduce this layout yourself and make it look even better; using AI for the cosmetic CSS is fine"
+      ],
+      "note": "Review video by design; all code is published on the Elzero platform."
+    },
+    {
+      "episode": 14,
+      "title": "Destructuring Object Props",
+      "section": "Props",
+      "videoId": "8UftQ10Unmk",
+      "url": "https://www.youtube.com/watch?v=8UftQ10Unmk",
+      "duration": "4:06",
+      "summary": "Destructuring object props: breaking the incoming props object into individual variables, doing it inside the function body or directly in the parameter list, renaming a destructured key, and why order doesn't matter (names do).",
+      "topics": [
+        {
+          "title": "Destructuring props",
+          "detail": "const { title, lessons, price } = props turns the incoming object into standalone variables; then use the bare names in JSX instead of props.title."
+        },
+        {
+          "title": "Destructuring in the parameter list",
+          "detail": "function CourseCard({ title, lessons, price }) does the same extraction at the function signature; React still sends one object — you are unpacking it, not receiving three separate values."
+        },
+        {
+          "title": "Renaming keys",
+          "detail": "{ title: courseName } renames during destructuring, useful when the incoming name could confuse or conflict."
+        },
+        {
+          "title": "Order is irrelevant",
+          "detail": "Destructuring matches by key name, so listing price before title changes nothing."
+        }
+      ],
+      "instructorExamples": [
+        "Commenting out the props.* usage after switching to destructured variables and confirming the page still renders 30, 15, 35.",
+        "Renaming title to courseInfo mid-destructure and using the new name in the markup."
+      ],
+      "projectSteps": [
+        "Refactored CourseCard to destructure props, then moved destructuring into the parameter list"
+      ]
+    },
+    {
+      "episode": 15,
+      "title": "Default Values For Props",
+      "section": "Props",
+      "videoId": "AmP65h3quI4",
+      "url": "https://www.youtube.com/watch?v=AmP65h3quI4",
+      "duration": "5:39",
+      "summary": "Default values for props: what happens when a prop is not sent (undefined), setting fallbacks in destructuring, and the crucial difference between a missing prop and an explicitly sent empty value.",
+      "topics": [
+        {
+          "title": "Missing props are undefined",
+          "detail": "Adding a new course card with no attributes sends an empty object; every read prints undefined (shown six times in the console). This is plain JavaScript function behavior, not React magic — one more proof that solid JS pays off in React."
+        },
+        {
+          "title": "Default values in destructuring",
+          "detail": "{ title = 'Course Name', lessons = 0, price = 0 }: a missing prop falls back to its default; a sent prop always wins, whatever its type."
+        },
+        {
+          "title": "Missing vs explicitly empty",
+          "detail": "Sending price with an empty value (e.g. an empty string) is NOT the same as omitting it: the empty value is placed as-is (renders nothing), while an omitted key is undefined and triggers the default. Demonstrated with two cards: 'Unit Test' (lessons 10, no price → prints the 0 default) versus a card given an empty price (renders blank)."
+        },
+        {
+          "title": "Combining rename + default",
+          "detail": "{ title: courseName = '...' } renames and sets a fallback in one step; the equals sign simply follows the new name."
+        }
+      ],
+      "instructorExamples": [
+        "New empty course card printing undefined for every field.",
+        "'Unit Test' course (10 lessons, no price) showing the price default 0 while a card with an explicitly empty price shows blank."
+      ],
+      "projectSteps": [
+        "Added default values to the CourseCard destructuring and tested missing vs empty props"
+      ]
+    },
+    {
+      "episode": 16,
+      "title": "Passing Objects As Props",
+      "section": "Props",
+      "videoId": "mPsKlTicXF4",
+      "url": "https://www.youtube.com/watch?v=mPsKlTicXF4",
+      "duration": "8:33",
+      "summary": "Passing whole objects as props: define a course object in App, hand it to CourseCard as a single prop, then peel it open in the child — first reaching props.course.title, then destructuring the nested object, then a second destructure into final variables. Ends by defining two course objects and rendering two cards, previewing the data-driven pattern to come.",
+      "topics": [
+        {
+          "title": "Passing an object as a prop",
+          "detail": "Instead of title=... lessons=... price=..., define const htmlCourse = { title, lessons, price } in the parent and pass course={htmlCourse}. The child receives a props object whose 'course' key holds the whole inner object."
+        },
+        {
+          "title": "Reading nested data step by step",
+          "detail": "First access props.course.title (object inside object). Then destructure the inner object out of props. Then destructure title/lessons/price out of that course object into usable variables."
+        },
+        {
+          "title": "Rename on pass",
+          "detail": "The prop name on the tag is your choice (course={htmlCourse}); what matters is what the child destructures."
+        },
+        {
+          "title": "Why this is the real pattern",
+          "detail": "Real apps hold many data objects; you pass each to its component. He defines two course objects (second one: 40 lessons, 25 price) and renders a card per object — the shape of the API-driven future."
+        }
+      ],
+      "instructorExamples": [
+        "htmlCourse object passed as one prop, then unwrapped layer by layer with console checks at each stage.",
+        "Two course objects rendered as two cards through the same CourseCard."
+      ],
+      "projectSteps": [
+        "Refactored App to define course objects and pass them whole",
+        "Refactored CourseCard to destructure the nested course prop into variables",
+        "Rendered two object-driven cards"
+      ],
+      "note": "Auto-translation dropped many code identifiers (shown as placeholders); the concepts and access pattern (props → course → fields) are as demonstrated."
+    },
+    {
+      "episode": 17,
+      "title": "Passing Objects Training",
+      "section": "Props",
+      "videoId": "d_hP8pqUCr0",
+      "url": "https://www.youtube.com/watch?v=d_hP8pqUCr0",
+      "duration": "4:50",
+      "summary": "A consolidation review of passing objects as props: re-deriving the two-stage destructure (pull course out of props, then pull title/lessons/price out of course), writing the course object inline inside the JSX tag, and re-applying default values when fields are missing.",
+      "topics": [
+        {
+          "title": "Two-stage destructuring recap",
+          "detail": "Stage 1: const { course } = props (or { course } in the parameter list) pulls the inner object out. Stage 2: destructure title, lessons, price out of course. Same operation, two levels."
+        },
+        {
+          "title": "Inline objects in JSX",
+          "detail": "You can skip the named variable and write the object directly in the tag: course={{ title: 'JS', lessons: 60, price: 50 }}. The outer braces are JSX's 'run JavaScript' braces, the inner braces are the object literal — two different pairs."
+        },
+        {
+          "title": "Defaults again",
+          "detail": "A card with a missing price (React JS, no price) falls back to the destructuring defaults (price = 0); a fully empty object renders all defaults (none, 0, 0); a card with only a title (TypeScript) shows the title plus defaults."
+        }
+      ],
+      "instructorExamples": [
+        "Building a third course (JS, 60 lessons, 50 EGP) inline in the tag with no variable.",
+        "An empty object prop rendering the full set of default values."
+      ],
+      "projectSteps": [
+        "Added third and fourth courses inline and verified defaults kick in for missing fields"
+      ],
+      "note": "Checkpoint lesson: he asks viewers to confirm 100% understanding before the course goes deeper."
+    },
+    {
+      "episode": 18,
+      "title": "Spreading Props",
+      "section": "Props",
+      "videoId": "G2AGx8zzX88",
+      "url": "https://www.youtube.com/watch?v=G2AGx8zzX88",
+      "duration": "5:47",
+      "summary": "Spreading props: sending selected fields out of an object one by one, spreading the whole object with the spread operator, and what happens when an explicit attribute after the spread overrides a spread value.",
+      "topics": [
+        {
+          "title": "Passing picked fields",
+          "detail": "Instead of the whole object, send only what you need: title={data.title} lessons={data.lessons}. The child destructures exactly those keys — same mechanics as before, drilled again deliberately."
+        },
+        {
+          "title": "Spreading a whole object",
+          "detail": "{...course} passes every key of the object as an individual prop. The child receives and destructures them exactly as if they were written out one by one."
+        },
+        {
+          "title": "Order matters when overriding",
+          "detail": "An explicit attribute placed after the spread wins over the spread value (e.g. {...course} duration={50}: the object has no duration, so 50 is added; a later explicit key overrides an earlier spread key of the same name)."
+        },
+        {
+          "title": "Lesson framing",
+          "detail": "Deliberately repetitive drilling of send → receive → destructure so the mechanics become automatic before real data work begins."
+        }
+      ],
+      "instructorExamples": [
+        "Passing only title and lessons from the data object, commenting the rest.",
+        "Adding duration={50} after the spread so the child receives a key the object never had."
+      ],
+      "projectSteps": [
+        "Switched the cards between picked-fields passing and full-object spreading, verifying identical output"
+      ]
+    },
+    {
+      "episode": 19,
+      "title": "The Children Prop",
+      "section": "Props",
+      "videoId": "C5mJgTjA7r4",
+      "url": "https://www.youtube.com/watch?v=C5mJgTjA7r4",
+      "duration": "7:23",
+      "summary": "The children prop: passing arbitrary content between a component's opening and closing tags, why it exists (cards that differ structurally, not just in data), converting self-closing tags to containers, and rendering props.children inside the component wherever you want it.",
+      "topics": [
+        {
+          "title": "Why children exists",
+          "detail": "On the new Elzero platform some course cards differ structurally: one has challenges, another a count of applications, another an external link. Data props alone can't express per-card content differences — you need to pass content itself."
+        },
+        {
+          "title": "Self-closing vs container",
+          "detail": "<CourseCard /> is self-closing and can take no content. Writing <CourseCard> ... </CourseCard> turns it into a container like any HTML element."
+        },
+        {
+          "title": "Receiving children",
+          "detail": "React puts everything between the tags into props.children (a name React chose). Render {children} (via destructuring) anywhere in the component; its position in the card follows where you place it."
+        },
+        {
+          "title": "Children are optional and arbitrary",
+          "detail": "Some cards get content, others get none — both fine. Content can be any JSX: text, links, elements."
+        }
+      ],
+      "instructorExamples": [
+        "The platform's course cards as the motivation: one shows 'This course has challenges', another a link to elzero.org labeled 'Elzero Course'.",
+        "Three cards: HTML card gets a link child, CSS course (cssCourse object: CSS, 50 lessons, 25 EGP) gets a text sentence, JS course (60 lessons, 28 EGP) gets nothing — all rendering correctly.",
+        "The price CSS accidentally coloring the injected link because it targeted 'the last element' — a styling aside, not a React issue."
+      ],
+      "projectSteps": [
+        "Converted CourseCard tags from self-closing to containers",
+        "Rendered {children} inside the card",
+        "Gave different children to different cards (link, note, none)"
+      ]
+    },
+    {
+      "episode": 20,
+      "title": "Conditional Rendering",
+      "section": "Rendering & Lists",
+      "videoId": "yq4FctnSglI",
+      "url": "https://www.youtube.com/watch?v=yq4FctnSglI",
+      "duration": "11:45",
+      "summary": "Conditional rendering: building UI from conditions. Using an if/else before the return to prepare values, default values feeding the condition (no price → 0 → 'Free'), checking undefined for unsent props, and the ternary operator for inline conditions inside JSX (a normal if can't go inside JSX).",
+      "topics": [
+        {
+          "title": "Conditional rendering idea",
+          "detail": "Display content based on a condition. He demonstrates with the price: if price equals 0 (its default when unsent), show 'Free'; otherwise show the price with the currency."
+        },
+        {
+          "title": "Prepare values with if/else before return",
+          "detail": "Declare a variable above the return, then if (price === 0) set it to 'Free', else set it to JSX containing the price and 'EGP'. Render the variable in the card."
+        },
+        {
+          "title": "undefined checks for unsent props",
+          "detail": "A course with no lessons attribute arrives as undefined; lessons === undefined means the person never wrote it, and the whole message can be swapped for a fallback sentence. console.log of each card's lessons proves the four values: 30, 50, 60, undefined."
+        },
+        {
+          "title": "Ternary operator inside JSX",
+          "detail": "Inside JSX you can't write a normal if statement; use the ternary: condition ? true-case : false-case. Applied to both price (0 → 'Free', else price + currency) and lessons (undefined → fallback message, else the count), then pasted inline into the markup."
+        },
+        {
+          "title": "Boolean props as an exercise",
+          "detail": "Rather than passing different paragraph content per course, pass a boolean prop and let the component decide what to render — left as the viewer's exercise (and effectively solved via the same conditional pattern)."
+        }
+      ],
+      "instructorExamples": [
+        "Four courses: HTML (30, 15), CSS (50, 25), JS (60, no price → 'Free'), React JS (no lessons, no price → fallback message).",
+        "Console proof that an unsent lessons prop is literally undefined.",
+        "Copy-pasting the ternary from a scratch variable straight into the JSX, then shortening the text to keep the line readable."
+      ],
+      "projectSteps": [
+        "Implemented price condition (0 → 'Free') via if/else, then via inline ternary",
+        "Implemented lessons fallback via undefined check, then via inline ternary",
+        "Removed the scratch variables after inlining both ternaries"
+      ]
+    },
+    {
+      "episode": 21,
+      "title": "Show and Hide Content",
+      "section": "Rendering & Lists",
+      "videoId": "C9XB0IMEX8k",
+      "url": "https://www.youtube.com/watch?v=C9XB0IMEX8k",
+      "duration": "6:52",
+      "summary": "Show/hide content with conditions, plus the solution to the previous exercise: a 'challenges' prop rendered as a yes/no message via ternary, and a featured-course badge rendered only when a boolean prop is set — done with a ternary returning null, then with the shorter && pattern.",
+      "topics": [
+        {
+          "title": "Exercise solution: boolean-ish prop",
+          "detail": "Instead of passing content per card, pass challenges=\"yes\" (or omit it). Inside the card: challenges === 'yes' ? 'Has challenges' : 'No challenges'. Cards without the prop read undefined and show the false case."
+        },
+        {
+          "title": "Conditional element rendering",
+          "detail": "For a badge that should appear only on featured courses: pass a boolean prop (default false) and render { isFeatured ? <span>Featured</span> : null }. null renders nothing — no empty space, no placeholder."
+        },
+        {
+          "title": "The && shortcut",
+          "detail": "{ isFeatured && <span>Featured</span> } does the same job: if the left side is truthy, render the right side; otherwise render nothing. Equivalent to the ternary-with-null version."
+        },
+        {
+          "title": "Badge styling",
+          "detail": "The featured badge is styled with position absolute (top/right offsets) relative to the card — a simple orange label; exact values were improvised live."
+        }
+      ],
+      "instructorExamples": [
+        "All courses get challenges=\"yes\" except the first, which omits the prop — console shows 'yes' three times and undefined once.",
+        "Marking the first two courses as featured and watching only their badges appear."
+      ],
+      "projectSteps": [
+        "Solved the challenges exercise with a ternary message",
+        "Added the featured-course badge with ternary/null, then refactored to &&"
+      ]
+    },
+    {
+      "episode": 22,
+      "title": "Refining Course Cards",
+      "section": "Rendering & Lists",
+      "videoId": "7AiSw-hx9ZQ",
+      "url": "https://www.youtube.com/watch?v=7AiSw-hx9ZQ",
+      "duration": "7:59",
+      "summary": "A design pass on the course card: restructuring the markup (h3 title, lessons line, one info div grouping price and challenge message, special badge, styled 'Free' label) and writing the CSS live — a deliberate nostalgia/practice session, with the React logic unchanged.",
+      "topics": [
+        {
+          "title": "Card markup cleanup",
+          "detail": "Drop the robotic labels ('course name is', 'price is'), promote the title to an h3, give the lessons count a class, and group price + challenge into one 'info' div. Multi-cursor editing (hold Alt) changes several lines at once."
+        },
+        {
+          "title": "Card CSS live",
+          "detail": "h3 margin-top reset, muted color for the lessons count, info div with a 1px top border, padding and centered alignment, and spacing tuned by eye."
+        },
+        {
+          "title": "Special badge",
+          "detail": ".special with position: absolute, top/right offsets, orange background, white bold 12px text, small padding and rounded corners, positioned relative to the card."
+        },
+        {
+          "title": "Free label",
+          "detail": "The price ternary now renders a <span class=\"free\">Free</span> for free courses versus the plain price + EGP for paid ones; the free styles reuse the badge code minus positioning, recolored green."
+        }
+      ],
+      "instructorExamples": [
+        "Alt + multi-select to strip repeated label text across lines.",
+        "Reusing the special-badge styles as the base for the free label."
+      ],
+      "projectSteps": [
+        "Restructured CourseCard markup (h3, lessons-count, info div)",
+        "Styled card, info row, special badge and free label",
+        "Verified the layout still adapts on mobile"
+      ],
+      "note": "CSS-focused episode; React logic untouched. He says styling sessions like this will be rare."
+    },
+    {
+      "episode": 23,
+      "title": "Separating Course Data",
+      "section": "Rendering & Lists",
+      "videoId": "SdIhu8ZpU0w",
+      "url": "https://www.youtube.com/watch?v=SdIhu8ZpU0w",
+      "duration": "7:55",
+      "summary": "Separating the course data into its own file: building the course objects (now with isPublished and tags fields), exporting a courses array from data.js, importing it into App, and rendering cards by array index — ending with the key realization that manual index wiring is error-prone and needs a loop (next video).",
+      "topics": [
+        {
+          "title": "Real apps are data-driven",
+          "detail": "The real-app pattern: you receive a set of data, process it, display it. This video lays the groundwork for everything after it."
+        },
+        {
+          "title": "Richer course objects",
+          "detail": "Each course object now holds title, lessons, price, isPublished (drives the badge condition) and tags. He notes you could derive 'has tags' from the data instead of a flag — left as something the viewer can now do."
+        },
+        {
+          "title": "data.js module",
+          "detail": "Create data.js (plain data, not code) and export const courses = [ ...objects... ]. Named export, imported in App to use the array. In a real project this role is played by a database/API — covered later in the course."
+        },
+        {
+          "title": "Rendering by index",
+          "detail": "courses[0], courses[1], courses[2] feed individual CourseCards (indexing starts at 0). Adding a third course means editing App again — he 'forgets' on purpose to show the flaw: data additions must display automatically, which a loop (next lesson) solves. In production the dashboard → database flow makes this moot."
+        },
+        {
+          "title": "Defaults still guard the data",
+          "detail": "A course with no price renders 'Free' via the zero default; writing price: 0 explicitly behaves the same because the condition keys on zero."
+        }
+      ],
+      "instructorExamples": [
+        "console.log of courses[0].title and courses[1].title to verify the imported data.",
+        "Alt+Shift+Down to duplicate a course block for the third course (70→28 lessons edit).",
+        "Adding a course to data.js but forgetting to wire its index in App — the exact bug that motivates map()."
+      ],
+      "projectSteps": [
+        "Moved course objects into exported courses array in data.js",
+        "Imported the array in App and rendered three cards by index",
+        "Demonstrated the missing-card bug that loops will fix"
+      ]
+    },
+    {
+      "episode": 24,
+      "title": "Rendering Courses With Map",
+      "section": "Rendering & Lists",
+      "videoId": "Tf-qRGX6bS4",
+      "url": "https://www.youtube.com/watch?v=Tf-qRGX6bS4",
+      "duration": "7:40",
+      "summary": "Rendering courses dynamically with map(): a refresher of the map higher-order function on numbers, then mapping the courses array to CourseCard components inside JSX, adding an id field and using it as the key prop. Adding a course to data.js now appears on the page automatically.",
+      "topics": [
+        {
+          "title": "map refresher",
+          "detail": "map is a higher-order function that runs a function on every element of an array and returns a new array: numbers.map(n => n * 2) turns [1,2,3,4] into [2,4,6,8]. Arrow-function shorthand drops the parentheses and return. Review the JS course's map lesson first if shaky."
+        },
+        {
+          "title": "Returning elements unchanged",
+          "detail": "map can also return each element as-is — the exact pattern used for components: for every course in courses, return its CourseCard."
+        },
+        {
+          "title": "map inside JSX",
+          "detail": "Inside the JSX braces: { courses.map(course => <CourseCard key={course.id} course={course} />) }. No intermediate variable needed."
+        },
+        {
+          "title": "id and key",
+          "detail": "An id property is added to every course object in data.js; key={course.id} on each rendered card — keys will be explained deeply in the next lessons but are required now."
+        },
+        {
+          "title": "Dynamic by construction",
+          "detail": "Adding course #5 and #6 to data.js makes them appear instantly with zero markup changes — the dashboard → database → page flow of real apps."
+        }
+      ],
+      "instructorExamples": [
+        "numbers.map(n => n * 2) printing 2, 4, 6, 8, then the same array returned unchanged.",
+        "Clicking through from courses.map to the data file to show nothing is invented.",
+        "Appending two new courses to data.js and watching both cards render."
+      ],
+      "projectSteps": [
+        "Added id to every course object",
+        "Replaced per-index cards with a single courses.map render",
+        "Passed key={course.id} on each CourseCard"
+      ]
+    },
+    {
+      "episode": 25,
+      "title": "Understanding List Keys",
+      "section": "Rendering & Lists",
+      "videoId": "gSRMzXQBqvI",
+      "url": "https://www.youtube.com/watch?v=gSRMzXQBqvI",
+      "duration": "2:33",
+      "summary": "A short chat about list keys: the key is like a national ID that lets React identify each element regardless of its position in the list, so deletions and reorders render correctly. He also puts the course id into the DOM as card-<id> on each card div, and shows the console warning when the key is removed.",
+      "topics": [
+        {
+          "title": "What the key is for",
+          "detail": "A unique identity per element (like a national ID). When course #5 (Git) is deleted, GitHub takes its visual spot, but React still knows which element is which through the key and re-renders correctly. Deleting, swapping and reordering are all tracked by key, not position."
+        },
+        {
+          "title": "Keys are required",
+          "detail": "Removing key={course.id} from the mapped CourseCard produces React's warning — the key must be present on list items."
+        },
+        {
+          "title": "Using the id in the DOM too",
+          "detail": "The object's id is also rendered into the card's HTML id via template literals: id={`card-${id}`}, producing card-1, card-2, ... — handy for inspecting that every element carries its identity."
+        },
+        {
+          "title": "Full understanding comes later",
+          "detail": "Deeper key experiments (why position-independent identity matters) are promised for later practical lessons."
+        }
+      ],
+      "instructorExamples": [
+        "Deleting the Git course (#5) and watching GitHub (#6) slide into its place while React keeps identities straight.",
+        "Inspecting the rendered cards to see card-1 through card-6 in the DOM."
+      ],
+      "projectSteps": [
+        "Added id={`card-${id}`} to the CourseCard wrapper div"
+      ]
+    },
+    {
+      "episode": 26,
+      "title": "Filtering Courses",
+      "section": "Rendering & Lists",
+      "videoId": "f6juP1NV23I",
+      "url": "https://www.youtube.com/watch?v=f6juP1NV23I",
+      "duration": "4:02",
+      "summary": "Filtering lists: the filter() higher-order function refresher, showing only special courses (HTML, React, GitHub), chaining filter().map() directly inside the JSX, and a second example filtering free courses (price === 0). He stresses this is plain JavaScript, not React magic.",
+      "topics": [
+        {
+          "title": "filter() refresher",
+          "detail": "filter runs a condition on every element and returns only those that pass: courses.filter(course => course.isSpecial === true). Logged result: three courses — HTML, React, GitHub. (map, filter and reduce were the higher-order functions to review from the JS course.)"
+        },
+        {
+          "title": "Arrow shorthand",
+          "detail": "The concise body without braces/return works here exactly as with map."
+        },
+        {
+          "title": "Chaining filter + map in JSX",
+          "detail": "{ courses.filter(course => course.isSpecial).map(course => <CourseCard ... />) }: each course is checked, passers flow straight into map and render; failures drop out. One chain, or keep the filter in a separate variable above the return — both shown."
+        },
+        {
+          "title": "This is JavaScript, not React",
+          "detail": "filter and map are JS higher-order functions; React only renders what they return."
+        },
+        {
+          "title": "Second condition example",
+          "detail": "course.price === 0 filters the free courses — React comes out as the free one."
+        }
+      ],
+      "instructorExamples": [
+        "specialCourses logged to the console: HTML, React, GitHub.",
+        "Swapping the isSpecial condition for price === 0 to show only free courses."
+      ],
+      "projectSteps": [
+        "Filtered the rendered list to special courses via filter().map() chain",
+        "Re-filtered by price === 0 to show only free courses"
+      ],
+      "note": "This episode's transcript was only available in the original Arabic; extracted directly from it."
+    },
+    {
+      "episode": 27,
+      "title": "Handling Empty Lists",
+      "section": "Rendering & Lists",
+      "videoId": "RPUt1jhXrm4",
+      "url": "https://www.youtube.com/watch?v=RPUt1jhXrm4",
+      "duration": "6:38",
+      "summary": "Handling empty lists: when a filter matches nothing it returns an empty array, and the user needs a clear message instead of a blank area. Multi-line ternary formatting with wrapping parentheses, and the length > 0 condition deciding between the list and a 'no courses' message.",
+      "topics": [
+        {
+          "title": "The empty-result problem",
+          "detail": "A user filters for free courses; if none match, filter returns an empty array and the page shows nothing — no way to tell whether it's empty or broken. You must handle this case with a message."
+        },
+        {
+          "title": "Multi-line ternary layout",
+          "detail": "For big true/false branches: condition on its own line, then ( true content ) and ( false content ) each wrapped in parentheses across lines. Pure formatting, keeps long JSX readable."
+        },
+        {
+          "title": "The length condition",
+          "detail": "filtered.length > 0 ? ( render the mapped cards ) : ( 'We have no big courses' message ). An empty array has length 0 — a reliable, explicit check."
+        },
+        {
+          "title": "Test data",
+          "detail": "'Big courses' = courses with lessons > 100 (none — triggers the empty message); changing to > 50 matches JS (70) and React (80) and renders the cards."
+        }
+      ],
+      "instructorExamples": [
+        "Toggling the lessons threshold between 100 (empty message) and 50 (two cards) to prove both branches.",
+        "console proof that the filtered array's length is 0 when nothing matches."
+      ],
+      "projectSteps": [
+        "Filtered big courses and rendered them only when the result is non-empty",
+        "Added the empty-state message in the false branch"
+      ],
+      "note": "He points out this combined code would terrify a day-one learner — by this lesson you write it easily, which is the point of the step-by-step buildup."
+    },
+    {
+      "episode": 28,
+      "title": "Create Stats Component",
+      "section": "Rendering & Lists",
+      "videoId": "pjVTmmIpb_I",
+      "url": "https://www.youtube.com/watch?v=pjVTmmIpb_I",
+      "duration": "7:33",
+      "summary": "Creating a Stats component: passing the courses array down and computing live counts — total courses (length), free courses (filter price, with the ?? fallback for a missing price key), and special courses (filter isSpecial) — more deliberate practice on props, destructuring and higher-order functions.",
+      "topics": [
+        {
+          "title": "Stats component idea",
+          "detail": "A stats box above the courses showing numbers like total courses, free courses, special courses. New component, exported and rendered in App, receiving the courses array as a prop; destructured on receipt and console-verified."
+        },
+        {
+          "title": "Total count",
+          "detail": "courses.length is the total."
+        },
+        {
+          "title": "Free count with a data pitfall",
+          "detail": "courses.filter(c => c.price === 0).length undercounts: a course whose price key is missing entirely isn't 0, it's undefined. The default value from lesson 15 lives in CourseCard, not here — don't mix them up. Fix: nullish coalescing, (c.price ?? 0) === 0, so a missing price counts as free."
+        },
+        {
+          "title": "Special count",
+          "detail": "Same pattern with isSpecial === true: filter then length. Result on the current data: 6 total, 3 special."
+        },
+        {
+          "title": "Same defenses apply",
+          "detail": "If the incoming stats data itself could be empty/missing, apply the same guards (defaults, empty-state handling) learned for the cards."
+        }
+      ],
+      "instructorExamples": [
+        "The free-count bug live: removing a course's price key makes the count wrong until ?? 0 fixes it.",
+        "Ctrl+click on the passed prop to jump to the data source."
+      ],
+      "projectSteps": [
+        "Created the Stats component and passed courses into it",
+        "Computed and displayed total, free and special course counts",
+        "Handled the missing-price case with ?? 0"
+      ],
+      "note": "Auto-translation dropped many code identifiers; the computations and the ?? fix are as demonstrated."
+    },
+    {
+      "episode": 29,
+      "title": "Events Introduction",
+      "section": "Events",
+      "videoId": "AZDtlbnkbFI",
+      "url": "https://www.youtube.com/watch?v=AZDtlbnkbFI",
+      "duration": "2:22",
+      "summary": "Events introduction: the same events known from JavaScript (click, paste, select...) — nothing new. He wires a button's onClick to a function that prints the course name to the console, just to establish the idea before going deeper.",
+      "topics": [
+        {
+          "title": "Events are the JS events you know",
+          "detail": "Click, paste, select-box changes — no new concept, now used inside React components."
+        },
+        {
+          "title": "First onClick",
+          "detail": "Define a function whose job is one action (here: print the course name to the console), then attach it to a button with onClick={functionName}. 'When I click it, run this function' — the naming says it."
+        },
+        {
+          "title": "Reading data from the closure",
+          "detail": "The handler prints the course's data from the surrounding scope — a first taste of handlers acting on component data."
+        }
+      ],
+      "instructorExamples": [
+        "A button on the card that prints the course name on every click, right under the new stats box."
+      ],
+      "projectSteps": [
+        "Added a button to the course card and wired onClick to a console-logging function"
+      ],
+      "note": "Intro-only lesson by design."
+    },
+    {
+      "episode": 30,
+      "title": "Passing Arguments To Event Handlers",
+      "section": "Events",
+      "videoId": "ehRNEYZSbdk",
+      "url": "https://www.youtube.com/watch?v=ehRNEYZSbdk",
+      "duration": "3:40",
+      "summary": "Passing arguments to event handlers: the terminology (onClick prop, event handler), why onClick={handler('msg')} fires immediately on render, and the arrow-function wrapper (onClick={() => handler('msg')}) that defers the call to click time. Two buttons send different messages to one shared handler.",
+      "topics": [
+        {
+          "title": "Terminology",
+          "detail": "onClick is a prop you pass to React telling it what to execute when the event occurs; the function you trigger is the event handler — it performs an action when the chosen event happens. All covered before in the JS course."
+        },
+        {
+          "title": "The immediate-invocation trap",
+          "detail": "Writing onClick={handleClick('Hello')} calls the function while the component renders — it runs as soon as the page opens, before any click. Demonstrated live."
+        },
+        {
+          "title": "Arrow-function wrapper",
+          "detail": "onClick={() => handleClick('Hello')}: the arrow function does nothing at render time; on click it calls the handler with your argument. This is why handlers with arguments are always wrapped."
+        },
+        {
+          "title": "One handler, many senders",
+          "detail": "A 'Save Course' button sends 'Save Course' and a 'Share Course' button sends 'Share Course' to the same function, which prints whichever message arrived — the argument lets one handler serve many actions."
+        }
+      ],
+      "instructorExamples": [
+        "The console message appearing on page load when the handler is passed with parentheses — the bug the arrow wrapper fixes.",
+        "Save and Share buttons both calling the same handler with different messages."
+      ],
+      "projectSteps": [
+        "Refactored the click handler to take a message parameter",
+        "Wired two buttons through arrow-function wrappers with different arguments"
+      ]
+    },
+    {
+      "episode": 31,
+      "title": "Understanding The Event Object",
+      "section": "Events",
+      "videoId": "EFwc9fDexLw",
+      "url": "https://www.youtube.com/watch?v=EFwc9fDexLw",
+      "duration": "3:38",
+      "summary": "Understanding the event object: the handler automatically receives an event object on click, and from it you can read the event type (e.type → 'click', a PointerEvent) and the clicked element via e.currentTarget — then use it like any DOM element (textContent, className, add classes).",
+      "topics": [
+        {
+          "title": "The event object arrives by itself",
+          "detail": "With onClick={showInfo} and function showInfo(e), React passes the event object on click — no argument passing needed. console.log(e) shows the full object in the console."
+        },
+        {
+          "title": "Reading the event",
+          "detail": "e.type is the event name ('click'); the object itself is a PointerEvent. Everything about what happened lives on it."
+        },
+        {
+          "title": "currentTarget",
+          "detail": "e.currentTarget is the element you clicked. Once you hold it, it's a normal DOM element: read its textContent, its className, or add a class to it — demonstrated by printing the button's text ('show event info') and class ('show')."
+        },
+        {
+          "title": "Why it matters",
+          "detail": "Knowing what event occurred and where lets you take different actions per event — the basis of games and complex interactions (click vs double-click vs right-click). Explained in depth in the JS course."
+        }
+      ],
+      "instructorExamples": [
+        "Drilling into the logged event object to find type and currentTarget among its properties.",
+        "Reading the button's own text and class list from e.currentTarget."
+      ],
+      "projectSteps": [
+        "Replaced the two buttons with one 'Info' button",
+        "Logged and inspected the event object, its type and currentTarget"
+      ]
+    },
+    {
+      "episode": 32,
+      "title": "Event Propagation",
+      "section": "Events",
+      "videoId": "DLN7diHRud0",
+      "url": "https://www.youtube.com/watch?v=DLN7diHRud0",
+      "duration": "3:42",
+      "summary": "Event propagation (bubbling): clicking a button inside a card fires both the button's handler and the card's onClick, because the event bubbles up through parents. Stopping it with e.stopPropagation() in the child's handler so only the button's action runs.",
+      "topics": [
+        {
+          "title": "Bubbling",
+          "detail": "An event on a child element propagates upward through its parents. With onClick on the card and onClick on the button inside it, clicking the button triggers the button's function and then the card's function — the event keeps rising until it finds the parent's handler."
+        },
+        {
+          "title": "Demo setup",
+          "detail": "The card gets an onClick that logs a message; clicking anywhere on the card (including the button area) logs it — proof the click reaches the parent."
+        },
+        {
+          "title": "stopPropagation",
+          "detail": "In the child's handler, take the event parameter and call e.stopPropagation() — no autocomplete, memorize it. Now the button's click runs only the button's function; clicking elsewhere on the card still runs the card's function."
+        },
+        {
+          "title": "Why it's important",
+          "detail": "Far more important than it looks in this simple demo; the groundwork is being laid for later lessons where nested interactive elements are everywhere."
+        }
+      ],
+      "instructorExamples": [
+        "Clicking the button and watching both messages log (button's, then card's) before the fix.",
+        "After stopPropagation: button click logs only its own message, card body click still logs the card's."
+      ],
+      "projectSteps": [
+        "Added a card-level onClick handler",
+        "Stopped the button's event from bubbling with e.stopPropagation()"
+      ]
+    },
+    {
+      "episode": 33,
+      "title": "What Is State ?",
+      "section": "State",
+      "videoId": "ywmqJ5QZ5N4",
+      "url": "https://www.youtube.com/watch?v=ywmqJ5QZ5N4",
+      "duration": "7:24",
+      "summary": "What is state — the theory lesson. State is the current condition of a thing; in React it is the data React reserves for a component so it survives between renders. Shopping-cart and dark/light-mode examples, 'state is the component's memory', each component owns its state, and updating state makes React re-render just the affected part.",
+      "topics": [
+        {
+          "title": "The word 'state'",
+          "detail": "Means the current condition of something (its meaning comes from context: state of California vs state of the application). In React: the state of a specific thing in your UI."
+        },
+        {
+          "title": "Shopping cart example",
+          "detail": "Add a product, keep browsing, add another; open the cart and everything is there; increase a product from 1 to 2 or remove it. The cart's contents persisting and updating is exactly the state idea."
+        },
+        {
+          "title": "Dark/light mode example",
+          "detail": "Flip the site from light to dark and it stays dark as you move between pages — the mode is stored in state."
+        },
+        {
+          "title": "State = component memory",
+          "detail": "Data React reserves for the component that travels with it between renders. Each component has its own state; a component with nothing changing needs no state at all."
+        },
+        {
+          "title": "Update → re-render",
+          "detail": "Updating state asks React to re-render the component — only the modified part, not the whole page. The likes counter picture: button → update function changes count 0→1 → React re-runs the component function, recalculates, and updates just that paragraph in the DOM to reflect the new data."
+        },
+        {
+          "title": "Theory is a warm-up",
+          "detail": "If none of this clicked yet, that's fine — it exists so the practical code in the next lessons feels familiar. Behind-the-scenes storage details come later."
+        }
+      ],
+      "instructorExamples": [
+        "E-commerce cart: add products, change quantities, remove — state persists across pages.",
+        "Likes counter diagram: increase button, update function, count 0→1, paragraph re-rendered alone."
+      ],
+      "projectSteps": [],
+      "note": "This episode's transcript was only available in the original Arabic; extracted directly from it."
+    },
+    {
+      "episode": 34,
+      "title": "Create A Counter With useState Hook",
+      "section": "State",
+      "videoId": "TtC0m3eL7GY",
+      "url": "https://www.youtube.com/watch?v=TtC0m3eL7GY",
+      "duration": "8:35",
+      "summary": "Building a counter with the useState hook: what useState returns (a value and its updater function), array destructuring to name them [count, setCount], the initial value, and wiring an Increase button — including why the updater is wrapped in its own function instead of being called directly in onClick.",
+      "topics": [
+        {
+          "title": "Counter component setup",
+          "detail": "New Counter component file, exported and rendered in App below the courses; old demo data removed."
+        },
+        {
+          "title": "useState",
+          "detail": "import { useState } from 'react'. Calling useState(0) returns an array of two elements: the current value (starts at the initial value 0) and the function that manages that value. Curious learners can jump into React's source to see how it's built — not recommended for beginners."
+        },
+        {
+          "title": "Array destructuring",
+          "detail": "const [count, setCount] = useState(0) names the two returned elements. Changing the initial value to 20 makes the console show 20 — proof of which element is which."
+        },
+        {
+          "title": "The increase flow",
+          "detail": "A handleIncrease function calls setCount(count + 1); the button's onClick runs handleIncrease. Clicking increments 1, 2, 3...; a page refresh resets to the initial value (persisting state comes later)."
+        },
+        {
+          "title": "Why wrap in a function",
+          "detail": "onClick={setCount(count + 1)} would call the updater during render — React literally errors that you can't update during render. Same lesson as the events videos: wrap in a function so it runs on click, not at render. After showing it, he inlines the arrow wrapper and drops the extra function: the whole counter logic is one line."
+        }
+      ],
+      "instructorExamples": [
+        "Logging the two elements useState returns to see value + function.",
+        "React's own 'too many re-renders / cannot update during render' error proving the direct-call trap."
+      ],
+      "projectSteps": [
+        "Created the Counter component with useState(0)",
+        "Increase button increments via setCount(count + 1)",
+        "Verified re-render on each click and reset on refresh"
+      ]
+    },
+    {
+      "episode": 35,
+      "title": "Use State To Show And Hide Counter",
+      "section": "State",
+      "videoId": "Iaip7xVczWY",
+      "url": "https://www.youtube.com/watch?v=Iaip7xVczWY",
+      "duration": "7:27",
+      "summary": "Using state to show and hide the counter: a Decrease button first, then an isVisible state with Show/Hide buttons, the ternary and && render patterns, proving state updates even while hidden, and finally merging both buttons into one toggle button with setIsVisible(!isVisible) whose label is derived, not stored.",
+      "topics": [
+        {
+          "title": "Decrease button",
+          "detail": "Copy the Increase button, change the text to Decrease and the update to count - 1. No negative-number guard yet — noted as missing logic."
+        },
+        {
+          "title": "React DevTools state view",
+          "detail": "The Components tab shows the Counter's live state values; both states (count and visibility) appear and update there."
+        },
+        {
+          "title": "isVisible state",
+          "detail": "const [isVisible, setIsVisible] = useState(true) — initial value depends on your idea: he wants the counter visible at first. Show button: setIsVisible(true); Hide button: setIsVisible(false). Paragraph rendered with isVisible ? <p>...</p> : null, then the && equivalent."
+        },
+        {
+          "title": "State lives independent of visibility",
+          "detail": "Increasing the counter while its paragraph is hidden works fine (count reached 22 while hidden); Show reveals the current value. State is the component's memory, on or off screen."
+        },
+        {
+          "title": "One toggle button",
+          "detail": "Two buttons is wrong UX; use one: onClick={() => setIsVisible(!isVisible)} — 'not isVisible' flips the current boolean (true→false→true). This toggle technique will be used constantly."
+        },
+        {
+          "title": "Derive, don't store",
+          "detail": "The button's text is a ternary in the JSX: isVisible ? 'Hide' : 'Show'. The label is derived from state, never stored in state itself."
+        }
+      ],
+      "instructorExamples": [
+        "Counting up to 22 with the paragraph hidden, then showing it to reveal 22.",
+        "Button text switching Hide→Show→Hide as the box toggles."
+      ],
+      "projectSteps": [
+        "Added Decrease button",
+        "Added isVisible state with Show and Hide buttons",
+        "Merged into a single toggle button with a derived label"
+      ],
+      "note": "This episode's transcript was only available in the original Arabic; extracted directly from it."
+    },
+    {
+      "episode": 36,
+      "title": "Toggle Course Description With State",
+      "section": "State",
+      "videoId": "3tZ0L758Fl8",
+      "url": "https://www.youtube.com/watch?v=3tZ0L758Fl8",
+      "duration": "8:57",
+      "summary": "Applying show/hide per course card: each card gets a description field and its own toggle button, proving state is independent per component instance — and a bonus exercise, invented live, to hide the button entirely for courses that have no description.",
+      "topics": [
+        {
+          "title": "Per-card state",
+          "detail": "Adding a description to the course data and a Show/Hide Description button to CourseCard gives every card its own independent state: toggling one card never affects the others, because each rendered component instance owns its state."
+        },
+        {
+          "title": "Naming states descriptively",
+          "detail": "Name the state after what it controls (e.g. showDescription) — not a long name, a clear one."
+        },
+        {
+          "title": "Hidden by default",
+          "detail": "This time the initial value is false: descriptions start hidden, the button reads 'Show Description'."
+        },
+        {
+          "title": "Plumbing the new field",
+          "detail": "The description travels data.js → prop → destructured variable → conditional paragraph; the button label flips with the same ternary pattern."
+        },
+        {
+          "title": "Exercise: no description, no button",
+          "detail": "Courses without a description shouldn't show the button at all. Solution: { description && <button>... } — the button renders only when the field exists. Adding a description to the React course makes its button appear instantly."
+        }
+      ],
+      "instructorExamples": [
+        "Toggling three cards independently to prove state isolation.",
+        "The React course gaining a button the moment a description is added to its data — he had the viewer pause and solve it first."
+      ],
+      "projectSteps": [
+        "Added description to course data and piped it through props",
+        "Per-card show/hide description toggle",
+        "Conditionally rendered the button only when a description exists (the same true/false conditional-render logic from earlier lessons)"
+      ],
+      "note": "Auto-translation dropped some identifiers; the state/props flow is as demonstrated. The transcript names the toggle condition inconsistently (auto-translation); the topic follows the video title and the description field he adds in this lesson."
+    },
+    {
+      "episode": 37,
+      "title": "Change Styles Based On State",
+      "section": "State",
+      "videoId": "a0yvIwUbiBY",
+      "url": "https://www.youtube.com/watch?v=a0yvIwUbiBY",
+      "duration": "5:01",
+      "summary": "Changing styles based on state: the counter gets a full visual refresh, and the count badge switches color by value — blue at zero, green above zero, red below zero — by computing a class name from the count state with if/else-if conditions.",
+      "topics": [
+        {
+          "title": "Prepared classes",
+          "detail": "Three CSS classes are ready in the counter's CSS file: 'zero' (default blue), 'positive' (above zero, green), 'negative' (below zero, red). The point is the React logic, not the CSS."
+        },
+        {
+          "title": "Compute the class from state",
+          "detail": "let countClass = 'zero' as the default; if (count > 0) countClass = 'positive'; else if (count < 0) countClass = 'negative'. The condition runs against the count state on every render."
+        },
+        {
+          "title": "Combining classes",
+          "detail": "The badge paragraph needs both its base 'badge' class and the state class: className built as a string containing 'badge' plus the computed variable."
+        },
+        {
+          "title": "No state for the color",
+          "detail": "DevTools shows only two states (count, show/hide) — the color is derived from count, not stored. Derived values never get their own state."
+        },
+        {
+          "title": "Suggested exercises",
+          "detail": "Set a specific class at a specific number; show a message when the count reaches a target. Same conditional pattern, self-driven practice."
+        }
+      ],
+      "instructorExamples": [
+        "Counting up: badge turns green; back through zero: blue; below zero: red — with DevTools open watching the state drive it."
+      ],
+      "projectSteps": [
+        "Redesigned the counter and page styling",
+        "Badge class now switches zero/positive/negative from the count state"
+      ]
+    },
+    {
+      "episode": 38,
+      "title": "Reset And Limit Counter With State",
+      "section": "State",
+      "videoId": "nVdDpa73HA4",
+      "url": "https://www.youtube.com/watch?v=nVdDpa73HA4",
+      "duration": "5:32",
+      "summary": "Reset and limit logic for the counter: a Reset button that sets count straight to zero, disabling buttons with the disabled attribute driven by state conditions (Reset and Decrease off at zero, Increase off at the cap), and why >= 10 beats === 10 when other code paths could change the value.",
+      "topics": [
+        {
+          "title": "Reset button",
+          "detail": "A third button: setCount(0) unconditionally — no adding or subtracting, just set the value to zero."
+        },
+        {
+          "title": "disabled driven by state",
+          "detail": "At count 0 the Reset button shouldn't be clickable: disabled={count === 0}. Same condition on Decrease so the counter never goes negative — the missing guard from the earlier lesson."
+        },
+        {
+          "title": "Capping the Increase",
+          "detail": "Ten products max: disabled={count === 10} stops Increase at 10."
+        },
+        {
+          "title": "=== vs >= for safety",
+          "detail": "If the only way count changes is this button, === 10 is fine. If anything else could push it past (a glitch to 11), the === cap silently fails and counting runs away; >= 10 keeps the button disabled until the value drops back below the cap."
+        },
+        {
+          "title": "CSS prep habit",
+          "detail": "Styles for planned lessons (including the disabled look) are prepared before recording; mid-video ideas get styled after and shown next lesson."
+        }
+      ],
+      "instructorExamples": [
+        "Increasing to 10 locks Increase; resetting returns to zero and locks Reset and Decrease.",
+        "The 'count to a billion' failure mode if the cap only checks equality."
+      ],
+      "projectSteps": [
+        "Added Reset button setting count to 0",
+        "Disabled Reset/Decrease at 0 and Increase at the 10 cap",
+        "Prepared disabled-button styles"
+      ]
+    },
+    {
+      "episode": 39,
+      "title": "Update Text With State",
+      "section": "State",
+      "videoId": "G6u_ucK9PfQ",
+      "url": "https://www.youtube.com/watch?v=G6u_ucK9PfQ",
+      "duration": "4:30",
+      "summary": "Updating text with state: a Name Preview mini-app — a controlled input whose value lives in state, onChange reading e.target.value into setName on every keystroke, a live preview paragraph, and a Clear button that empties the state.",
+      "topics": [
+        {
+          "title": "Preview component",
+          "detail": "New component file with useState imported from React; const [name, setName] = useState('') — the input's initial value is an empty string."
+        },
+        {
+          "title": "Controlled input",
+          "detail": "The input's value={name} ties it to state, and onChange={(e) => setName(e.target.value)} feeds every keystroke back into state — the same e.target from the events lessons, now reading .value."
+        },
+        {
+          "title": "Live preview",
+          "detail": "A paragraph renders {name} below the input, updating on every keystroke."
+        },
+        {
+          "title": "Clear button",
+          "detail": "A button calling setName('') empties the input and preview at once."
+        },
+        {
+          "title": "Trivial app, serious concept",
+          "detail": "This exact pattern scales to real projects; big apps are these small ideas composed — don't be intimidated by more code around them."
+        }
+      ],
+      "instructorExamples": [
+        "Typing in the field and watching the preview mirror it live.",
+        "Clear button emptying both input and preview."
+      ],
+      "projectSteps": [
+        "Built the Name Preview component with a controlled input",
+        "Added live preview paragraph and Clear button",
+        "Rendered it in App below the form area"
+      ]
+    },
+    {
+      "episode": 40,
+      "title": "Search And Filter Courses With State",
+      "section": "State",
+      "videoId": "W8Op0sWshWk",
+      "url": "https://www.youtube.com/watch?v=W8Op0sWshWk",
+      "duration": "7:04",
+      "summary": "Searching and filtering courses with state: six more courses added to the data, a search input in App feeding a search state, filter + toLowerCase + includes to match course titles, rendering filteredCourses instead of courses, and piping the filtered list into the Stats component so the numbers follow the search.",
+      "topics": [
+        {
+          "title": "Setup notes",
+          "detail": "Six extra courses added for realistic searching; new HTML classes and CSS are provided on the lesson page of the Elzero platform (link in the video description)."
+        },
+        {
+          "title": "The concept is not trivial",
+          "detail": "The Name Preview looked trivial, but 'type here, filter there' is the foundation of real search/filter features."
+        },
+        {
+          "title": "Search state",
+          "detail": "const [search, setSearch] = useState('') — empty string means 'not searching yet', so all courses show initially."
+        },
+        {
+          "title": "Case-insensitive matching",
+          "detail": "const filteredCourses = courses.filter(c => c.title.toLowerCase().includes(search.toLowerCase())): typing 'HT' keeps HTML (title contains 'ht') and drops CSS. Both sides lowercased to avoid case issues."
+        },
+        {
+          "title": "The input",
+          "detail": "A label + text input above the list; onChange takes e.target.value into setSearch, exactly like the Name Preview. The rendered list switches from courses to filteredCourses."
+        },
+        {
+          "title": "Live stats",
+          "detail": "Passing filteredCourses (instead of courses) into the Stats component makes the statistics update as you search — one line, huge effect."
+        }
+      ],
+      "instructorExamples": [
+        "Search 'H' leaves only HTML; search 'IT' leaves Git and GitHub (vs PHP, TypeScript, Command Line for other terms).",
+        "Stats recomputing live as the search narrows the list."
+      ],
+      "projectSteps": [
+        "Added search state and input to App",
+        "Filtered course titles case-insensitively",
+        "Rendered filteredCourses and fed them to Stats"
+      ]
+    },
+    {
+      "episode": 41,
+      "title": "Filter Courses By Type And Price",
+      "section": "State",
+      "videoId": "_pCZM2kwuW0",
+      "url": "https://www.youtube.com/watch?v=_pCZM2kwuW0",
+      "duration": "12:54",
+      "summary": "Filter by course type: a select box (All / Free / Paid) driven by a typeFilter state, the filter logic with early returns and a fall-through 'return true' for 'all', and the crucial insight that the type filter must run on the search-filtered list, not the original courses, so both filters compose.",
+      "topics": [
+        {
+          "title": "typeFilter state and select box",
+          "detail": "const [typeFilter, setTypeFilter] = useState('all'); a select with options all/free/paid, its value bound to the state and onChange writing e.target.value back — same controlled-input pattern as the search field."
+        },
+        {
+          "title": "The filter logic",
+          "detail": "Filter the list with: if (typeFilter === 'free') return course.price === 0; if (typeFilter === 'paid') return course.price > 0; return true. The final return true is the trick: 'all' never enters either if, so every course passes."
+        },
+        {
+          "title": "Walk-through of each branch",
+          "detail": "Step-by-step trace: choosing 'free' enters the first if and keeps or drops each course by price; choosing 'paid' skips to the second if; choosing 'all' skips both and returns everything."
+        },
+        {
+          "title": "Compose filters in the right order",
+          "detail": "The type filter reads from filteredCourses (the search result), not the original courses — otherwise choosing a type silently discards the search. Chained this way, search and type update together live; DevTools shows both states."
+        },
+        {
+          "title": "Numbers on screen",
+          "detail": "With 12 courses: 3 free, 9 paid. Searching 'IT' leaves Git + GitHub (neither free); 'L' leaves two free + the paid HTML; stats follow whichever list you pass them."
+        },
+        {
+          "title": "Naming is a science",
+          "detail": "His own names (filteredCourses vs typeCourses) are teaching-shot names, not by-the-book; in real projects pick names that say exactly what each list holds — bad naming misleads even its author."
+        }
+      ],
+      "instructorExamples": [
+        "Typing 'IT' with type=free showing nothing (an empty state worth handling), type=paid showing two.",
+        "Letter 'L': two free courses + paid HTML under 'all'; one course under 'paid'."
+      ],
+      "projectSteps": [
+        "Added typeFilter state and the All/Free/Paid select",
+        "Filtered by price rules with the return-true fall-through",
+        "Chained the type filter onto the search-filtered list and re-pointed Stats"
+      ]
+    },
+    {
+      "episode": 42,
+      "title": "Filter Special Courses With Checkbox",
+      "section": "State",
+      "videoId": "x3yOW8o0f3U",
+      "url": "https://www.youtube.com/watch?v=x3yOW8o0f3U",
+      "duration": "7:40",
+      "summary": "The third filter — a 'special courses' checkbox — and the full integration of all filters working together (search text + type select + special checkbox), plus a new 'paid' counter added to the Stats component. Final filters lesson; the naming caveat and his no-script teaching approach close it out.",
+      "topics": [
+        {
+          "title": "Special-only checkbox state",
+          "detail": "A boolean state (default false = show everything) toggled by a checkbox: checked means 'only special courses'. Same pattern as the type filter: if the flag is on, keep courses with isSpecial === true; if off, return every course."
+        },
+        {
+          "title": "Checkbox wiring",
+          "detail": "The checkbox is a controlled input like the others: its checked value comes from the boolean state and onChange flips it — no id/name attributes needed for the demo."
+        },
+        {
+          "title": "All filters composed",
+          "detail": "Search text, type select and special checkbox all chain onto the same list and re-render together; every combination works (e.g. special + free shows only Command Line; special shows Command Line and GitHub)."
+        },
+        {
+          "title": "Stats extended to four",
+          "detail": "The Stats component gains a paid counter (price > 0) alongside total, free and special; stats receive the fully filtered list, so 'total' means the total after filtering — 12/3 free/9 paid with no filters, shrinking as filters apply."
+        },
+        {
+          "title": "Teaching without a script",
+          "detail": "Over 90% of the ideas come to him as he records — by design, so viewers see real mistakes, fixes and research. Excuse the naming; in company code it would be review-grade."
+        }
+      ],
+      "instructorExamples": [
+        "Checking 'special' after searching: only the special courses within the current search results remain.",
+        "Stats reading total 12, free 3, paid 9, special 5 unfiltered — and dropping to 1/1/0/1 under special+free."
+      ],
+      "projectSteps": [
+        "Added the special-only checkbox and its boolean state",
+        "Composed search + type + special filters on one list",
+        "Added the paid counter to Stats"
+      ],
+      "note": "Auto-translation dropped several identifiers; filter semantics are as demonstrated. This ends the filters arc."
+    }
+  ]
+}
