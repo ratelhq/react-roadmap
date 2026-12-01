@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 43,
-    "totalDurationSeconds": 17914,
+    "episodeCount": 45,
+    "totalDurationSeconds": 18632,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -49,7 +49,7 @@
       "name": "State",
       "episodeRange": [
         33,
-        43
+        45
       ]
     }
   ],
@@ -1665,15 +1665,15 @@
       "videoId": "0l34u8su4MY",
       "url": "https://www.youtube.com/watch?v=0l34u8su4MY",
       "duration": "13:55",
-      "summary": "Merging the three separate filters (search text, free/paid select, special checkbox) into one filteredCourses list. Instead of searching for matches, each condition throws out the courses you do not want with return false, and whatever remains is shown. He also covers whether to keep filters separate or combine them, and a mistake with the search condition fixed by negating it with !.",
+      "summary": "Merging the three separate filters (search text, free/paid select, special checkbox) into one allFilteredCourses list. Instead of searching for matches, each condition throws out the courses you do not want with return false, and whatever remains is shown. He also covers whether to keep filters separate or combine them, and a mistake with the search condition fixed by negating it with !.",
       "topics": [
         {
           "title": "Separate or combined filters",
           "detail": "There is no right or wrong: it depends on your logic. Separate filters are easier to test case by case; with very complex logic, merging everything at once can let a case slip by unnoticed. Here the three filters (search text, free/paid, special only) get merged into one."
         },
         {
-          "title": "One filteredCourses variable",
-          "detail": "A new filteredCourses variable runs .filter() on the main courses data, and the old separate filtered lists are no longer used. First he logs each course to the console and returns true, so every course stays. Then he passes filteredCourses to both the Stats component and the courses list on the page."
+          "title": "One allFilteredCourses variable",
+          "detail": "A new allFilteredCourses variable runs .filter() on the main courses data, and the old separate filtered lists are no longer used. First he logs each course to the console and returns true, so every course stays. Then he passes allFilteredCourses to both the Stats component and the courses list on the page."
         },
         {
           "title": "Early return: remove what you do not want",
@@ -1698,11 +1698,91 @@
         "Using the first (wrong) condition without !: typing 'tm' removes the HTML course instead of keeping it."
       ],
       "projectSteps": [
-        "Created filteredCourses with .filter() on the main courses data and passed it to Stats and the course list",
+        "Created allFilteredCourses with .filter() on the main courses data and passed it to Stats and the course list",
         "Rewrote the search, free/paid and special conditions as early return false checks",
         "Fixed the search condition by negating it with !"
       ],
-      "note": "Built from the original Arabic transcript of the video; variable names are as spoken, so exact spelling on screen may differ slightly."
+      "note": "Built from the original Arabic transcript of the video, plus the code on screen in lessons 44 and 45 (variable names such as allFilteredCourses checked there)."
+    },
+    {
+      "episode": 44,
+      "title": "Reset All Course Filters",
+      "section": "State",
+      "videoId": "rZa8sfNb6gQ",
+      "url": "https://www.youtube.com/watch?v=rZa8sfNb6gQ",
+      "duration": "4:32",
+      "summary": "A Reset button that returns all three filters (search text, free/paid select, special-only checkbox) to their defaults in one click, and is disabled when the filters are already at their defaults. He then moves the logic inline into the button's attributes.",
+      "topics": [
+        {
+          "title": "A resetFilters function",
+          "detail": "One function controls several states at once and returns them to their defaults: setSearch sets the search back to an empty value, setTypeFilter sets the free/paid filter back to 'all', and setSpecialOnly sets the special checkbox back to false."
+        },
+        {
+          "title": "The Reset button",
+          "detail": "A button labeled Reset is added after the label, with type=\"button\" and onClick set to the function. Clicking it brings everything back to how it was."
+        },
+        {
+          "title": "Disable the button at defaults",
+          "detail": "The button gets a disabled attribute that is true only when every state is at its initial value: search === \"\" && typeFilter === \"all\" && !specialOnly. Breaking any one of these conditions enables the button again."
+        },
+        {
+          "title": "Doing it inline",
+          "detail": "He comments out the separate function and writes the same logic inside an arrow function on the button, so everything about the button lives in one place. The old function stays commented in the code for the platform and is removed later. The disabled condition relies only on the state values."
+        }
+      ],
+      "instructorExamples": [
+        "Typing a search, picking a type and ticking special, then clicking Reset: everything returns to the default view.",
+        "With all filters at their defaults, the Reset button is disabled."
+      ],
+      "projectSteps": [
+        "Created a resetFilters function that sets search to empty, type filter to 'all' and special-only to false",
+        "Added a Reset button with onClick calling it",
+        "Added a disabled condition that checks all three states are at their defaults",
+        "Moved the reset logic into an inline arrow function on the button"
+      ],
+      "note": "Transcript and code checked against the code frames on screen in the video. The reset logic ends up inline on the button: onClick={() => { setSearch(\"\"); setTypeFilter(\"all\"); setSpecialOnly(false) }} and disabled={search === \"\" && typeFilter === \"all\" && !specialOnly}."
+    },
+    {
+      "episode": 45,
+      "title": "Extract Course Filters Component",
+      "section": "State",
+      "videoId": "ntfYhw2jE38",
+      "url": "https://www.youtube.com/watch?v=ntfYhw2jE38",
+      "duration": "7:26",
+      "summary": "Moves the whole filter block (search, free/paid select, special checkbox, Reset) out of App into its own CoursesFilter component in src/components. State stays in App and is passed down as props. The CSS moves to its own file. A review of components, props and organizing code.",
+      "topics": [
+        {
+          "title": "Why extract it",
+          "detail": "A review lesson: components, props sent from parent to child, and organizing code. The filter block (the div with class courses-search) should not live in App in its current form, so it is cut out and given its own component."
+        },
+        {
+          "title": "A new CoursesFilter component",
+          "detail": "A new file src/components/CoursesFilter.jsx with function CoursesFilter that returns the cut JSX, exported as default. At first it starts with props as the parameter and a console.log(props), with the parts that need data temporarily commented out so nothing errors."
+        },
+        {
+          "title": "Passing the state down as props",
+          "detail": "In App he imports CoursesFilter and places it right under Stats where the filter was: <CoursesFilter search={search} setSearch={setSearch} typeFilter={typeFilter} setTypeFilter={setTypeFilter} specialOnly={specialOnly} setSpecialOnly={setSpecialOnly} />. He logs props to see what arrives, then destructures them in the parameters: { search, setSearch, typeFilter, setTypeFilter, specialOnly, setSpecialOnly }."
+        },
+        {
+          "title": "Moving the CSS",
+          "detail": "The filter rules (courses-search, courses-search-label, courses-search-controls and the rest) are cut from App.css into a new courses-filter.css next to the component, imported in CoursesFilter.jsx. App.css keeps only the rest, such as the .courses grid. He checks in the browser that everything still looks the same."
+        },
+        {
+          "title": "useState stays in App",
+          "detail": "CoursesFilter does not call useState: the state and its setters stay in App, which sends them to the child. App is much shorter now, and he says the filtering logic could be shortened further by moving it elsewhere, which he leaves for a later lesson."
+        }
+      ],
+      "instructorExamples": [
+        "Typing 'it' with Paid Courses selected: Git and GitHub remain; stats show Free 0, Paid 2, Special 1.",
+        "Free, paid, special-only and Reset all still work from the new component, and the page looks the same."
+      ],
+      "projectSteps": [
+        "Created src/components/CoursesFilter.jsx and moved the filter markup into it",
+        "Imported it in App under Stats and passed search, typeFilter and specialOnly with their setters as props",
+        "Destructured the props in the component parameters",
+        "Moved the filter CSS from App.css into courses-filter.css and imported it in the component"
+      ],
+      "note": "Transcript and code checked against the code frames on screen in the video (file and prop names verified on screen)."
     }
   ]
 }

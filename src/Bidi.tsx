@@ -57,10 +57,24 @@ function split(m: string): [string, number][] {
   return out
 }
 
-/** In Arabic, isolates runs of English / code (Latin terms, commands, tags) so punctuation and order stay correct. */
-export function Bidi({ text }: { text: string }) {
-  const { i18n } = useTranslation()
-  if (i18n.language !== 'ar') return <>{text}</>
+const ID = String.raw`!?[A-Za-z_][\w.]*(?:\([^()]*\))?`
+const LIT = String.raw`"[^"]*"|'\w*'|\d+|\(\)`
+const OP = String.raw`===|!==|&&|\|\||=>|>=|<=`
+const OPERAND = `(?:${ID}|${LIT})`
+const CODE = new RegExp(
+  [
+    String.raw`<\/?[A-Z][\w.]*(?:\s+\w+(?:=\{[^{}]*\})?)*\s*\/?>`,       // JSX tags with props
+    String.raw`(?:[\w./-]+\/)?[\w-]+\.(?:jsx|js|tsx|ts|css|json|html|md)\b`, // files
+    `${OPERAND}(?:\\s*(?:${OP})\\s*${OPERAND})+`,                            // a === b && !c
+    String.raw`\buse[A-Z]\w*\b`,                         // camelCase
+    String.raw`\b(?:[A-Z][a-z0-9]+){2,}\b`,                               // PascalCase
+  ].join('|'),
+  'g',
+)
+const isOp = (c: string) => new RegExp(`^(?:${OPERAND})(?:\\s*(?:${OP})\\s*${OPERAND})+$`).test(c) || /^['"]/.test(c) || /^(?:true|false|null|undefined)$/.test(c)
+
+function bidiPlain(text: string, base: number, ar: boolean): React.ReactNode[] {
+  if (!ar) return [text]
   const out: React.ReactNode[] = []
   let last = 0
   let k = 0
@@ -72,10 +86,46 @@ export function Bidi({ text }: { text: string }) {
       const st = st0
       if (st > last) out.push(text.slice(last, st))
       if (st > 0 && /[\u0621-\u064A]/.test(text[st - 1])) out.push(' ')
-      out.push(<bdi key={k++} dir="ltr" className="lt">{s}</bdi>)
+      out.push(<bdi key={base + k++} dir="ltr" className="lt">{s}</bdi>)
       last = st + s.length
     }
   }
   out.push(text.slice(last))
+  return out
+}
+
+/** Wraps code-like terms (identifiers, operators, files, tags) in chips; in Arabic also isolates other Latin runs. */
+export function Bidi({ text }: { text: string }) {
+  const { i18n } = useTranslation()
+  const ar = i18n.language === 'ar'
+  const out: React.ReactNode[] = []
+  const hits: { i: number; c: string }[] = []
+  for (const m of text.matchAll(CODE)) {
+    const c = m[0].replace(/[.]+$/, '')
+    if (!/[A-Za-z]/.test(c) || c.length < 2) continue
+    const p = hits[hits.length - 1]
+    if (p && /^\s*$/.test(text.slice(p.i + p.c.length, m.index!))) {
+      p.c = text.slice(p.i, m.index! + c.length)
+      continue
+    }
+    hits.push({ i: m.index!, c })
+  }
+  let last = 0
+  let n = 0
+  const seen = new Set<string>()
+  let afterBlk = false
+  for (const { i, c } of hits) {
+    const isShortTok = c.length <= 16 && !/\s/.test(c) && !isOp(c) && !/^</.test(c) && !/=\{/.test(c)
+    if (isShortTok && seen.has(c)) continue
+    seen.add(c)
+    if (i > last) out.push(...bidiPlain(afterBlk ? text.slice(last, i).replace(/^[.,;]\s*/, '') : text.slice(last, i), n * 1000, ar))
+    afterBlk = false
+    const short = c.length <= 16 && !/\s/.test(c) && !isOp(c) && !/^</.test(c) && !/=\{/.test(c)
+    out.push(<code key={'c' + n} dir="ltr" className={short ? 'chip' : c.length > 40 ? 'cx blk' : 'cx'}>{c}</code>)
+    afterBlk = !short && c.length > 40
+    n++
+    last = i + c.length
+  }
+  out.push(...bidiPlain(afterBlk ? text.slice(last).replace(/^[.,;]\s*/, '') : text.slice(last), n * 1000 + 500, ar))
   return <>{out}</>
 }

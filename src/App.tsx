@@ -610,15 +610,24 @@ export default function App() {
                         </div>
                                               </div>
                       <div className="actions">
-                        <a className="btn primary" href={e.url} target="_blank" rel="noreferrer">
-                          <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M8 5v14l11-7z" />
+                        <a className="watch" href={e.url} target="_blank" rel="noreferrer">
+                          <svg className="ytlogo" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" rx="5.5" fill="#f00" />
+                            <path d="M11 5.8v8.4L18.4 10z" fill="#fff" />
                           </svg>
-                          {t('watch')}
+                          <span className="wtxt">{t('watch')}</span>
+                          <span className="wdur">{e.duration}</span>
+                          <svg className="warrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                          </svg>
                         </a>
-                        <button className="btn" onClick={() => toggle(e.episode)}>
-                          <CheckIcon />
-                          {isDone ? t('markUndone') : t('markDone')}
+                        <button className={'check' + (isDone ? ' on' : '')} aria-pressed={isDone} onClick={() => toggle(e.episode)}>
+                          <span className="cnode">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="m5 12.5 4.5 4.5L19 7.5" />
+                            </svg>
+                          </span>
+                          <span className="ctxt">{isDone ? t('markUndone') : t('markDone')}</span>
                         </button>
                       </div>
                       </div>
