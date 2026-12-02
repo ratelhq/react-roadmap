@@ -30,6 +30,7 @@ const SECTION_INTRO: string[] = [
   'Showing the right thing at the right time: conditions, lists with map, keys, filtering and stats.',
   'Handling clicks and other events, passing arguments, the event object and propagation.',
   'Making components remember: useState, counters, toggles, styles from state and live filters.',
+  'Moving between pages: why routing, installing React Router, and your first routes.',
 ]
 
 const CODE: Record<number, { file: string; html: string }> = {
@@ -433,11 +434,11 @@ export default function App() {
                 <Bidi text={secName(sec)} />
               </h1>
               <p className="sub">
-                {t('lessonsRange', { a: sections[sec].episodeRange[0], b: sections[sec].episodeRange[1] })} <Bidi text={secIntro(sec)} />
+                {sections[sec].episodeRange[0] === sections[sec].episodeRange[1] ? t('lessonOneRange', { a: sections[sec].episodeRange[0] }) : t('lessonsRange', { a: sections[sec].episodeRange[0], b: sections[sec].episodeRange[1] })} <Bidi text={secIntro(sec)} />
               </p>
               <div className="meta-line">
                 <span>
-                  <b>{eps.length}</b> {t('lessons')}
+                  <b>{eps.length}</b> {eps.length === 1 ? t('lessonOne') : t('lessons')}
                 </span>
                 <span>
                   <b className="ltr">{fmtTotal(totalDur)}</b> {t('total')}

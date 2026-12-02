@@ -466,5 +466,51 @@
       "تفكيك الـ props في معاملات الدالة",
       "نقل CSS المرشح من App.css إلى courses-filter.css واستيراده في الـ component"
     ]
+  },
+  "46": {
+    "title": "مقدمة في الـ Routing والإعداد",
+    "summary": "أول درس في سلسلة الـ routing. لماذا نحتاج الـ routing (موقع static بمجلد لكل صفحة، ثم موقع dynamic، ثم routes تتحكم فيها كما تريد)، ثم تثبيت React Router، ولفّ التطبيق بـ BrowserRouter في main.jsx، وإضافة أول عنصرَي Route داخل Routes في App.jsx لنفهم أن الـ route يرجع element فقط.",
+    "topics": [
+      {
+        "title": "لماذا الـ routing",
+        "detail": "هدف السلسلة: إنشاء صفحات منفصلة والانتقال إليها، ليصبح كل ما بنيناه (العدّاد، معاينة الاسم، الكورسات والمرشحات) في مكانه الخاص ونجربه كل جزء على حدة. بعدها يعود الكورس إلى الـ state والتجارب المتقدمة."
+      },
+      {
+        "title": "موقع static مقابل dynamic مقابل routes",
+        "detail": "المتجر الـ static: مجلد products فيه صفحة لكل منتج (100 منتج = 100 صفحة)، ومجلد special للمنتجات المميزة، فتعديل header أو footer مشترك يعني تعديل كل الصفحات. الموقع الـ dynamic (مثال PHP): ملف واحد باسم product.php (مع id=100 في الرابط) يجلب المنتج من قاعدة البيانات، وتغيير 100 إلى 120 يغيّر المحتوى. الـ routing في React يعطيك الحرية نفسها: تحدد الـ route بنفسك (/products و/vip وغيرها) دون إنشاء مجلدات."
+      },
+      {
+        "title": "مصطلحات هذا الدرس",
+        "detail": "Routing: عرض صفحة أو محتوى مختلف لكل مسار في الـ URL. الـ Router (React Router): المكتبة التي تتولى الـ routing في React وتُثبَّت كحزمة react-router. الـ Route: قاعدة واحدة تربط path بـ element يُعرض. الـ Routes: الحاوية التي تضم كل عناصر Route وتختار الذي يطابق الـ URL. الـ BrowserRouter: الـ component الذي يجعل التطبيق يتبع شريط عنوان المتصفح، ويُلَفّ حول App مرة واحدة في main.jsx. الـ path: جزء الـ URL الذي يطابقه الـ Route (المسار / هو الصفحة الرئيسية ويُسمى index). الـ element: ما يرجعه الـ Route عند تطابق path. الـ package.json: الملف الذي يسرد حزم المشروع ونسخها، وفيه تتأكد أن react-router ثُبّتت. الـ StrictMode: الغلاف الموجود أصلًا في main.jsx ويساعد على اكتشاف الأخطاء أثناء التطوير؛ ويوضع BrowserRouter داخله. الموقع الـ static: ملفات جاهزة، صفحة لكل ملف أو مجلد. الموقع الـ dynamic: برنامج واحد يبني كل صفحة عند الطلب من بيانات (قاعدة بيانات)."
+      },
+      {
+        "title": "تثبيت React Router",
+        "detail": "نفّذ npm i react-router وراجع package.json لترى الحزمة ونسختها. الملفان المستخدمان هما main.jsx وApp.jsx. ويطلب منك إعادة مشاهدة الدرس المبكر الذي يشرح كيف يشير main وApp إلى بعضهما."
+      },
+      {
+        "title": "BrowserRouter في main.jsx",
+        "detail": "في main.jsx: استيراد BrowserRouter من 'react-router' ثم تلفّ <App /> بـ <BrowserRouter> داخل <StrictMode> لنتمكن من استخدام الـ routes في التطبيق."
+      },
+      {
+        "title": "Routes وRoute في App.jsx",
+        "detail": "في App.jsx: استيراد Routes وRoute من \"react-router\". الـ <Routes> هو الحاوية لكل الـ routes. كل <Route> يحتاج path. المسار path=\"/\" هو الصفحة الرئيسية (index)، والمسار path=\"/test\" route ثانٍ. الـ route لا ينقلك إلى مكان: هو فقط يرجع الـ element الذي أعطيته له عندما يطابق الـ URL."
+      },
+      {
+        "title": "تجربة الفكرة",
+        "detail": "تُرجَع عناصر مؤقتة فقط لإثبات أن المسارات تعمل. فتح /test يعرض عنصره، والعودة إلى / تعرض العنصر الآخر. وبدون أي Route مطابق لا يُرجَع شيء إضافي وتبقى الصفحة كما هي. ثم يحذف الاختبار ويعيد الصفحة كما كانت؛ والصفحات الحقيقية في الدروس القادمة."
+      }
+    ],
+    "instructorExamples": [
+      "متجر static: isamstore.com/products و/special كمجلدات مليئة بصفحات المنتجات.",
+      "النسخة الـ dynamic بـ PHP: نفس ملف product.php مع id=100 ثم id=120 يحمّل منتجًا آخر من قاعدة البيانات.",
+      "المسار path=\"/\" يرجع <h2>Home Page</h2> والمسار path=\"/test\" يرجع <h2>Test Page</h2> (مؤقتًا للتأكد أن الـ routes تعمل)."
+    ],
+    "projectSteps": [
+      "تنفيذ npm i react-router ومراجعة package.json",
+      "في main.jsx استيراد BrowserRouter من 'react-router' ولفّ <App /> به داخل StrictMode",
+      "في App.jsx استيراد Routes وRoute من \"react-router\"",
+      "إضافة كتلة <Routes> تحت <main> (فوق Stats وCoursesFilter) فيها Route path=\"/\" وRoute path=\"/test\" يرجعان عناصر h2 مؤقتة",
+      "تجربة / و/test في المتصفح ثم حذف مسار الاختبار والعودة إلى الصفحة السابقة"
+    ]
   }
 }

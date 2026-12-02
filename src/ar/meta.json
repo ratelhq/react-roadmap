@@ -1,11 +1,20 @@
 {
-  "sections": ["المقدمة والإعداد", "JSX + Components", "Props", "Rendering والقوائم", "Events", "State"],
+  "sections": [
+    "المقدمة والإعداد",
+    "JSX + Components",
+    "Props",
+    "Rendering والقوائم",
+    "Events",
+    "State",
+    "Routing"
+  ],
   "intros": [
     "كيف يعمل React، وما الذي يجب أن تعرفه أولًا، وكيف تجهّز بيئتك وتنشئ أول تطبيق وتقرأ بنيته.",
     "كيف يعمل JSX، وما الذي يمكنك وضعه داخله، وكيف تترابط الـ components معًا.",
     "تمرير البيانات إلى الـ components: props، وdestructuring، والقيم الافتراضية، والـ objects، والـ spread، وchildren.",
     "عرض الشيء الصحيح في الوقت الصحيح: الشروط، والقوائم مع map، والـ keys، والتصفية، والإحصائيات.",
     "التعامل مع النقرات والأحداث الأخرى، وتمرير arguments، وكائن الحدث (event object)، والـ propagation.",
-    "جعل الـ components تتذكر: useState، والعدّادات، والتبديل (toggles)، والتنسيق من الـ state، والتصفية المباشرة."
+    "جعل الـ components تتذكر: useState، والعدّادات، والتبديل (toggles)، والتنسيق من الـ state، والتصفية المباشرة.",
+    "الانتقال بين الصفحات: لماذا الـ routing، وتثبيت React Router، وأول routes في التطبيق."
   ]
 }

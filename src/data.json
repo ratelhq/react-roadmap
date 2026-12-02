@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 45,
-    "totalDurationSeconds": 18632,
+    "episodeCount": 46,
+    "totalDurationSeconds": 19039,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -50,6 +50,13 @@
       "episodeRange": [
         33,
         45
+      ]
+    },
+    {
+      "name": "Routing",
+      "episodeRange": [
+        46,
+        46
       ]
     }
   ],
@@ -1783,6 +1790,58 @@
         "Moved the filter CSS from App.css into courses-filter.css and imported it in the component"
       ],
       "note": "Transcript and code checked against the code frames on screen in the video (file and prop names verified on screen)."
+    },
+    {
+      "episode": 46,
+      "title": "Introduction To Routing And Setup",
+      "section": "Routing",
+      "videoId": "DgS-WeSxoo0",
+      "url": "https://www.youtube.com/watch?v=DgS-WeSxoo0",
+      "duration": "6:47",
+      "summary": "First lesson of the routing series. Why routing exists (static sites with one folder per page vs dynamic sites vs routes you fully control), then installing React Router, wrapping the app in BrowserRouter in main.jsx, and adding the first two Route elements inside Routes in App.jsx to see that a route simply returns an element.",
+      "topics": [
+        {
+          "title": "Why routing",
+          "detail": "The goal of the series: create separate pages and route to them, so the content built so far (counter, name preview, courses and filters) can later live in its own place and be explored one piece at a time. After this, the course returns to state and more advanced experiments."
+        },
+        {
+          "title": "Static site vs dynamic site vs routes",
+          "detail": "Static store: a products folder with one page per product (100 products = 100 pages), and a special folder for special products, so editing a shared header or footer means editing every page. Dynamic site (PHP example): one product.php?id=100 fetches the product from the database, changing 100 to 120 changes the content. Routing in React gives that same freedom: you decide the route yourself (/products, /vip and so on) without creating folders."
+        },
+        {
+          "title": "Key terms in this lesson",
+          "detail": "Routing: showing a different page or content for each URL path. Router (React Router): the library that does routing in React, installed as the react-router package. Route: one rule that connects a path to an element to show. Routes: the container that holds all the Route elements and picks the one that matches the URL. BrowserRouter: the router component that makes the app follow the browser address bar, wrapped around App once, in main.jsx. path: the URL part a Route matches (\"/\" is the home page, also called the index). element: what the Route returns when its path matches. package.json: the file that lists the project's packages and their versions, where you confirm react-router was installed. StrictMode: the React wrapper already in main.jsx that helps catch mistakes during development; BrowserRouter goes inside it. Static site: ready-made files, one page per file or folder. Dynamic site: one program builds each page on request from data (a database)."
+        },
+        {
+          "title": "Installing React Router",
+          "detail": "Run npm i react-router and check package.json for the package and its version. The two files used are main.jsx and App.jsx. He tells you to rewatch the early lesson that explains how main and App point to each other."
+        },
+        {
+          "title": "BrowserRouter in main.jsx",
+          "detail": "In main.jsx: import { BrowserRouter } from 'react-router', then wrap <App /> with <BrowserRouter> inside <StrictMode> so routes can be used anywhere in the app."
+        },
+        {
+          "title": "Routes and Route in App.jsx",
+          "detail": "In App.jsx: import { Routes, Route } from \"react-router\". <Routes> is the container for all routes. Each <Route> needs a path. path=\"/\" is the home page (the index); path=\"/test\" is a second route. A route does not move you anywhere: it only returns the element you give it when the URL matches."
+        },
+        {
+          "title": "Testing the idea",
+          "detail": "Temporary elements are returned just to prove the paths work. Opening /test shows its element, and going back to / shows the other one. Without any matching Route nothing extra is returned and the page stays as it was. He removes the test and returns the page to how it was; the real pages come in the next lessons."
+        }
+      ],
+      "instructorExamples": [
+        "Static store: isamstore.com/products and /special as folders full of product pages.",
+        "Dynamic PHP version: product.php?id=100 then id=120 loads a different product from the database.",
+        "Route path=\"/\" returns <h2>Home Page</h2> and path=\"/test\" returns <h2>Test Page</h2> (temporary, to check the routes work)."
+      ],
+      "projectSteps": [
+        "Ran npm i react-router and checked package.json",
+        "In main.jsx imported BrowserRouter from 'react-router' and wrapped <App /> with it inside StrictMode",
+        "In App.jsx imported Routes and Route from \"react-router\"",
+        "Added a <Routes> block under <main> (above Stats and CoursesFilter) with Route path=\"/\" and Route path=\"/test\" returning temporary h2 elements",
+        "Checked / and /test in the browser, then removed the test route and went back to the previous page"
+      ],
+      "note": "Auto-translated English transcript (original Arabic) checked against the code frames on screen: package name react-router, BrowserRouter, Routes and Route, and the two test routes were read from the editor. The exact placement of the Routes block was seen only while he was typing it, and the ending cleanup is described loosely in the transcript."
     }
   ]
 }
