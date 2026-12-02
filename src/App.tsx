@@ -4,7 +4,6 @@ import { CLOVER, EP8_CODE } from './clover'
 import { useTranslation } from 'react-i18next'
 import { applyLang, type Lang } from './i18n'
 import { Bidi } from './Bidi'
-import { arEpisodes, arMeta } from './arContent'
 
 type Topic = { title: string; detail: string }
 type Episode = {
@@ -199,6 +198,12 @@ export default function App() {
     i18n.changeLanguage(l)
     applyLang(l)
   }
+  const [arc, setArc] = useState<typeof import('./arContent') | null>(null)
+  useEffect(() => {
+    if (isAr && !arc) import('./arContent').then(setArc)
+  }, [isAr, arc])
+  const arEpisodes = arc?.arEpisodes ?? {}
+  const arMeta = arc?.arMeta ?? { sections: [] as string[], intros: [] as string[] }
   const loc = (e: Episode): Episode => (isAr && arEpisodes[e.episode] ? ({ ...e, ...arEpisodes[e.episode] } as Episode) : e)
   const secName = (i: number) => (isAr ? arMeta.sections[i] || sections[i].name : sections[i].name)
   const secIntro = (i: number) => (isAr ? arMeta.intros[i] || SECTION_INTRO[i] : SECTION_INTRO[i])
@@ -364,13 +369,11 @@ export default function App() {
           <div className="micro">
             <span>{t('sections', { n: sections.length })}</span>
             <button className="nav-toggle" aria-label={mini ? t('expand') : t('collapse')} onClick={() => setMini(!mini)}>
-              <svg className="ic-col" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m14 7-5 5 5 5" />
-                <path d="m19 7-5 5 5 5" />
-              </svg>
-              <svg className="ic-exp" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m10 7 5 5-5 5" />
-                <path d="m5 7 5 5-5 5" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect className="tg-fill" x="3" y="4" width="7" height="16" rx="2" fill="currentColor" fillOpacity=".16" stroke="none" />
+                <rect x="3" y="4" width="18" height="16" rx="3.5" />
+                <path d="M10 4v16" />
+                <path className="tg-arrow" d="m17.5 8.5-3.5 3.5 3.5 3.5" />
               </svg>
             </button>
           </div>
