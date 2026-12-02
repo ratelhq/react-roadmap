@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import data from './data.json'
 import { CLOVER, EP8_CODE } from './clover'
 import { useTranslation } from 'react-i18next'
@@ -209,6 +209,8 @@ export default function App() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [sheet, setSheet] = useState(false)
   const [fs, setFs] = useState<number | null>(null)
+  const [watch, setWatch] = useState<number | null>(null)
+  const playerX = useRef<HTMLButtonElement>(null)
   const [openEp, setOpenEp] = useState<number | null>(null)
   const [acc, setAcc] = useState<Record<string, boolean>>({})
 
@@ -257,6 +259,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setFs(null)
         setSheet(false)
+        setWatch(null)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -334,6 +337,19 @@ export default function App() {
 
   const fsCode = fs ? CODE[fs] : null
   const fsLines = fsCode ? fsCode.html.split('\n') : []
+  const watchEp = watch !== null ? loc(episodes.find((x) => x.episode === watch) as Episode) : null
+
+  useEffect(() => {
+    if (watch === null) return
+    const prev = document.activeElement as HTMLElement | null
+    const id = requestAnimationFrame(() => playerX.current?.focus())
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      cancelAnimationFrame(id)
+      document.documentElement.style.overflow = ''
+      prev?.focus?.()
+    }
+  }, [watch])
 
   return (
     <>
@@ -610,17 +626,14 @@ export default function App() {
                         </div>
                                               </div>
                       <div className="actions">
-                        <a className="watch" href={e.url} target="_blank" rel="noreferrer">
+                        <button type="button" className="watch" aria-haspopup="dialog" onClick={() => setWatch(e.episode)}>
                           <svg className="ytlogo" viewBox="0 0 28 20" aria-hidden="true">
                             <rect width="28" height="20" rx="5.5" fill="#f00" />
                             <path d="M11 5.8v8.4L18.4 10z" fill="#fff" />
                           </svg>
                           <span className="wtxt">{t('watch')}</span>
                           <span className="wdur">{e.duration}</span>
-                          <svg className="warrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M7 17 17 7M8 7h9v9" />
-                          </svg>
-                        </a>
+                        </button>
                         <button className={'check' + (isDone ? ' on' : '')} aria-pressed={isDone} onClick={() => toggle(e.episode)}>
                           <span className="cnode">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -732,6 +745,47 @@ export default function App() {
           <span>{t('linesN', { n: fsLines.length })}</span>
         </div>
       </div>
+
+      {watchEp && (
+        <div
+          className="player"
+          role="dialog"
+          aria-modal="true"
+          aria-label={watchEp.title}
+          onClick={() => setWatch(null)}
+          onKeyDown={(ev) => {
+            if (ev.key !== 'Tab') return
+            const f = ev.currentTarget.querySelectorAll<HTMLElement>('button, iframe')
+            if (!f.length) return
+            const first = f[0]
+            const last = f[f.length - 1]
+            const active = document.activeElement as HTMLElement | null
+            if (ev.shiftKey && (active === first || !ev.currentTarget.contains(active))) {
+              last.focus()
+              ev.preventDefault()
+            } else if (!ev.shiftKey && active === last) {
+              first.focus()
+              ev.preventDefault()
+            }
+          }}
+        >
+          <button ref={playerX} type="button" className="player-x" aria-label={t('closePlayer')} title={t('closePlayer')} onClick={() => setWatch(null)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <div className="player-box" onClick={(ev) => ev.stopPropagation()}>
+            <iframe
+              className="player-frame"
+              src={`https://www.youtube-nocookie.com/embed/${watchEp.videoId}?autoplay=1&rel=0&modestbranding=1`}
+              title={watchEp.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </>
   )
 }

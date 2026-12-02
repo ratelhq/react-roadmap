@@ -548,3 +548,23 @@ html[dir="rtl"] .warrow{transform:scaleX(-1)}
   .watch .warrow{margin-inline-start:auto}
   .check{flex:1 1 100%;height:44px;justify-content:center}
 }
+
+/* ---------- in-site video player (minimal: video on dimmed backdrop, one thin X) ---------- */
+.player{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(12,14,17,.85);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:playerFade .22s ease}
+@keyframes playerFade{from{opacity:0}to{opacity:1}}
+.player-box{width:min(960px,100%);animation:playerUp .3s cubic-bezier(.22,1,.36,1)}
+@keyframes playerUp{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.player-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
+  box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.player-x{position:fixed;top:18px;inset-inline-end:18px;width:38px;height:38px;padding:0;border:0;border-radius:50%;
+  background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.75;
+  transition:opacity .15s,transform .15s}
+.player-x:hover{opacity:1;transform:scale(1.08)}
+.player-x:focus-visible{outline:2px solid #fff;outline-offset:3px;opacity:1}
+.player-x svg{width:22px;height:22px}
+@media (max-width:720px){.player{padding:14px}.player-x{top:10px;inset-inline-end:10px}}
+@media (prefers-reduced-motion: reduce){
+.player,.player-box{animation:none!important}
+.player-x{transition:none!important}
+}
