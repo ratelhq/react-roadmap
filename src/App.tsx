@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import data from './data.json'
-import { CLOVER, EP8_CODE } from './clover'
+import { CLOVER } from './clover'
+import { highlight, htmlLines } from './hl'
+import lessonCode from './lessonCode.json'
+import assignmentData from './assignments.json'
+import lessonSlugs from './lessonSlugs.json'
 import { useTranslation } from 'react-i18next'
 import { applyLang, type Lang } from './i18n'
 import { Bidi } from './Bidi'
@@ -33,8 +37,20 @@ const SECTION_INTRO: string[] = [
   'Moving between pages: why routing, installing React Router, and your first routes, then creating pages and linking them with Link.',
 ]
 
-const CODE: Record<number, { file: string; html: string }> = {
-  8: { file: 'App.jsx', html: EP8_CODE },
+type CodeBlk = { file: string; lang: string; code: string }
+type Task = { ar: string[]; en: string[]; code: CodeBlk[] }
+type AGroup = { slug: string; from: number; to: number; section: number; tasks: Task[] }
+type FsCode = { file: string; lang: string; html: string; raw: string; ep: number }
+const LESSON_CODE = lessonCode as unknown as Record<string, CodeBlk[]>
+const ASSIGN = assignmentData as unknown as AGroup[]
+const EZ = 'https://elzero.org/courses/reactjs/'
+const BADGE: Record<string, string> = { jsx: 'JSX', js: 'JS', css: 'CSS', bash: 'SH', json: 'JSON' }
+const hlCache = new Map<string, string>()
+const hl = (b: CodeBlk) => {
+  const k = b.lang + '\u0000' + b.code
+  let h = hlCache.get(k)
+  if (h === undefined) { h = highlight(b.code, b.lang); hlCache.set(k, h) }
+  return h
 }
 
 const toSec = (d: string) => d.split(':').reduce((a, p) => a * 60 + Number(p), 0)
@@ -214,7 +230,7 @@ export default function App() {
   const [mini, setMini] = useState(init.mini)
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [sheet, setSheet] = useState(false)
-  const [fs, setFs] = useState<number | null>(null)
+  const [fs, setFs] = useState<FsCode | null>(null)
   const [watch, setWatch] = useState<number | null>(null)
   const playerX = useRef<HTMLButtonElement>(null)
   const [openEp, setOpenEp] = useState<number | null>(null)
@@ -256,7 +272,7 @@ export default function App() {
     if (q.get('section')) setSec(Math.min(Math.max(Number(q.get('section')) - 1, 0), sections.length - 1))
     if (q.get('open')) setOpenEp(Number(q.get('open')))
     if (q.get('menu') === 'open') setSheet(true)
-    if (q.get('codefs') === 'open') setFs(8)
+    if (q.get('codefs') === 'open') { const b = LESSON_CODE['8']?.[0]; if (b) setFs({ file: b.file, lang: b.lang, html: hl(b), raw: b.code, ep: 8 }) }
     if (q.get('nav') === 'mini') setMini(true)
     if (q.get('theme')) setDark(q.get('theme') === 'dark')
   }, [])
@@ -341,8 +357,27 @@ export default function App() {
     </nav>
   )
 
-  const fsCode = fs ? CODE[fs] : null
-  const fsLines = fsCode ? fsCode.html.split('\n') : []
+  const fsCode = fs
+  const fsLines = fsCode ? htmlLines(fsCode.html) : []
+  const codeBox = (b: CodeBlk, ep: number, key: string) => {
+    const html = hl(b)
+    return (
+      <div className="code" key={key}>
+        <div className="code-h">
+          <span>{b.file}</span>
+          <span className="code-acts">
+            <button className="fs-open" aria-label={t('fullscreen')} title={t('fullscreen')} onClick={() => setFs({ file: b.file, lang: b.lang, html, raw: b.code, ep })}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+            </button>
+            <CopyBtn cls="copy" text={b.code} />
+          </span>
+        </div>
+        <pre dangerouslySetInnerHTML={{ __html: html }} />
+      </div>
+    )
+  }
   const watchEp = watch !== null ? loc(episodes.find((x) => x.episode === watch) as Episode) : null
 
   useEffect(() => {
@@ -465,7 +500,8 @@ export default function App() {
                             const isDone = done.has(e.episode)
               const isCur = e.episode === current
               const isOpen = shown === e.episode
-              const code = CODE[e.episode]
+              const lcode = LESSON_CODE[String(e.episode)]
+              const agroup = ASSIGN.find((g) => g.to === e.episode)
               const status = isDone ? (
                 <span className="status done">
                   <i />
@@ -492,6 +528,17 @@ export default function App() {
                   ),
                 },
               ]
+              if (lcode?.length)
+                accs.push({
+                  id: 'code',
+                  label: t('lessonCode'),
+                  body: (
+                    <>
+                      <div className="code-list">{lcode.map((b, i) => codeBox(b, e.episode, e.episode + ':' + i))}</div>
+                      <a className="src-link" href={EZ + (lessonSlugs as string[])[e.episode - 1]} target="_blank" rel="noopener noreferrer">{t('source')}</a>
+                    </>
+                  ),
+                })
               if (e.instructorExamples?.length)
                 accs.push({
                   id: 'ex',
@@ -514,6 +561,27 @@ export default function App() {
                         <li key={x}><Bidi text={x} /></li>
                       ))}
                     </ol>
+                  ),
+                })
+              if (agroup)
+                accs.push({
+                  id: 'assign',
+                  label: t('assignments', { a: agroup.from, b: agroup.to }),
+                  body: (
+                    <div className="assign">
+                      {agroup.tasks.map((tk, ti) => (
+                        <div className="task" key={ti}>
+                          <div className="task-h">{t('assignmentN', { n: String(ti + 1).padStart(2, '0') })}</div>
+                          <ul>
+                            {(isAr ? tk.ar : tk.en).map((x, xi) => (
+                              <li key={xi}><Bidi text={x} /></li>
+                            ))}
+                          </ul>
+                          {tk.code.map((b, bi) => codeBox(b, e.episode, e.episode + ':a' + ti + ':' + bi))}
+                        </div>
+                      ))}
+                      <a className="src-link" href={EZ + 'assignments/' + agroup.slug} target="_blank" rel="noopener noreferrer">{t('source')}</a>
+                    </div>
                   ),
                 })
               return (
@@ -586,25 +654,9 @@ export default function App() {
                             <Bidi text={e.summary} />
                           </p>
 
-{code && (
-                          <div className="code">
-                            <div className="code-h">
-                              <span>{code.file.toUpperCase()}</span>
-                              <span className="code-acts">
-                                <button className="fs-open" aria-label={t('fullscreen')} title={t('fullscreen')} onClick={() => setFs(e.episode)}>
-                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
-                                  </svg>
-                                </button>
-                                <CopyBtn cls="copy" text={stripTags(code.html)} />
-                              </span>
-                            </div>
-                            <pre dangerouslySetInnerHTML={{ __html: code.html }} />
-                          </div>
-                        )}
-                          {accs.map((a) => {
+{accs.map((a) => {
                             const k = e.episode + a.id
-                            const o = acc[k] ?? a.id === 'topics'
+                            const o = acc[k] ?? (a.id === 'topics' || a.id === 'code')
                             return (
                               <div className="acc" key={a.id}>
                                 <div
@@ -720,10 +772,10 @@ export default function App() {
               <path d="m14 17 2-2-2-2" />
             </svg>
             <span className="cf-name">{fsCode?.file}</span>
-            <span className="cf-badge">JSX</span>
+            <span className="cf-badge">{BADGE[fsCode?.lang ?? ""] ?? "JSX"}</span>
           </span>
           <span className="cf-acts">
-            {fsCode && <CopyBtn cls="cf-copy" text={stripTags(fsCode.html)} />}
+            {fsCode && <CopyBtn cls="cf-copy" text={fsCode.raw} />}
             <button className="cf-close" aria-label={t('closeFs')} title={t('closeFs')} onClick={() => setFs(null)}>
               <svg viewBox="0 0 100 100">
                 <path className="clv-bg" d={CLOVER} />
@@ -744,7 +796,7 @@ export default function App() {
             <svg viewBox="0 0 100 100">
               <path d={CLOVER} />
             </svg>
-            {fs ? t('lessonLine', { n: String(fs).padStart(2, '0'), title: loc(episodes[fs - 1]).title }) : ''}
+            {fs ? t('lessonLine', { n: String(fs.ep).padStart(2, '0'), title: loc(episodes[fs.ep - 1]).title }) : ''}
           </span>
           <span>{t('linesN', { n: fsLines.length })}</span>
         </div>

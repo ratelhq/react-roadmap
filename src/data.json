@@ -1894,7 +1894,7 @@
         "Added a third page, Register: file, import in App.jsx, Route and navbar Link",
         "The Stats, filters and courses list still render in App; moving them into the pages comes in a later lesson"
       ],
-      "note": "Auto-translated English transcript (original Arabic) checked against frames from the video. Seen on screen: the pages folder with About.jsx and Courses.jsx, the About function, the two Route lines (/about and /courses) inside Routes in main, the original navbar anchors, and the final header showing About, Courses, Register. Not seen directly: the Link edit itself, the Register Route line (path taken from the transcript) and the exact name of the Courses export."
+      "note": "Auto-translated English transcript (original Arabic) checked against frames from the video and the instructor's published lesson code. The code confirms the Link edit in Navbar.jsx, the Register route (path /register) and the Courses default export."
     }
   ]
 }
