@@ -30,7 +30,7 @@ const SECTION_INTRO: string[] = [
   'Showing the right thing at the right time: conditions, lists with map, keys, filtering and stats.',
   'Handling clicks and other events, passing arguments, the event object and propagation.',
   'Making components remember: useState, counters, toggles, styles from state and live filters.',
-  'Moving between pages: why routing, installing React Router, and your first routes.',
+  'Moving between pages: why routing, installing React Router, and your first routes, then creating pages and linking them with Link.',
 ]
 
 const CODE: Record<number, { file: string; html: string }> = {

@@ -512,5 +512,52 @@
       "إضافة كتلة <Routes> تحت <main> (فوق Stats وCoursesFilter) فيها Route path=\"/\" وRoute path=\"/test\" يرجعان عناصر h2 مؤقتة",
       "تجربة / و/test في المتصفح ثم حذف مسار الاختبار والعودة إلى الصفحة السابقة"
     ]
+  },
+  "47": {
+    "title": "إنشاء الصفحات وربطها بالمسارات",
+    "summary": "تحويل مسارات الاختبار إلى routing حقيقي: مجلد pages فيه صفحات About وCourses وRegister، وRoute لكل صفحة في App.jsx، واستخدام Link من React Router في الـ navbar لننتقل بالنقر بدل كتابة العنوان.",
+    "topics": [
+      {
+        "title": "كيف سيعمل الـ routing",
+        "detail": "عند الذهاب إلى /courses أو /about تظهر الصفحة كاملة داخل التطبيق، وليس مجرد h2 كما في مسار الاختبار. يظهر محتوى الصفحة داخل <main> بين الـ header والـ footer. ما كتبته في App (Stats وCoursesFilter وقائمة الكورسات وCounter وNamePreview) يبقى ظاهرًا لأنك وضعته هناك بنفسك، وهو لا يأتي من الـ router. لاحقًا ننقله إلى صفحات خاصة به."
+      },
+      {
+        "title": "الصفحات مقابل الـ components",
+        "detail": "أنشئ مجلد pages داخل src بجانب components. الصفحات ليست components فلا تخلطها بها. أنشئ فيه About.jsx وCourses.jsx، وأي عدد تريده من الصفحات."
+      },
+      {
+        "title": "إنشاء الصفحات",
+        "detail": "كل صفحة function عادية ترجع element، وهو الآن عنصر h2 فقط. مثلًا صفحة About ترجع <h2>About Page</h2> ثم تُصدَّر بـ export default. صفحة Courses نسخة منها باسمها ونصها. وتُضاف صفحة ثالثة Register بالطريقة نفسها لاحقًا في الدرس."
+      },
+      {
+        "title": "ربط الصفحات بالـ routes في App.jsx",
+        "detail": "استورد الصفحات في App.jsx، ثم داخل <Routes> ضع Route لكل صفحة: الـ path هو /about والـ element هو الصفحة About، وكذلك /courses مع الصفحة Courses. زيارة المسار تعرض محتوى الصفحة في ذلك المكان. تبقى كتلة Routes داخل <main> فوق Stats وCoursesFilter. ومسار الاختبار وعنصر Home من الدرس السابق حُذفا."
+      },
+      {
+        "title": "Link بدل كتابة العنوان",
+        "detail": "كان الـ navbar في components/layout/Navbar.jsx يحتوي روابط عادية من نوع a تشير إلى #courses و#about داخل nav. استورد Link من react-router واستبدل كل رابط بـ Link مع الخاصية to: مرة بقيمة /courses ومرة بقيمة /about. النقر الآن يحمّل الصفحة المناسبة ويتغير العنوان في المتصفح. وينصح بعدم قراءة كود Link الآن."
+      },
+      {
+        "title": "الصفحة الثالثة: Register",
+        "detail": "أنشئ Register.jsx واستوردها في App.jsx وأضف لها Route (المسار \"/register\" حسب النص المفرّغ) وLink في الـ navbar. فيظهر في الـ header: About وCourses وRegister. ما زال رابط Home يعيدك إلى الصفحة الرئيسية، ويمكن لاحقًا عمل صفحة رئيسية مخصصة."
+      },
+      {
+        "title": "الخلاصة",
+        "detail": "1) الصفحات في src/pages. 2) الـ App يحدد الـ routes: أي صفحة تُحمَّل لأي path. 3) الـ navbar داخل الـ header يستخدم Link مع الخاصية to لينقر المستخدم بدل الكتابة. وهناك المزيد عن الـ routing في الدروس القادمة."
+      }
+    ],
+    "instructorExamples": [
+      "صفحة About: function ترجع عنصر h2 بنص About Page، ثم export default.",
+      "في App.jsx داخل Routes: Route للمسار /about يعرض About، وRoute للمسار /courses يعرض Courses.",
+      "في الـ navbar: Link مع to بقيمة /courses وLink مع to بقيمة /about بدل الروابط العادية؛ وتُضاف صفحة Register ورابطها بالطريقة نفسها."
+    ],
+    "projectSteps": [
+      "إنشاء src/pages فيه About.jsx وCourses.jsx (كل منهما يرجع h2 حاليًا)",
+      "استيراد الصفحات في App.jsx واستبدال مسارات الاختبار بـ Route للمسار /about وRoute للمسار /courses داخل Routes",
+      "تجربة الصفحات بكتابة المسار في شريط العنوان",
+      "في components/layout/Navbar.jsx استيراد Link من react-router واستبدال الروابط العادية بـ Link مع to بقيمة /courses وLink مع to بقيمة /about",
+      "إضافة صفحة ثالثة Register: الملف، والاستيراد في App.jsx، والـ Route، ورابط في الـ navbar",
+      "ما زالت Stats والمرشحات وقائمة الكورسات تُعرض في App؛ ونقلها إلى الصفحات في درس لاحق"
+    ]
   }
 }

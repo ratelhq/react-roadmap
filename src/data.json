@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 46,
-    "totalDurationSeconds": 19039,
+    "episodeCount": 47,
+    "totalDurationSeconds": 19520,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -56,7 +56,7 @@
       "name": "Routing",
       "episodeRange": [
         46,
-        46
+        47
       ]
     }
   ],
@@ -1842,6 +1842,59 @@
         "Checked / and /test in the browser, then removed the test route and went back to the previous page"
       ],
       "note": "Auto-translated English transcript (original Arabic) checked against the code frames on screen: package name react-router, BrowserRouter, Routes and Route, and the two test routes were read from the editor. The exact placement of the Routes block was seen only while he was typing it, and the ending cleanup is described loosely in the transcript."
+    },
+    {
+      "episode": 47,
+      "title": "Create Pages And Connect Them To Routes",
+      "section": "Routing",
+      "videoId": "ujslUGKdhYk",
+      "url": "https://www.youtube.com/watch?v=ujslUGKdhYk",
+      "duration": "8:01",
+      "summary": "Turns the test routes into real routing: a pages folder with About, Courses and Register pages, one Route per page in App.jsx, and Link from React Router in the navbar so clicking moves between pages instead of typing the address.",
+      "topics": [
+        {
+          "title": "How routing will work",
+          "detail": "Going to /courses or /about should bring the full page into the app, not just an h2 like the test route did. The page content appears inside <main>, between the header and footer. Things already written in App (Stats, CoursesFilter, the courses list, Counter, NamePreview) stay on screen because you put them there yourself; they do not come from the router. Later they are moved into their own pages."
+        },
+        {
+          "title": "Pages vs components",
+          "detail": "Create a pages folder inside src, next to components. Pages are not components, so keep them apart. Create About.jsx and Courses.jsx there, and as many more as you want."
+        },
+        {
+          "title": "Creating the pages",
+          "detail": "Each page is a plain function that returns an element, for now an h2: function About() { return <h2>About Page</h2>; } with export default About. Courses is a copy with its own name and text. A third page, Register, is added later in the lesson the same way."
+        },
+        {
+          "title": "Connecting pages to routes in App.jsx",
+          "detail": "Import the pages in App.jsx, then inside <Routes> use one Route per page: path=\"/about\" with element={<About />} and path=\"/courses\" with element={<Courses />}. Visiting the path shows that page's content in that spot. The Routes block stays in <main>, above Stats and CoursesFilter. The test route and the Home h2 from the last lesson are gone."
+        },
+        {
+          "title": "Link instead of typing the address",
+          "detail": "The navbar (components/layout/Navbar.jsx) had plain anchors, <a href=\"#courses\">Courses</a> and <a href=\"#about\">About</a>, inside <nav className=\"site-nav\">. Import Link from react-router and replace them with <Link to=\"/courses\">Courses</Link> and <Link to=\"/about\">About</Link>. Clicking now loads the matching page and the address bar changes. He advises not reading Link's source for now."
+        },
+        {
+          "title": "Third page: Register",
+          "detail": "Create Register.jsx, import it in App.jsx, add a Route for it (path \"/register\", from the transcript) and a Link in the navbar. The header then shows About, Courses and Register. The Home link still goes back to the main page; a custom home page can come later."
+        },
+        {
+          "title": "Recap",
+          "detail": "1) Pages live in src/pages. 2) App defines the routes that say which page to load for which path. 3) The navbar, inside the header, uses Link with the to prop so users click instead of typing. More routing topics follow in later lessons."
+        }
+      ],
+      "instructorExamples": [
+        "About page: function About() { return <h2>About Page</h2>; } export default About;",
+        "App.jsx: <Route path=\"/about\" element={<About />} /> and <Route path=\"/courses\" element={<Courses />} /> inside <Routes>.",
+        "Navbar: <Link to=\"/courses\">Courses</Link> and <Link to=\"/about\">About</Link> replacing the anchor tags; a Register page and link added the same way."
+      ],
+      "projectSteps": [
+        "Created src/pages with About.jsx and Courses.jsx (each returns an h2 for now)",
+        "Imported the pages in App.jsx and replaced the test routes with Route path=\"/about\" and path=\"/courses\" inside Routes",
+        "Checked the pages by typing the path in the address bar",
+        "In components/layout/Navbar.jsx imported Link from react-router and replaced the anchors with <Link to=\"/courses\"> and <Link to=\"/about\">",
+        "Added a third page, Register: file, import in App.jsx, Route and navbar Link",
+        "The Stats, filters and courses list still render in App; moving them into the pages comes in a later lesson"
+      ],
+      "note": "Auto-translated English transcript (original Arabic) checked against frames from the video. Seen on screen: the pages folder with About.jsx and Courses.jsx, the About function, the two Route lines (/about and /courses) inside Routes in main, the original navbar anchors, and the final header showing About, Courses, Register. Not seen directly: the Link edit itself, the Register Route line (path taken from the transcript) and the exact name of the Courses export."
     }
   ]
 }
