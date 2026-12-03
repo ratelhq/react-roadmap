@@ -403,6 +403,7 @@ export default function App() {
   const prevEp = watchIdx > 0 ? episodes[watchIdx - 1] : null
   const nextEp = watchIdx >= 0 && watchIdx < episodes.length - 1 ? episodes[watchIdx + 1] : null
   nextRef.current = () => {
+    if (watch !== null) setDone((d) => (d.has(watch) ? d : new Set(d).add(watch)))
     if (autoNext && nextEp) setWatch(nextEp.episode)
   }
   useEffect(() => {
