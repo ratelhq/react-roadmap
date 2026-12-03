@@ -233,6 +233,12 @@ export default function App() {
   const [fs, setFs] = useState<FsCode | null>(null)
   const [watch, setWatch] = useState<number | null>(null)
   const playerX = useRef<HTMLButtonElement>(null)
+  const ytHost = useRef<HTMLDivElement>(null)
+  const ytRef = useRef<any>(null)
+  const ytVid = useRef('')
+  const nextRef = useRef<() => void>(() => {})
+  const listRef = useRef<HTMLDivElement>(null)
+  const [autoNext, setAutoNext] = useState(localStorage.getItem('react-roadmap:autonext') !== '0')
   const [openEp, setOpenEp] = useState<number | null>(null)
   const [acc, setAcc] = useState<Record<string, boolean>>({})
 
@@ -272,6 +278,7 @@ export default function App() {
     if (q.get('section')) setSec(Math.min(Math.max(Number(q.get('section')) - 1, 0), sections.length - 1))
     if (q.get('open')) setOpenEp(Number(q.get('open')))
     if (q.get('menu') === 'open') setSheet(true)
+    if (q.get('watch')) setWatch(Number(q.get('watch')))
     if (q.get('codefs') === 'open') { const b = LESSON_CODE['8']?.[0]; if (b) setFs({ file: b.file, lang: b.lang, html: hl(b), raw: b.code, ep: 8 }) }
     if (q.get('nav') === 'mini') setMini(true)
     if (q.get('theme')) setDark(q.get('theme') === 'dark')
@@ -389,6 +396,78 @@ export default function App() {
       cancelAnimationFrame(id)
       document.documentElement.style.overflow = ''
       prev?.focus?.()
+    }
+  }, [watch])
+
+  const watchIdx = watch !== null ? episodes.findIndex((x) => x.episode === watch) : -1
+  const prevEp = watchIdx > 0 ? episodes[watchIdx - 1] : null
+  const nextEp = watchIdx >= 0 && watchIdx < episodes.length - 1 ? episodes[watchIdx + 1] : null
+  nextRef.current = () => {
+    if (autoNext && nextEp) setWatch(nextEp.episode)
+  }
+  useEffect(() => {
+    localStorage.setItem('react-roadmap:autonext', autoNext ? '1' : '0')
+  }, [autoNext])
+  const open = watch !== null
+  useEffect(() => {
+    if (!open || !ytHost.current) return
+    const host = ytHost.current
+    const start = episodes.find((x) => x.episode === watch)?.videoId || ''
+    ytVid.current = start
+    let dead = false
+    const w = window as any
+    const fallback = () => {
+      host.innerHTML = ''
+      const f = document.createElement('iframe')
+      f.src = `https://www.youtube-nocookie.com/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      f.allowFullscreen = true
+      f.title = 'Video'
+      host.appendChild(f)
+    }
+    const make = () => {
+      if (dead) return
+      const el = document.createElement('div')
+      host.innerHTML = ''
+      host.appendChild(el)
+      ytRef.current = new w.YT.Player(el, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: start,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: { onStateChange: (e: any) => { if (e.data === 0) nextRef.current() } },
+      })
+    }
+    if (w.YT && w.YT.Player) make()
+    else {
+      const prevCb = w.onYouTubeIframeAPIReady
+      w.onYouTubeIframeAPIReady = () => { prevCb?.(); make() }
+      if (!document.getElementById('yt-api')) {
+        const sc = document.createElement('script')
+        sc.id = 'yt-api'
+        sc.src = 'https://www.youtube.com/iframe_api'
+        sc.onerror = fallback
+        document.head.appendChild(sc)
+      }
+    }
+    return () => {
+      dead = true
+      try { ytRef.current?.destroy?.() } catch { /* ignore */ }
+      ytRef.current = null
+      host.innerHTML = ''
+    }
+  }, [open])
+  useEffect(() => {
+    if (watch === null) return
+    const id = episodes.find((x) => x.episode === watch)?.videoId || ''
+    if (id && id !== ytVid.current) {
+      ytVid.current = id
+      if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
+      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
+    }
+    const el = listRef.current?.querySelector<HTMLElement>('.pl-item.now')
+    if (el && listRef.current) {
+      const l = listRef.current
+      l.scrollTo({ top: el.offsetTop - l.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' })
     }
   }, [watch])
 
@@ -825,20 +904,68 @@ export default function App() {
             }
           }}
         >
-          <button ref={playerX} type="button" className="player-x" aria-label={t('closePlayer')} title={t('closePlayer')} onClick={() => setWatch(null)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
           <div className="player-box" onClick={(ev) => ev.stopPropagation()}>
-            <iframe
-              className="player-frame"
-              src={`https://www.youtube-nocookie.com/embed/${watchEp.videoId}?autoplay=1&rel=0&modestbranding=1`}
-              title={watchEp.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+            <button ref={playerX} type="button" className="player-x" aria-label={t('closePlayer')} title={t('closePlayer')} onClick={() => setWatch(null)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <div className="pl-main">
+              <div className="player-frame" ref={ytHost} />
+              <div className="pl-now">
+                <div className="pl-now-t">
+                  <span className="pl-now-n">{String(watchEp.episode).padStart(2, '0')}</span>
+                  <span className="pl-now-title">{watchEp.title}</span>
+                </div>
+                <div className="pl-ctrl">
+                  <button type="button" className="pl-btn" disabled={!prevEp} aria-label={t('prevLesson')} title={t('prevLesson')} onClick={() => prevEp && setWatch(prevEp.episode)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 5v14M19 6v12l-9-6z" /></svg>
+                  </button>
+                  <button type="button" className="pl-btn" disabled={!nextEp} aria-label={t('nextLesson')} title={t('nextLesson')} onClick={() => nextEp && setWatch(nextEp.episode)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 5v14M5 6v12l9-6z" /></svg>
+                  </button>
+                  <button type="button" className={'pl-auto' + (autoNext ? ' on' : '')} role="switch" aria-checked={autoNext} onClick={() => setAutoNext(!autoNext)}>
+                    <span className="pl-sw" aria-hidden="true" />
+                    <span className="l-full">{t('autoNext')}</span><span className="l-short">{t('autoShort')}</span>
+                  </button>
+                  <button type="button" className={'pl-done' + (done.has(watchEp.episode) ? ' on' : '')} aria-pressed={done.has(watchEp.episode)} onClick={() => toggle(watchEp.episode)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                    <span className="l-full">{done.has(watchEp.episode) ? t('markUndone') : t('markDone')}</span><span className="l-short">{done.has(watchEp.episode) ? t('doneShort') : t('completeShort')}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <aside className="pl-side" aria-label={t('playlist')}>
+              <div className="pl-head">
+                <span className="pl-head-t">{t('playlist')}</span>
+                <span className="pl-head-c">{watchIdx + 1} / {episodes.length}</span>
+              </div>
+              <div className="pl-list" ref={listRef}>
+                {episodes.map((x, i) => {
+                  const ex = loc(x)
+                  const si = sections.findIndex((sc) => x.episode >= sc.episodeRange[0] && x.episode <= sc.episodeRange[1])
+                  const first = si >= 0 && sections[si].episodeRange[0] === x.episode
+                  return (
+                    <div key={x.episode}>
+                      {first && <div className="pl-sec">{secName(si)}</div>}
+                      <button type="button" className={'pl-item' + (x.episode === watch ? ' now' : '') + (done.has(x.episode) ? ' done' : '')} aria-current={x.episode === watch ? 'true' : undefined} onClick={() => setWatch(x.episode)}>
+                        <span className="pl-i-n">
+                          {x.episode === watch ? (
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                          ) : done.has(x.episode) ? (
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                          ) : (
+                            String(i + 1).padStart(2, '0')
+                          )}
+                        </span>
+                        <span className="pl-i-t">{ex.title}</span>
+                        <span className="pl-i-d">{x.duration}</span>
+                      </button>
+                    </div>
+                  )
+                })}
+              </div>
+            </aside>
           </div>
         </div>
       )}
