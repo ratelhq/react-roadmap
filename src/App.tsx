@@ -34,7 +34,7 @@ const SECTION_INTRO: string[] = [
   'Showing the right thing at the right time: conditions, lists with map, keys, filtering and stats.',
   'Handling clicks and other events, passing arguments, the event object and propagation.',
   'Making components remember: useState, counters, toggles, styles from state and live filters.',
-  'Moving between pages: why routing, installing React Router, and your first routes, then creating pages and linking them with Link.',
+  'Moving between pages: why routing, installing React Router, and your first routes, creating pages and linking them with Link, moving the courses into their own page, organizing CSS, and highlighting the active link with NavLink.',
 ]
 
 type CodeBlk = { file: string; lang: string; code: string }
@@ -651,7 +651,7 @@ export default function App() {
                     <div className="assign">
                       {agroup.tasks.map((tk, ti) => (
                         <div className="task" key={ti}>
-                          <div className="task-h">{t('assignmentN', { n: String(ti + 1).padStart(2, '0') })}</div>
+                          <div className="task-h"><span className="tn">{String(ti + 1).padStart(2, '0')}</span><span className="tt">{t('assignmentLabel')}</span></div>
                           <ul>
                             {(isAr ? tk.ar : tk.en).map((x, xi) => (
                               <li key={xi}><Bidi text={x} /></li>

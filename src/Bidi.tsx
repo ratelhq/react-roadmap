@@ -2,7 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 
 const CH = `[A-Za-z0-9_<>{}()\\[\\]@#$.\\/='"+*&|\\\\-]`
-const RUN = new RegExp(`${CH}+(?: ${CH}+)*`, 'g')
+const RUN = new RegExp(`${CH}+(?:(?: |: )${CH}+)*`, 'g')
 const BAL: Record<string, string> = { ')': '(', ']': '[', '}': '{', '>': '<' }
 
 const OPEN: Record<string, string> = { '(': ')', '[': ']', '{': '}', '<': '>' }
@@ -73,6 +73,17 @@ const CODE = new RegExp(
 )
 const isOp = (c: string) => new RegExp(`^(?:${OPERAND})(?:\\s*(?:${OP})\\s*${OPERAND})+$`).test(c) || /^['"]/.test(c) || /^(?:true|false|null|undefined)$/.test(c)
 
+/** Cairo draws a lone و like a Latin "g"; between Latin runs use a font with a conventional و. */
+function waw(piece: string, prevLatin: boolean, nextLatin: boolean, key: string): React.ReactNode[] {
+  if (!piece.includes('\u0648')) return [piece]
+  let m: RegExpMatchArray | null = null
+  if (prevLatin && nextLatin && /^\s*\u0648\s*$/.test(piece)) m = piece.match(/^(\s*)(\u0648)(\s*)$/)
+  else if (prevLatin && (m = piece.match(/^(\s*)(\u0648)(\s.*)$/s))) { /* waw right after a Latin run */ }
+  else if (nextLatin && (m = piece.match(/^(.*\s)(\u0648)(\s*)$/s))) { /* waw right before a Latin run */ }
+  if (!m) return [piece]
+  return [m[1], <span key={key} className="waw">{m[2]}</span>, m[3]]
+}
+
 function bidiPlain(text: string, base: number, ar: boolean): React.ReactNode[] {
   if (!ar) return [text]
   const out: React.ReactNode[] = []
@@ -84,13 +95,13 @@ function bidiPlain(text: string, base: number, ar: boolean): React.ReactNode[] {
       const [s, st0] = trim(seg, m.index! + off)
       if (!/[A-Za-z]/.test(s)) continue
       const st = st0
-      if (st > last) out.push(text.slice(last, st))
+      if (st > last) out.push(...waw(text.slice(last, st), k > 0, true, base + 'w' + k))
       if (st > 0 && /[\u0621-\u064A]/.test(text[st - 1])) out.push(' ')
       out.push(<bdi key={base + k++} dir="ltr" className="lt">{s}</bdi>)
       last = st + s.length
     }
   }
-  out.push(text.slice(last))
+  out.push(...waw(text.slice(last), k > 0, false, base + 'wl'))
   return out
 }
 

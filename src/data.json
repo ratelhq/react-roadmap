@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 47,
-    "totalDurationSeconds": 19520,
+    "episodeCount": 50,
+    "totalDurationSeconds": 20989,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -56,7 +56,7 @@
       "name": "Routing",
       "episodeRange": [
         46,
-        47
+        50
       ]
     }
   ],
@@ -1895,6 +1895,152 @@
         "The Stats, filters and courses list still render in App; moving them into the pages comes in a later lesson"
       ],
       "note": "Auto-translated English transcript (original Arabic) checked against frames from the video and the instructor's published lesson code. The code confirms the Link edit in Navbar.jsx, the Register route (path /register) and the Courses default export."
+    },
+    {
+      "episode": 48,
+      "title": "Move Courses To Courses Page",
+      "section": "Routing",
+      "videoId": "UvZI8V4CYQU",
+      "url": "https://www.youtube.com/watch?v=UvZI8V4CYQU",
+      "duration": "9:05",
+      "summary": "Moves the courses list, stats and filters out of App.jsx into the Courses page. App keeps only the layout (Header, Footer), main and the Routes; the page imports get new ../ paths, and the / route shows a temporary Home Page.",
+      "topics": [
+        {
+          "title": "The idea",
+          "detail": "Today the courses app sits in App, so it shows on every page. The goal is to move it into the Courses page: opening /courses shows all courses with their filters, and the home page shows something else. It is mostly cutting and pasting, but it needs focus because one slip breaks it."
+        },
+        {
+          "title": "What stays in App, what moves",
+          "detail": "Stays in App: the Routes and the page imports, plus Header and Footer (they show on every page) and the main element that holds the routes. Moves to the Courses page: the course cards, the course data, the Stats, Counter, NamePreview and CoursesFilter components, the useState hooks for the filters, and the filter logic. The App.css styles are for the courses only, so they move too (the styling file is cleaned up in the next lesson)."
+        },
+        {
+          "title": "Turning the Courses page into the old App",
+          "detail": "Take the whole function App, paste it into pages/Courses.jsx in place of the test h2, and rename it Courses with export default Courses. Remove the parts that do not belong there: the Header, the Footer, the main element and the Routes. The rest (stats, filters, the course list) is what the page returns."
+        },
+        {
+          "title": "Cleaning App.jsx",
+          "detail": "In App.jsx remove what moved: the useState code, the filter code, the data and the extra imports. App keeps Header, main with Routes, and Footer, and imports Layout and the pages."
+        },
+        {
+          "title": "Import paths: ./ and ../",
+          "detail": "A path starting with ./ means the folder of the current file, and ../ means one folder up. App.jsx is directly in src, so ./components/... works there. Courses.jsx is in src/pages, so the same imports must start with ../ (for example ../components/CourseCard and ../data/courses). With the wrong path the import fails and the page shows nothing; the instructor leaves one wrong on purpose to show the error."
+        },
+        {
+          "title": "The Home route",
+          "detail": "Opening / with no matching route gives a console warning (No routes matched location). Add a route for it: <Route path=\"/\" element={<h1>Home Page</h1>} />. The real Home page comes later. Then check Home, About, Register and Courses, and the console for errors."
+        },
+        {
+          "title": "Exercise and why components exist",
+          "detail": "Some components are only used on the Courses page, for example Stats. Try moving that component's code straight into the page and see how the code looks and whether it gets harder to work with. His point: you do not make a component only to reuse it in many places. It can also be for organization, because a page with all the code inside is hard to read and maintain, while a separate component can be opened and fixed on its own."
+        }
+      ],
+      "instructorExamples": [
+        "Courses.jsx: the old App body, renamed function Courses() with export default Courses, rendering Stats, CoursesFilter, the courses list, Counter and NamePreview.",
+        "App.jsx: <Header /> <main><Routes> with routes for /, /about, /courses and /register </Routes></main> <Footer />.",
+        "Paths: ./components/CourseCard from src/App.jsx becomes ../components/CourseCard from src/pages/Courses.jsx."
+      ],
+      "projectSteps": [
+        "Moved the Stats, CoursesFilter, course list, Counter and NamePreview, the filter state and the data import from App.jsx into pages/Courses.jsx",
+        "Renamed the function to Courses and removed Header, Footer, main and Routes from it",
+        "Left App.jsx with Header, main with Routes, Footer and the page imports (react-router Routes and Route)",
+        "Fixed the import paths in Courses.jsx with ../ and checked the console for errors",
+        "Added a route for / that shows an h1 Home Page, then tested every page"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 49,
+      "title": "Organize Page And Component Styles",
+      "section": "Routing",
+      "videoId": "3abM1h0LgsA",
+      "url": "https://www.youtube.com/watch?v=3abM1h0LgsA",
+      "duration": "10:15",
+      "summary": "An organization lesson with no new React feature: moves the CSS of the Courses page components into one pages/courses.css, imported once in Courses.jsx, and explains when one shared file or one file per component fits better.",
+      "topics": [
+        {
+          "title": "The question",
+          "detail": "So far each component has its CSS file next to it, so the styles are easy to find when the component changes. If the components are used on only one page and nowhere else, should their CSS go into one file for that page, or stay next to each component? He says there is no right or wrong without knowing the scenario."
+        },
+        {
+          "title": "One file for the page",
+          "detail": "Pros: fewer files, and the page is easy to read when the CSS follows the same order as the HTML. It does not hurt to keep one file per component either, since more files is not a problem. It depends on the project."
+        },
+        {
+          "title": "Keep CSS in the same order as the HTML",
+          "detail": "A common mistake: when you add an element in the middle of the structure, you also put its CSS at the very end of the file, or add a new rule at the end every time. Then the HTML and the CSS no longer follow each other and the file gets hard to maintain. Put each style where its element is, in the same order."
+        },
+        {
+          "title": "Doing it",
+          "detail": "In src/pages create courses.css and import it in Courses.jsx with import \"./courses.css\". Go through the components in the order they appear on the page (stats, the search and filter bar, the course cards, then the counter and the name preview): cut each component's CSS from its own file and paste it into courses.css in that order, then remove that component's CSS import. Check after each step that nothing broke."
+        },
+        {
+          "title": "Cleaning up",
+          "detail": "The App.css styles for the courses were moved earlier, so App.css can be emptied. He also moves the Counter and NamePreview styles into courses.css and cancels their CSS imports, so the per-component CSS files can go. The two components stay on the page for now; their code stays available on the platform, and he removes them from the courses page in the next lesson."
+        },
+        {
+          "title": "Naming",
+          "detail": "Practice: give the components consistent names and the same pattern so the folder looks clean (for example name them like the filter component). Check that the imports still match the names. This is only organization: no new logic or information in this lesson, and the next lessons use this structure."
+        }
+      ],
+      "instructorExamples": [
+        "pages/courses.css holds the rules for .course-stats, .courses-search (and its input, select and special filter), .course-card, .counter and .name-preview, in the same order as the page.",
+        "Courses.jsx imports it once: import \"./courses.css\"."
+      ],
+      "projectSteps": [
+        "Created src/pages/courses.css and imported it in Courses.jsx",
+        "Cut the CSS of the stats, filter bar, course card, counter and name preview from their own files into courses.css, in the order they appear on the page, and removed their CSS imports",
+        "Checked the page after each move",
+        "Emptied the leftover CSS files and renamed the components to one consistent pattern"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 50,
+      "title": "Highlight Active Navigation Link",
+      "section": "Routing",
+      "videoId": "RmGCcUrJ8rg",
+      "url": "https://www.youtube.com/watch?v=RmGCcUrJ8rg",
+      "duration": "5:09",
+      "summary": "Adds a real Home page and highlights the current page in the navbar with NavLink, which adds an active class, styled in the CSS. Also moves the shared header and footer styles to index.css and keeps the course components in a courses folder.",
+      "topics": [
+        {
+          "title": "Home page",
+          "detail": "Create pages/Home.jsx the same way as About: function Home() returning an h2 Home Page, with export default Home. In App.jsx import it and replace the temporary h1 in the / route with <Route path=\"/\" element={<Home />} />."
+        },
+        {
+          "title": "Structure",
+          "detail": "He moved the course components into a components/courses folder, since they belong to the courses (Stats, CoursesFilter and CourseCard now live there), and removed the NamePreview and Counter components. The page CSS stays in pages/courses.css; the course components have no CSS file of their own now."
+        },
+        {
+          "title": "NavLink instead of Link",
+          "detail": "In Navbar.jsx import NavLink from react-router and use it in place of Link: <NavLink to=\"/\">Home</NavLink>, and the same for /about, /courses and /register. NavLink manages the active state: it adds the class active to the link of the page you are on, so you can style it."
+        },
+        {
+          "title": "Styling the active link",
+          "detail": "In the CSS add a rule for the active class on the nav links: .site-nav a.active { background-color: #2563eb; color: white; }. The link of the current page now shows with a blue background. He says the description in the docs mentions screen readers and client-side routing too."
+        },
+        {
+          "title": "Where shared CSS lives",
+          "detail": "The header and footer appear on every page, so their styles go in index.css, the global file, together with the body and main rules. Keep the rules in the same order as the structure: body, main, header, then footer. If some page had no header or footer, the only issue would be to avoid calling those selectors there; there is no real performance concern."
+        },
+        {
+          "title": "Result",
+          "detail": "Home, About, Courses and Register all work, and the navbar highlights whichever page is open."
+        }
+      ],
+      "instructorExamples": [
+        "Navbar.jsx: <NavLink to=\"/courses\">Courses</NavLink> in place of <Link to=\"/courses\">Courses</Link>.",
+        ".site-nav a.active { background-color: #2563eb; color: white; } styles the current page link.",
+        "Home.jsx: function Home() { return <h2>Home Page</h2>; } and <Route path=\"/\" element={<Home />} /> in App.jsx."
+      ],
+      "projectSteps": [
+        "Created pages/Home.jsx and used it in the / route of App.jsx",
+        "Moved the course components into components/courses and removed NamePreview and Counter",
+        "Switched the navbar links from Link to NavLink for /, /about, /courses and /register",
+        "Added the .site-nav a.active rule so the current link is blue with white text",
+        "Moved the header, footer, body and main styles into index.css and checked all four pages"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
     }
   ]
 }

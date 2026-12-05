@@ -559,5 +559,133 @@
       "إضافة صفحة ثالثة Register: الملف، والاستيراد في App.jsx، والـ Route، ورابط في الـ navbar",
       "ما زالت Stats والمرشحات وقائمة الكورسات تُعرض في App؛ ونقلها إلى الصفحات في درس لاحق"
     ]
+  },
+  "48": {
+    "title": "نقل الكورسات إلى صفحة Courses",
+    "summary": "ننقل قائمة الكورسات والإحصائيات والفلاتر من App.jsx إلى صفحة Courses. يبقى في App الـ layout (Header وFooter) والـ main والـ Routes، وتأخذ الـ imports في الصفحة مسارات جديدة بـ ../ ، ويعرض الـ route الخاص بـ / نص Home Page مؤقتا.",
+    "topics": [
+      {
+        "title": "الفكرة",
+        "detail": "حاليا تطبيق الكورسات كله داخل App فيظهر في كل الصفحات. الهدف نقله إلى صفحة Courses: فتح /courses يعرض كل الكورسات مع الفلاتر، والصفحة الرئيسية تعرض شيئا آخر. العملية في الغالب قص ولصق لكنها تحتاج تركيزا لأن خطأ واحدا يكسر كل شيء."
+      },
+      {
+        "title": "ما الذي يبقى في App وما الذي ينتقل",
+        "detail": "يبقى في App: الـ Routes وimports الصفحات، وكذلك Header وFooter (لأنهما يظهران في كل الصفحات) والعنصر main الذي يحتوي الـ routes. ينتقل إلى صفحة Courses: كروت الكورسات وبيانات الكورسات ومكونات Stats وCounter وNamePreview وCoursesFilter، وhooks الـ useState الخاصة بالفلاتر، ومنطق الفلترة. تنسيقات App.css خاصة بالكورسات فتنتقل أيضا (وننظف ملف التنسيق في الدرس التالي)."
+      },
+      {
+        "title": "تحويل صفحة Courses إلى App القديم",
+        "detail": "خذ الـ function App كلها والصقها في pages/Courses.jsx مكان الـ h2 التجريبي، وغيّر اسمها إلى Courses مع export default Courses. احذف منها ما لا ينتمي إليها: Header وFooter وmain وRoutes. الباقي (الإحصائيات والفلاتر وقائمة الكورسات) هو ما ترجعه الصفحة."
+      },
+      {
+        "title": "تنظيف App.jsx",
+        "detail": "في App.jsx احذف ما انتقل: كود useState وكود الفلترة والبيانات والـ imports الزائدة. يبقى في App الـ Header والـ main مع الـ Routes والـ Footer، مع imports الـ layout والصفحات."
+      },
+      {
+        "title": "مسارات الـ import: ./ و ../",
+        "detail": "المسار الذي يبدأ بـ ./ يعني مجلد الملف الحالي، و ../ تعني الصعود مجلدا واحدا. الملف App.jsx موجود مباشرة داخل src فيعمل ./components/... هناك. أما Courses.jsx فهو داخل src/pages فيجب أن تبدأ نفس الـ imports بـ ../ (مثل ../components/CourseCard و ../data/courses). مع المسار الخاطئ يفشل الـ import ولا تظهر الصفحة؛ ويترك المدرس مسارا خاطئا عمدا ليريك الخطأ."
+      },
+      {
+        "title": "الـ route الخاص بالصفحة الرئيسية",
+        "detail": "فتح / دون route مطابق يعطي تحذيرا في الـ console (No routes matched location). أضف route له: <Route path=\"/\" element={<h1>Home Page</h1>} />. الصفحة الرئيسية الحقيقية تأتي لاحقا. ثم جرب Home وAbout وRegister وCourses وراجع الـ console بحثا عن أخطاء."
+      },
+      {
+        "title": "تمرين، ولماذا نستخدم المكونات",
+        "detail": "بعض المكونات تستخدم في صفحة Courses فقط، مثل Stats. جرب نقل كود هذا المكون مباشرة إلى الصفحة وانظر كيف يصبح الكود وهل يصعب العمل عليه. فكرته: لا تصنع مكونا فقط لتعيد استخدامه في أماكن كثيرة. قد يكون للتنظيم أيضا، لأن صفحة فيها كل الكود يصعب قراءتها وصيانتها، بينما المكون المنفصل تفتحه وتصلحه وحده."
+      }
+    ],
+    "instructorExamples": [
+      "Courses.jsx: جسم App القديم بعد تغيير الاسم إلى function Courses() مع export default Courses، ويعرض Stats وCoursesFilter وقائمة الكورسات وCounter وNamePreview.",
+      "App.jsx: <Header /> <main><Routes> مع routes للمسارات / و /about و /courses و /register </Routes></main> <Footer />.",
+      "المسارات: ./components/CourseCard من src/App.jsx تصبح ../components/CourseCard من src/pages/Courses.jsx."
+    ],
+    "projectSteps": [
+      "نقلنا Stats وCoursesFilter وقائمة الكورسات وCounter وNamePreview وحالة الفلاتر واستيراد البيانات من App.jsx إلى pages/Courses.jsx",
+      "غيّرنا اسم الـ function إلى Courses وحذفنا منها Header وFooter وmain وRoutes",
+      "ترك App.jsx بـ Header وmain مع Routes وFooter وimports الصفحات (Routes وRoute من react-router)",
+      "أصلحنا مسارات الـ import في Courses.jsx بـ ../ وراجعنا الـ console",
+      "أضفنا route للمسار / يعرض h1 بنص Home Page ثم جربنا كل الصفحات"
+    ]
+  },
+  "49": {
+    "title": "تنظيم تنسيقات الصفحة والمكونات",
+    "summary": "درس تنظيمي بلا ميزة React جديدة: ننقل CSS مكونات صفحة Courses إلى ملف واحد pages/courses.css يُستورد مرة واحدة في Courses.jsx، ونناقش متى يناسب ملف مشترك ومتى يناسب ملف لكل مكون.",
+    "topics": [
+      {
+        "title": "السؤال",
+        "detail": "حتى الآن لكل مكون ملف CSS بجانبه، فيسهل إيجاد التنسيقات عند تعديله. إذا كانت المكونات تُستخدم في صفحة واحدة فقط وفي أي مكان آخر لا، فهل يوضع CSS الكل في ملف واحد للصفحة أم يبقى بجانب كل مكون؟ يقول إنه لا صح ولا خطأ دون معرفة السيناريو."
+      },
+      {
+        "title": "ملف واحد للصفحة",
+        "detail": "المزايا: ملفات أقل، وتسهل قراءة الصفحة عندما يتبع الـ CSS نفس ترتيب الـ HTML. ولا يضر أيضا إبقاء ملف لكل مكون، فزيادة الملفات ليست مشكلة. الأمر يتوقف على المشروع."
+      },
+      {
+        "title": "اجعل الـ CSS بنفس ترتيب الـ HTML",
+        "detail": "خطأ شائع: عندما تضيف عنصرا في منتصف البنية تضع تنسيقه في آخر الملف تماما، أو تضيف قاعدة جديدة في آخر الملف كل مرة. فيفقد الـ HTML والـ CSS تتابعهما ويصعب صيانة الملف. ضع كل تنسيق في موضع عنصره وبنفس الترتيب."
+      },
+      {
+        "title": "التنفيذ",
+        "detail": "في src/pages أنشئ courses.css واستورده في Courses.jsx بـ import \"./courses.css\". امش على المكونات بترتيب ظهورها في الصفحة (الإحصائيات ثم شريط البحث والفلاتر ثم كروت الكورسات ثم العداد ومعاينة الاسم): اقطع CSS كل مكون من ملفه والصقه في courses.css بنفس الترتيب، ثم احذف import الـ CSS الخاص بذلك المكون. تأكد بعد كل خطوة أن شيئا لم ينكسر."
+      },
+      {
+        "title": "التنظيف",
+        "detail": "تنسيقات App.css الخاصة بالكورسات نُقلت قبل ذلك فيمكن إفراغه. ينقل أيضا تنسيقات Counter وNamePreview إلى courses.css ويلغي استيراد ملفي الـ CSS الخاصين بهما، فلا حاجة لملفات CSS منفصلة للمكونات. المكونان يبقيان في الصفحة مؤقتا؛ كودهما متاح على المنصة، وسيحذفهما من صفحة الكورسات في الدرس التالي."
+      },
+      {
+        "title": "التسمية",
+        "detail": "تدريب: أعط المكونات أسماء متسقة وبنفس النمط ليبدو المجلد نظيفا (مثلا سمّها مثل مكون الفلتر). وتأكد أن الـ imports ما زالت تطابق الأسماء. هذا تنظيم فقط: لا منطق ولا معلومة جديدة في الدرس، والدروس القادمة تستخدم هذه البنية."
+      }
+    ],
+    "instructorExamples": [
+      "pages/courses.css فيه قواعد .course-stats و .courses-search (مع الـ input والـ select والفلتر الخاص) و .course-card و .counter و .name-preview بنفس ترتيب الصفحة.",
+      "Courses.jsx يستورده مرة واحدة: import \"./courses.css\"."
+    ],
+    "projectSteps": [
+      "أنشأنا src/pages/courses.css واستوردناه في Courses.jsx",
+      "قصصنا CSS الإحصائيات وشريط الفلاتر وكارت الكورس والعداد ومعاينة الاسم من ملفاتها إلى courses.css بترتيب ظهورها في الصفحة وحذفنا imports الـ CSS الخاصة بها",
+      "راجعنا الصفحة بعد كل نقل",
+      "أفرغنا ملفات CSS المتبقية وغيّرنا أسماء المكونات إلى نمط واحد"
+    ]
+  },
+  "50": {
+    "title": "تمييز رابط الصفحة النشطة",
+    "summary": "نضيف صفحة Home حقيقية ونميز الصفحة الحالية في الـ navbar باستخدام NavLink الذي يضيف class اسمه active ننسقه في الـ CSS. وننقل تنسيقات الـ header والـ footer المشتركة إلى index.css ونبقي مكونات الكورسات في مجلد courses.",
+    "topics": [
+      {
+        "title": "صفحة Home",
+        "detail": "أنشئ pages/Home.jsx بنفس طريقة About: function Home() ترجع h2 بنص Home Page مع export default Home. في App.jsx استوردها واستبدل الـ h1 المؤقت في الـ route الخاص بـ / بـ <Route path=\"/\" element={<Home />} />."
+      },
+      {
+        "title": "البنية",
+        "detail": "نقل مكونات الكورسات إلى مجلد components/courses لأنها تتبع الكورسات (Stats وCoursesFilter وCourseCard صارت فيه)، وحذف مكوني NamePreview وCounter. تنسيق الصفحة يبقى في pages/courses.css، ومكونات الكورسات لم يعد لها ملف CSS خاص."
+      },
+      {
+        "title": "NavLink بدل Link",
+        "detail": "في Navbar.jsx استورد NavLink من react-router واستخدمه بدل Link: <NavLink to=\"/\">Home</NavLink> وكذلك لمسارات /about و /courses و /register. الـ NavLink يتولى حالة النشاط: يضيف class اسمه active إلى رابط الصفحة التي أنت فيها فتستطيع تنسيقه."
+      },
+      {
+        "title": "تنسيق الرابط النشط",
+        "detail": "في الـ CSS أضف قاعدة لـ class اسمه active على روابط الـ nav: .site-nav a.active { background-color: #2563eb; color: white; }. فيظهر رابط الصفحة الحالية بخلفية زرقاء. ويذكر أن وصفه في الوثائق يتكلم أيضا عن قارئات الشاشة وعن الـ routing من جهة العميل."
+      },
+      {
+        "title": "أين يوضع الـ CSS المشترك",
+        "detail": "الـ header والـ footer يظهران في كل الصفحات فتذهب تنسيقاتهما إلى index.css وهو الملف العام، مع قواعد body وmain. حافظ على ترتيب القواعد مثل ترتيب البنية: body ثم main ثم header ثم footer. لو كانت بعض الصفحات بلا header أو footer فالمشكلة الوحيدة ألا تستدعي هذه الـ selectors هناك، ولا توجد مشكلة أداء حقيقية."
+      },
+      {
+        "title": "النتيجة",
+        "detail": "تعمل صفحات Home وAbout وCourses وRegister، ويميز الـ navbar الصفحة المفتوحة."
+      }
+    ],
+    "instructorExamples": [
+      "Navbar.jsx: <NavLink to=\"/courses\">Courses</NavLink> بدل <Link to=\"/courses\">Courses</Link>.",
+      ".site-nav a.active { background-color: #2563eb; color: white; } ينسق رابط الصفحة الحالية.",
+      "Home.jsx: function Home() { return <h2>Home Page</h2>; } و <Route path=\"/\" element={<Home />} /> في App.jsx."
+    ],
+    "projectSteps": [
+      "أنشأنا pages/Home.jsx واستخدمناها في الـ route الخاص بـ / في App.jsx",
+      "نقلنا مكونات الكورسات إلى components/courses وحذفنا NamePreview وCounter",
+      "بدلنا روابط الـ navbar من Link إلى NavLink للمسارات / و /about و /courses و /register",
+      "أضفنا قاعدة .site-nav a.active ليظهر الرابط الحالي أزرق بنص أبيض",
+      "نقلنا تنسيقات header وfooter وbody وmain إلى index.css وراجعنا الصفحات الأربع"
+    ]
   }
 }

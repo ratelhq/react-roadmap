@@ -1,642 +1,855 @@
 [
-{
-"slug": "introduction-and-setup",
-"from": 1,
-"to": 6,
-"section": 0,
-"tasks": [
-{
-"ar": [
-"جهز VS Code ومتصفح حديث و Node.js على جهازك",
-"افتح Git Bash داخل VS Code",
-"اكتب أمر يعرض إصدار Node.js وأمر تاني يعرض إصدار npm",
-"اتأكد إن كل أمر بيعرض رقم إصدار من غير رسالة خطأ مش مطلوب رقم إصدار معين"
-],
-"en": [
-"Set up VS Code, a modern browser and Node.js on your machine",
-"Open Git Bash inside VS Code",
-"Write one command that shows the Node.js version and another that shows the npm version",
-"Make sure each command prints a version number with no error; no specific version is required"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ مشروع جديد باستخدام Vite باسم react-setup-practice في مكان مفيهوش مجلد بنفس الاسم",
-"اختار React وبعدها JavaScript",
-"ادخل مجلد المشروع وثبت الحزم المطلوبة",
-"شغل خادم التطوير وافتح الرابط اللي ظهر في الـ Terminal",
-"المطلوب ظهور صفحة React و Vite الافتراضية في المتصفح من غير تعديل الكود"
-],
-"en": [
-"Create a new project with Vite named react-setup-practice, in a place that has no folder with that name",
-"Choose React, then JavaScript",
-"Enter the project folder and install the packages",
-"Start the dev server and open the link shown in the Terminal",
-"Expected: the default React and Vite page appears in the browser, with no code changes"
-],
-"code": []
-},
-{
-"ar": [
-"كمل في نفس المشروع اللي أنشأته في التكليف السابق",
-"افتح Terminal جديدة داخل مجلد المشروع وسيب الـ Terminal الأولى شغالة بأمر npm run dev",
-"ثبت حزمة lodash باستخدام npm",
-"افتح ملف package.json واتأكد إن lodash ظهرت داخل dependencies",
-"احذف الحزمة باستخدام npm واتأكد إن اسمها اتشال من dependencies",
-"نفذ التثبيت والحذف بالأوامر من غير تعديل package.json بإيدك"
-],
-"en": [
-"Continue in the project from the previous assignment",
-"Open a new Terminal inside the project folder and leave the first Terminal running npm run dev",
-"Install the lodash package with npm",
-"Open package.json and check that lodash appears inside dependencies",
-"Remove the package with npm and check that its name is gone from dependencies",
-"Do the install and removal with commands only, without editing package.json by hand"
-],
-"code": []
-},
-{
-"ar": [
-"افتح ملفات المشروع اللي أنشأته من غير تعديل محتواها",
-"حدد الملف اللي فيه العنصر صاحب id بقيمة root",
-"حدد الملف اللي بيربط React بالعنصر root وبيعرض App",
-"حدد الملف اللي فيه المكون App",
-"حدد الملف اللي فيه أسماء الحزم وأوامر تشغيل المشروع",
-"اكتب إجاباتك بنفس ترتيب المطلوب"
-],
-"en": [
-"Open the project files you created without changing their content",
-"Find the file that contains the element with id root",
-"Find the file that connects React to the root element and renders App",
-"Find the file that contains the App component",
-"Find the file that has the package names and the project run commands",
-"Write your answers in the same order as the questions"
-],
-"code": []
-}
-]
-},
-{
-"slug": "jsx-and-components",
-"from": 7,
-"to": 10,
-"section": 1,
-"tasks": [
-{
-"ar": [
-"اكتب الكود التالي داخل src/App.jsx وصحح أخطاء JSX الموجودة فيه",
-"اكتب الأخطاء اللي لقيتها ووضح إزاي صححت كل خطأ",
-"المطلوب ظهور العنوان والوصف وحقل الكتابة من غير أخطاء"
-],
-"en": [
-"Write the code below inside src/App.jsx and fix the JSX errors in it",
-"Write down the errors you found and explain how you fixed each one",
-"Expected: the heading, the description and the input field show with no errors"
-],
-"code": [
-{
-"file": "",
-"lang": "jsx",
-"code": "function App() {\n  return\n    <h1 class=\"title\">My First Page</h1>\n    <p>Learning React</p>\n    <input type=\"text\">\n}\n\nexport App;"
-}
-]
-},
-{
-"ar": [
-"استبدل محتوى src/App.jsx بحل التكليف الحالي",
-"عرف المتغيرات productName بقيمة Keyboard و price بقيمة 100 و quantity بقيمة 3 داخل App قبل return",
-"اعرض اسم المنتج والسعر والكمية داخل JSX باستخدام المتغيرات",
-"اعرض الإجمالي باستخدام عملية ضرب داخل الأقواس {} والنتيجة المطلوبة 300",
-"متكتبش الإجمالي 300 بشكل مباشر داخل JSX"
-],
-"en": [
-"Replace the content of src/App.jsx with the solution for this assignment",
-"Define the variables productName = Keyboard, price = 100 and quantity = 3 inside App, before return",
-"Show the product name, price and quantity in JSX using the variables",
-"Show the total using a multiplication inside the {} braces; the expected result is 300",
-"Do not write the total 300 directly inside JSX"
-],
-"code": []
-},
-{
-"ar": [
-"استبدل محتوى src/App.jsx بحل التكليف الحالي",
-"أنشئ ثلاث Components في نفس الملف بأسماء Header و Content و Footer",
-"خلي Header يعرض عنوان My Website داخل header",
-"خلي Content يعرض فقرة Welcome To My Website داخل main",
-"خلي Footer يعرض فقرة All Rights Reserved داخل footer",
-"استخدم الثلاث Components داخل App بنفس الترتيب واجمعهم داخل div واحد"
-],
-"en": [
-"Replace the content of src/App.jsx with the solution for this assignment",
-"Create three Components in the same file named Header, Content and Footer",
-"Header shows the title My Website inside a header element",
-"Content shows the paragraph Welcome To My Website inside main",
-"Footer shows the paragraph All Rights Reserved inside footer",
-"Use the three Components inside App in the same order, wrapped in one div"
-],
-"code": []
-},
-{
-"ar": [
-"كمل على حل التكليف السابق من غير تغيير النصوص اللي بتظهر في الصفحة",
-"أنشئ مجلد components داخل src",
-"انقل Header و Content و Footer لثلاث ملفات منفصلة بنفس أسمائهم وامتداد jsx",
-"خلي App يعرض نفس الصفحة بعد فصل الملفات"
-],
-"en": [
-"Continue from the previous solution without changing the text shown on the page",
-"Create a components folder inside src",
-"Move Header, Content and Footer into three separate files with the same names and the jsx extension",
-"Make App show the same page after splitting the files"
-],
-"code": []
-}
-]
-},
-{
-"slug": "props-and-page-structure",
-"from": 11,
-"to": 13,
-"section": 2,
-"tasks": [
-{
-"ar": [
-"أنشئ Component باسم ProductCard في ملف مستقل",
-"اعرض كارتين داخل App الأول لمنتج Keyboard بسعر 100 والتاني لمنتج Mouse بسعر 50",
-"كل كارت يعرض اسم المنتج وسعره من خلال Props",
-"اكتب تركيب الكارت مرة واحدة ومتثبتش بيانات المنتجات داخل ProductCard"
-],
-"en": [
-"Create a Component named ProductCard in its own file",
-"Show two cards inside App: the first for a Keyboard priced 100, the second for a Mouse priced 50",
-"Each card shows the product name and price through Props",
-"Write the card markup once and do not hard-code the product data inside ProductCard"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ صفحة فيها Header و CourseCard و Footer وكل Component في ملف مستقل",
-"ال Header يعرض عنوان My Academy وال Footer يعرض Learning Every Day من خلال Props",
-"بينهم اعرض كارت لكورس React بوصف Build User Interfaces وكارت لكورس JavaScript بوصف Learn The Fundamentals",
-"خلي App مسؤول عن تجميع أجزاء الصفحة وتمرير بياناتها"
-],
-"en": [
-"Create a page with a Header, a CourseCard and a Footer, each Component in its own file",
-"Header shows the title My Academy and Footer shows Learning Every Day, both through Props",
-"Between them, show a card for the React course with the description Build User Interfaces and a card for the JavaScript course with the description Learn The Fundamentals",
-"Make App responsible for assembling the page parts and passing their data"
-],
-"code": []
-},
-{
-"ar": [
-"صحح الكود التالي علشان يعرض اسم Keyboard والسعر 100 والسعر بعد إضافة 20 يكون 120",
-"خلي بيانات المنتج جاية من App ومتكتبش النتيجة 120 مباشرة",
-"اكتب تحت الكود عندك إيه الأخطاء اللي كانت موجودة وسبب كل تعديل"
-],
-"en": [
-"Fix the code below so it shows the name Keyboard, the price 100, and the price after adding 20 as 120",
-"Make the product data come from App and do not write the result 120 directly",
-"Under the code, write what the errors were and why you made each change"
-],
-"code": [
-{
-"file": "",
-"lang": "jsx",
-"code": "function ProductCard(props) {\n  return (\n    <article>\n      <h2>{props.productName}</h2>\n      <p>Price: props.price</p>\n      <p>Total: {props.price + 20}</p>\n    </article>\n  );\n}\n\nexport default function App() {\n  return <ProductCard name=\"Keyboard\" price=\"100\" />;\n}"
-}
-]
-},
-{
-"ar": [
-"أنشئ Component باسم ServiceCard في ملف مستقل يعرض عنوان الخدمة ووصفها من Props",
-"اعرض خدمتين Web Design بوصف Responsive Pages و Web Development بوصف Interactive Websites",
-"خلي كل كارت بخلفية بيضاء وحدود رمادية خفيفة ومسافة داخلية 20px وزوايا دائرية 12px",
-"خلي الكارتين جنب بعض في الشاشات الكبيرة وتحت بعض لما عرض الشاشة يقل عن 600px",
-"اكتب CSS في src/App.css وخلي شكل الكارت موحد من غير تكرار تركيبه"
-],
-"en": [
-"Create a Component named ServiceCard in its own file that shows the service title and description from Props",
-"Show two services: Web Design with the description Responsive Pages, and Web Development with the description Interactive Websites",
-"Give each card a white background, a light gray border, 20px inner spacing and 12px rounded corners",
-"Place the two cards side by side on large screens and stacked when the screen is narrower than 600px",
-"Write the CSS in src/App.css and keep one shared card style without repeating the markup"
-],
-"code": []
-}
-]
-},
-{
-"slug": "working-with-props",
-"from": 14,
-"to": 19,
-"section": 2,
-"tasks": [
-{
-"ar": [
-"أنشئ Component باسم ProfileCard يستقبل name و job و country",
-"اعرض بيانات Osama و Developer و Egypt داخل الكارت",
-"استخدم Destructuring علشان تقرأ Props من غير تكرار props قبل كل قيمة"
-],
-"en": [
-"Create a Component named ProfileCard that receives name, job and country",
-"Show Osama, Developer and Egypt inside the card",
-"Use Destructuring to read the Props without repeating props before each value"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ Component باسم CourseCard يستقبل name و level و price",
-"القيمة الافتراضية لل level تكون Beginner ولل price تكون 100",
-"اعرض React من غير level أو price واعرض JavaScript بمستوى Advanced وسعر 200 واعرض HTML بسعر 0",
-"لازم HTML يفضل سعره 0 والقيم الافتراضية تظهر بس لما القيمة مش مبعوتة أو undefined",
-"نفذ المطلوب بالقيم الافتراضية لل Props من غير شروط عرض"
-],
-"en": [
-"Create a Component named CourseCard that receives name, level and price",
-"The default level is Beginner and the default price is 100",
-"Show React without level or price, show JavaScript with level Advanced and price 200, and show HTML with price 0",
-"HTML must keep its price 0; defaults appear only when the value is not sent or is undefined",
-"Do it with default Prop values, without display conditions"
-],
-"code": []
-},
-{
-"ar": [
-"عرف Object باسم product داخل App فيه name بقيمة Keyboard و price بقيمة 100 و quantity بقيمة 3",
-"مرر ال Object كامل ل Component باسم ProductDetails داخل Prop واحدة اسمها product",
-"اعرض اسم المنتج وسعره وكميته والإجمالي 300",
-"احسب الإجمالي من البيانات ومتكتبوش كرقم ثابت ومتغيرش قيم ال Object داخل ProductDetails"
-],
-"en": [
-"Define an Object named product inside App with name Keyboard, price 100 and quantity 3",
-"Pass the whole Object to a Component named ProductDetails in one Prop named product",
-"Show the product name, price, quantity and the total 300",
-"Calculate the total from the data, do not write it as a fixed number, and do not change the Object values inside ProductDetails"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ Object لكل طالب من الطالبين دول داخل App",
-"الطالب الأول name بقيمة Ahmed و course بقيمة React و progress بقيمة 40",
-"الطالب التاني name بقيمة Sara و course بقيمة JavaScript و progress بقيمة 75",
-"اعرض الطالبين بنفس StudentCard وكل واحد يستقبل بيانات الطالب ك Object في Prop اسمها student",
-"الكارت يعرض الاسم والكورس ونسبة التقدم وبعدها علامة % من غير تغيير البيانات الأصلية"
-],
-"en": [
-"Create an Object for each of these two students inside App",
-"The first student: name Ahmed, course React, progress 40",
-"The second student: name Sara, course JavaScript, progress 75",
-"Show both with the same StudentCard, each receiving the student data as an Object in a Prop named student",
-"The card shows the name, the course and the progress followed by a % sign, without changing the original data"
-],
-"code": []
-},
-{
-"ar": [
-"عرف Object باسم product فيه name بقيمة Mouse و price بقيمة 50 و category بقيمة Accessories",
-"أنشئ ProductCard يستقبل name و price و category ك Props منفصلة",
-"اعرض كارتين من نفس ال Object باستخدام Spread Props",
-"الكارت الأول سعره 50 والتاني سعره 40 من غير ما تغير قيمة السعر في ال Object الأصلي",
-"باقي البيانات في الكارتين تفضل زي ما هي"
-],
-"en": [
-"Define an Object named product with name Mouse, price 50 and category Accessories",
-"Create a ProductCard that receives name, price and category as separate Props",
-"Show two cards from the same Object using Spread Props",
-"The first card's price is 50 and the second's is 40, without changing the price in the original Object",
-"The rest of the data in both cards stays the same"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ Component باسم Panel يستقبل title ويعرض تحته المحتوى الموجود بين وسم البداية والنهاية بتوعه",
-"لو title مش مبعوت تكون قيمته Information",
-"استخدم Panel مرتين داخل App الأول بعنوان About React وتحته فقرة Build User Interfaces",
-"التاني من غير title وتحته قائمة فيها Components و Props",
-"خلي محتوى الفقرة والقائمة في App ومتثبتهمش داخل Panel",
-"استخدم Children علشان نفس Panel يقبل المحتويين المختلفين"
-],
-"en": [
-"Create a Component named Panel that receives title and shows below it the content placed between its opening and closing tags",
-"If title is not sent, its value is Information",
-"Use Panel twice inside App: the first with the title About React and a paragraph Build User Interfaces below it",
-"The second without a title, with a list below it containing Components and Props",
-"Keep the paragraph and list content in App and do not hard-code them inside Panel",
-"Use Children so the same Panel accepts both different contents"
-],
-"code": []
-}
-]
-},
-{
-"slug": "conditional-rendering",
-"from": 20,
-"to": 22,
-"section": 3,
-"tasks": [
-{
-"ar": [
-"أنشئ Component باسم CoursePrice يستقبل title و price",
-"اعرض اسم الكورس وتحته Free لو السعر صفر أو السعر وبعده EGP لو الكورس مدفوع",
-"لو السعر مش مبعوت اعتبره صفر",
-"جرب HTML بسعر صفر و CSS بسعر 150 و React من غير سعر"
-],
-"en": [
-"Create a Component named CoursePrice that receives title and price",
-"Show the course name and below it Free if the price is zero, or the price followed by EGP if the course is paid",
-"If the price is not sent, treat it as zero",
-"Try HTML with price zero, CSS with price 150 and React with no price"
-],
-"code": []
-},
-{
-"ar": [
-"أنشئ Component باسم CourseCard يستقبل title و isSpecial و description",
-"اعرض اسم الكورس دائما واعرض Special لو isSpecial قيمتها true فقط",
-"اعرض الوصف لو ليه قيمة ولو مش مبعوت أو فاضي متضيفش عنصر الوصف للصفحة",
-"جرب React بوصف Learn Components و isSpecial قيمتها true وجرب HTML من غير وصف أو تمييز"
-],
-"en": [
-"Create a Component named CourseCard that receives title, isSpecial and description",
-"Always show the course name, and show Special only when isSpecial is true",
-"Show the description if it has a value; if it is missing or empty, do not add the description element to the page",
-"Try React with the description Learn Components and isSpecial true, and try HTML with no description and no special mark"
-],
-"code": []
-},
-{
-"ar": [
-"صحح الكود التالي علشان عدد الدروس يظهر بالشكل المطلوب",
-"لو عدد الدروس صفر أو مش مبعوت اعرض No Lessons",
-"لو العدد أكبر من صفر اعرض Lessons: وبعدها العدد",
-"المطلوب ميظهرش رقم صفر لوحده في الصفحة ومتغيرش القيم المرسلة"
-],
-"en": [
-"Fix the code below so the lessons count shows in the required way",
-"If the lessons count is zero or not sent, show No Lessons",
-"If the count is greater than zero, show Lessons: followed by the count",
-"The number zero must not show alone on the page, and do not change the values being sent"
-],
-"code": [
-{
-"file": "",
-"lang": "jsx",
-"code": "function CourseLessons({ lessons }) {\n  return (\n    <section>\n      {lessons && <p>Lessons: {lessons}</p>}\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <CourseLessons lessons={0} />\n      <CourseLessons lessons={12} />\n      <CourseLessons />\n    </main>\n  );\n}"
-}
-]
-},
-{
-"ar": [
-"أنشئ CourseCard في ملف مستقل يستقبل title و price و isSpecial و children",
-"اعرض السعر المدفوع وبعده EGP والكورس المجاني اعرض له Free بلون أخضر",
-"لو الكورس مميز اعرض Special وخلي حدود الكارت بلون مختلف عن الكارت العادي",
-"اعرض children تحت بيانات الكورس",
-"جرب React مجاني ومميز وتحته Learn Components وجرب CSS بسعر 120 من غير تمييز",
-"نسق الكود والتصميم بطريقتك والمطلوب يتحقق في الحالتين"
-],
-"en": [
-"Create a CourseCard in its own file that receives title, price, isSpecial and children",
-"Show the paid price followed by EGP, and for a free course show Free in green",
-"If the course is special, show Special and give the card a different border color from a normal card",
-"Show children below the course data",
-"Try React as free and special with Learn Components below it, and try CSS at price 120 with no special mark",
-"Format the code and design your own way; the requirement must hold in both cases"
-],
-"code": []
-}
-]
-},
-{
-"slug": "rendering-lists-and-filtering",
-"from": 23,
-"to": 28,
-"section": 3,
-"tasks": [
-{
-"ar": [
-"انقل بيانات الكورسات التالية لملف src/data/courses.js",
-"اعرض الكورسات في App من خلال Component مستقل باسم CourseCard يعرض الاسم وعدد الدروس",
-"كل بيانات الكورسات تكون في ملف البيانات فقط",
-"في التكليف ده اعرض الكورسات الأربعة بشكل مباشر من المصفوفة من غير map"
-],
-"en": [
-"Move the course data below into src/data/courses.js",
-"Show the courses in App through a separate Component named CourseCard that shows the name and the lessons count",
-"All course data lives only in the data file",
-"In this assignment, show the four courses directly from the array without map"
-],
-"code": [
-{
-"file": "src/data/courses.js",
-"lang": "jsx",
-"code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 0,\n    isSpecial: false,\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 120,\n    isSpecial: true,\n  },\n  {\n    id: 3,\n    title: \"JavaScript\",\n    lessons: 80,\n    price: 200,\n    isSpecial: false,\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 28,\n    price: 0,\n    isSpecial: true,\n  },\n];\n\nexport default courses;"
-}
-]
-},
-{
-"ar": [
-"استخدم نفس بيانات التكليف السابق ونفس CourseCard",
-"اعرض كل الكورسات من المصفوفة من غير تكرار استدعاء CourseCard لكل كورس",
-"كل كارت يكون ليه key ثابت مأخوذ من بياناته ومتستخدمش ترتيب العنصر أو رقم عشوائي",
-"إضافة كورس جديد لملف البيانات لازم تخليه يظهر من غير تعديل JSX في App"
-],
-"en": [
-"Use the same data from the previous assignment and the same CourseCard",
-"Show every course in the array without calling CourseCard once per course by hand",
-"Each card has a stable key taken from its data; do not use the item's position or a random number",
-"Adding a new course to the data file must make it appear without editing the JSX in App"
-],
-"code": []
-},
-{
-"ar": [
-"صحح الكود التالي علشان يعرض رقم كل كورس داخل الكارت",
-"المطلوب HTML ومعاه Course ID: 1 و CSS ومعاه Course ID: 2",
-"حافظ على وجود key ثابت لكل عنصر ومتكتبش الرقم يدويا داخل CourseCard"
-],
-"en": [
-"Fix the code below so it shows each course's number inside the card",
-"Expected: HTML with Course ID: 1 and CSS with Course ID: 2",
-"Keep a stable key for each item and do not type the number by hand inside CourseCard"
-],
-"code": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "const courses = [\n  { id: 1, title: \"HTML\" },\n  { id: 2, title: \"CSS\" },\n];\n\nfunction CourseCard({ key, title }) {\n  return (\n    <article>\n      <h2>{title}</h2>\n      <p>Course ID: {key}</p>\n    </article>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      {courses.map((course) => (\n        <CourseCard key={course.id} title={course.title} />\n      ))}\n    </main>\n  );\n}"
-}
-]
-},
-{
-"ar": [
-"استخدم بيانات التكليف الأول واعرض الكورسات المجانية والمميزة في نفس الوقت فقط",
-"اعرض النتيجة من خلال CourseCard ومتغيرش المصفوفة الأصلية",
-"المطلوب يظهر React فقط مع البيانات الحالية",
-"غير قيمة السعر أو التمييز في ملف البيانات وجرب إن النتيجة بتتغير حسب الشرط"
-],
-"en": [
-"Use the data from the first assignment and show only the courses that are both free and special",
-"Show the result through CourseCard and do not change the original array",
-"With the current data, only React should appear",
-"Change a price or special value in the data file and check that the result changes with the condition"
-],
-"code": []
-},
-{
-"ar": [
-"استخدم بيانات التكليف الأول واعرض الكورسات اللي عدد دروسها أكبر من minimumLessons",
-"ابدأ بقيمة 100 في minimumLessons والمطلوب تظهر No Courses Found من غير كروت",
-"جرب قيمة 40 والمطلوب يظهر CSS و JavaScript فقط وتختفي الرسالة",
-"لو مصفوفة الكورسات نفسها فاضية لازم تظهر نفس الرسالة",
-"متكتبش أسماء الكورسات في شرط العرض"
-],
-"en": [
-"Use the data from the first assignment and show the courses whose lessons count is greater than minimumLessons",
-"Start with minimumLessons at 100; the expected result is No Courses Found with no cards",
-"Try 40; the expected result is CSS and JavaScript only, and the message disappears",
-"If the courses array itself is empty, the same message must show",
-"Do not write course names in the display condition"
-],
-"code": []
-},
-{
-"ar": [
-"استخدم بيانات التكليف الأول وأنشئ Component مستقل باسم CoursesStats يستقبل مصفوفة courses",
-"اعرض إجمالي الكورسات وعدد الكورسات المجانية وعدد الكورسات المميزة فوق قائمة الكورسات",
-"مع البيانات الحالية المطلوب Total Courses: 4 و Free Courses: 2 و Special Courses: 2",
-"احسب الأعداد من البيانات ومتكتبهاش بشكل ثابت",
-"لو المصفوفة فاضية خلي الإحصاءات كلها صفر واعرض No Courses Found بدل الكروت",
-"اعرض كل الكورسات تحت الإحصاءات باستخدام CourseCard"
-],
-"en": [
-"Use the data from the first assignment and create a separate Component named CoursesStats that receives the courses array",
-"Above the course list, show the total courses, the number of free courses and the number of special courses",
-"With the current data the expected result is Total Courses: 4, Free Courses: 2 and Special Courses: 2",
-"Calculate the numbers from the data and do not write them as fixed values",
-"If the array is empty, make all stats zero and show No Courses Found instead of the cards",
-"Show all the courses below the stats using CourseCard"
-],
-"code": []
-},
-{
-"ar": [
-"استخدم نفس بيانات الكورسات ونفس CourseCard الموجودين في التطبيق",
-"اعرض الكورسات بترتيب عكسي بحيث آخر كورس في البيانات يظهر الأول",
-"متغيرش ترتيب المصفوفة الأصلية ومتكتبش ترتيب الكورسات يدويا",
-"حافظ على key ثابت لكل كورس",
-"مع بيانات التكليف الأول الترتيب المطلوب React ثم JavaScript ثم CSS ثم HTML",
-"لو مصفوفة الكورسات فاضية اعرض No Courses Found"
-],
-"en": [
-"Use the same course data and the same CourseCard already in the app",
-"Show the courses in reverse order so the last course in the data appears first",
-"Do not change the order of the original array and do not write the course order by hand",
-"Keep a stable key for each course",
-"With the data from the first assignment, the required order is React, then JavaScript, then CSS, then HTML",
-"If the courses array is empty, show No Courses Found"
-],
-"code": []
-},
-{
-"ar": [
-"استخدم نفس بيانات الكورسات ونفس CourseCard الموجودين في التطبيق",
-"اعرض أعلى 3 كورسات من ناحية عدد الدروس بترتيب تنازلي",
-"لو البيانات فيها أقل من 3 كورسات اعرض المتاح ولو فاضية اعرض No Courses Found",
-"متغيرش ترتيب المصفوفة الأصلية ومتكتبش أسماء الكورسات المختارة يدويا",
-"حافظ على key ثابت لكل كورس",
-"مع بيانات التكليف الأول المطلوب JavaScript بعدد 80 ثم CSS بعدد 50 ثم HTML بعدد 30"
-],
-"en": [
-"Use the same course data and the same CourseCard already in the app",
-"Show the top 3 courses by lessons count, in descending order",
-"If the data has fewer than 3 courses, show what is available; if it is empty, show No Courses Found",
-"Do not change the order of the original array and do not write the chosen course names by hand",
-"Keep a stable key for each course",
-"With the data from the first assignment, the required result is JavaScript with 80, then CSS with 50, then HTML with 30"
-],
-"code": []
-}
-]
-},
-{
-"slug": "events-and-event-propagation",
-"from": 29,
-"to": 32,
-"section": 4,
-"tasks": [
-{
-"ar": [
-"كمل على تطبيق الكورسات الحالي وعدل ملف CourseCard.jsx من غير ما تغير بيانات الكورسات أو باقي الكارت",
-"الكود التالي فيه مشكلة في توقيت تشغيل الدالة صححها",
-"المطلوب اسم الكورس وعدد دروسه يظهروا في ال Console عند الضغط على Show Course Info فقط",
-"لو عدد الدروس مش موجود اعرض صفر وجرب الزرار في أكتر من كارت"
-],
-"en": [
-"Continue on the current courses app and edit CourseCard.jsx without changing the course data or the rest of the card",
-"The code below has a problem with when the function runs; fix it",
-"Expected: the course name and its lessons count show in the Console only when you click Show Course Info",
-"If the lessons count is missing, show zero, and try the button on more than one card"
-],
-"code": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({\n  id,\n  title,\n  lessons,\n  price = 0,\n  challenges,\n  isSpecial = false,\n  children,\n}) {\n  function showCourseInfo() {\n    console.log(`Course: ${title}`);\n    console.log(`Lessons: ${lessons ?? 0}`);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lessons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? (\n          <span className=\"free\">Free</span>\n        ) : (\n          <span>{price} EGP</span>\n        )}\n        <span>\n          {challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}\n        </span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showCourseInfo()}>\n        Show Course Info\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-]
-},
-{
-"ar": [
-"في نفس كارت الكورس اعمل زرار Save Course و زرار Share Course",
-"الزرار الأول يطبع Save وبعدها اسم الكورس والتاني يطبع Share وبعدها اسم الكورس في ال Console",
-"خلي الزرارين يستخدموا دالة واحدة تستقبل نوع العملية واسم الكورس",
-"مفيش رسالة تظهر قبل الضغط ومش مطلوب حفظ فعلي أو مشاركة فعلية"
-],
-"en": [
-"In the same course card, add a Save Course button and a Share Course button",
-"The first button prints Save followed by the course name, and the second prints Share followed by the course name, in the Console",
-"Make both buttons use one function that receives the type of action and the course name",
-"No message shows before clicking, and no real saving or sharing is needed"
-],
-"code": []
-},
-{
-"ar": [
-"ضيف زرار Course Details داخل الكارت وخلي نصه جوة span واسم ال Class بتاع الزرار course-details",
-"عند الضغط اطبع نوع الحدث واسم ال Class ونص الزرار ثم اسم العنصر اللي ضغطت عليه",
-"اسم ال Class ونص الزرار لازم يفضلوا خاصين بالزرار حتى لو ضغطت على ال span",
-"جرب الضغط على النص ثم على مساحة فاضية داخل الزرار ولاحظ الفرق من غير كتابة القيم المطبوعة بشكل ثابت في الدالة"
-],
-"en": [
-"Add a Course Details button inside the card, put its text inside a span, and give the button the class name course-details",
-"On click, print the event type, the class name and the button text, then the name of the element you clicked",
-"The class name and the button text must stay the button's own even when you click the span",
-"Try clicking the text, then an empty area inside the button, and notice the difference, without writing the printed values as fixed text in the function"
-],
-"code": []
-},
-{
-"ar": [
-"خلي الضغط على عنوان الكورس أو مساحة الكارت يطبع Card وبعدها اسم الكورس",
-"زرار Save Course يطبع Save واسم الكورس فقط وزرار Share Course يطبع Share واسم الكورس فقط",
-"الضغط على أي زرار ميشغلش رسالة الكارت معاه",
-"خلي الزرارين يستخدموا نفس الدالة وجرب النتيجة على أكتر من كورس من غير تغيير بيانات التطبيق"
-],
-"en": [
-"Make clicking the course title or the card area print Card followed by the course name",
-"The Save Course button prints only Save and the course name, and the Share Course button prints only Share and the course name",
-"Clicking any button must not also trigger the card message",
-"Make both buttons use the same function and try the result on more than one course without changing the app data"
-],
-"code": []
-}
-]
-}
+  {
+    "slug": "introduction-and-setup",
+    "from": 1,
+    "to": 6,
+    "section": 0,
+    "tasks": [
+      {
+        "ar": [
+          "جهز VS Code ومتصفح حديث و Node.js على جهازك",
+          "افتح Git Bash داخل VS Code",
+          "اكتب أمر يعرض إصدار Node.js وأمر تاني يعرض إصدار npm",
+          "اتأكد إن كل أمر بيعرض رقم إصدار من غير رسالة خطأ مش مطلوب رقم إصدار معين"
+        ],
+        "en": [
+          "Set up VS Code, a modern browser and Node.js on your machine",
+          "Open Git Bash inside VS Code",
+          "Write one command that shows the Node.js version and another that shows the npm version",
+          "Make sure each command prints a version number with no error; no specific version is required"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ مشروع جديد باستخدام Vite باسم react-setup-practice في مكان مفيهوش مجلد بنفس الاسم",
+          "اختار React وبعدها JavaScript",
+          "ادخل مجلد المشروع وثبت الحزم المطلوبة",
+          "شغل خادم التطوير وافتح الرابط اللي ظهر في الـ Terminal",
+          "المطلوب ظهور صفحة React و Vite الافتراضية في المتصفح من غير تعديل الكود"
+        ],
+        "en": [
+          "Create a new project with Vite named react-setup-practice, in a place that has no folder with that name",
+          "Choose React, then JavaScript",
+          "Enter the project folder and install the packages",
+          "Start the dev server and open the link shown in the Terminal",
+          "Expected: the default React and Vite page appears in the browser, with no code changes"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "كمل في نفس المشروع اللي أنشأته في التكليف السابق",
+          "افتح Terminal جديدة داخل مجلد المشروع وسيب الـ Terminal الأولى شغالة بأمر npm run dev",
+          "ثبت حزمة lodash باستخدام npm",
+          "افتح ملف package.json واتأكد إن lodash ظهرت داخل dependencies",
+          "احذف الحزمة باستخدام npm واتأكد إن اسمها اتشال من dependencies",
+          "نفذ التثبيت والحذف بالأوامر من غير تعديل package.json بإيدك"
+        ],
+        "en": [
+          "Continue in the project from the previous assignment",
+          "Open a new Terminal inside the project folder and leave the first Terminal running npm run dev",
+          "Install the lodash package with npm",
+          "Open package.json and check that lodash appears inside dependencies",
+          "Remove the package with npm and check that its name is gone from dependencies",
+          "Do the install and removal with commands only, without editing package.json by hand"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "افتح ملفات المشروع اللي أنشأته من غير تعديل محتواها",
+          "حدد الملف اللي فيه العنصر صاحب id بقيمة root",
+          "حدد الملف اللي بيربط React بالعنصر root وبيعرض App",
+          "حدد الملف اللي فيه المكون App",
+          "حدد الملف اللي فيه أسماء الحزم وأوامر تشغيل المشروع",
+          "اكتب إجاباتك بنفس ترتيب المطلوب"
+        ],
+        "en": [
+          "Open the project files you created without changing their content",
+          "Find the file that contains the element with id root",
+          "Find the file that connects React to the root element and renders App",
+          "Find the file that contains the App component",
+          "Find the file that has the package names and the project run commands",
+          "Write your answers in the same order as the questions"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "jsx-and-components",
+    "from": 7,
+    "to": 10,
+    "section": 1,
+    "tasks": [
+      {
+        "ar": [
+          "اكتب الكود التالي داخل src/App.jsx وصحح أخطاء JSX الموجودة فيه",
+          "اكتب الأخطاء اللي لقيتها ووضح إزاي صححت كل خطأ",
+          "المطلوب ظهور العنوان والوصف وحقل الكتابة من غير أخطاء"
+        ],
+        "en": [
+          "Write the code below inside src/App.jsx and fix the JSX errors in it",
+          "Write down the errors you found and explain how you fixed each one",
+          "Expected: the heading, the description and the input field show with no errors"
+        ],
+        "code": [
+          {
+            "file": "",
+            "lang": "jsx",
+            "code": "function App() {\n  return\n    <h1 class=\"title\">My First Page</h1>\n    <p>Learning React</p>\n    <input type=\"text\">\n}\n\nexport App;"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "استبدل محتوى src/App.jsx بحل التكليف الحالي",
+          "عرف المتغيرات productName بقيمة Keyboard و price بقيمة 100 و quantity بقيمة 3 داخل App قبل return",
+          "اعرض اسم المنتج والسعر والكمية داخل JSX باستخدام المتغيرات",
+          "اعرض الإجمالي باستخدام عملية ضرب داخل الأقواس {} والنتيجة المطلوبة 300",
+          "متكتبش الإجمالي 300 بشكل مباشر داخل JSX"
+        ],
+        "en": [
+          "Replace the content of src/App.jsx with the solution for this assignment",
+          "Define the variables productName = Keyboard, price = 100 and quantity = 3 inside App, before return",
+          "Show the product name, price and quantity in JSX using the variables",
+          "Show the total using a multiplication inside the {} braces; the expected result is 300",
+          "Do not write the total 300 directly inside JSX"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "استبدل محتوى src/App.jsx بحل التكليف الحالي",
+          "أنشئ ثلاث Components في نفس الملف بأسماء Header و Content و Footer",
+          "خلي Header يعرض عنوان My Website داخل header",
+          "خلي Content يعرض فقرة Welcome To My Website داخل main",
+          "خلي Footer يعرض فقرة All Rights Reserved داخل footer",
+          "استخدم الثلاث Components داخل App بنفس الترتيب واجمعهم داخل div واحد"
+        ],
+        "en": [
+          "Replace the content of src/App.jsx with the solution for this assignment",
+          "Create three Components in the same file named Header, Content and Footer",
+          "Header shows the title My Website inside a header element",
+          "Content shows the paragraph Welcome To My Website inside main",
+          "Footer shows the paragraph All Rights Reserved inside footer",
+          "Use the three Components inside App in the same order, wrapped in one div"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "كمل على حل التكليف السابق من غير تغيير النصوص اللي بتظهر في الصفحة",
+          "أنشئ مجلد components داخل src",
+          "انقل Header و Content و Footer لثلاث ملفات منفصلة بنفس أسمائهم وامتداد jsx",
+          "خلي App يعرض نفس الصفحة بعد فصل الملفات"
+        ],
+        "en": [
+          "Continue from the previous solution without changing the text shown on the page",
+          "Create a components folder inside src",
+          "Move Header, Content and Footer into three separate files with the same names and the jsx extension",
+          "Make App show the same page after splitting the files"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "props-and-page-structure",
+    "from": 11,
+    "to": 13,
+    "section": 2,
+    "tasks": [
+      {
+        "ar": [
+          "أنشئ Component باسم ProductCard في ملف مستقل",
+          "اعرض كارتين داخل App الأول لمنتج Keyboard بسعر 100 والتاني لمنتج Mouse بسعر 50",
+          "كل كارت يعرض اسم المنتج وسعره من خلال Props",
+          "اكتب تركيب الكارت مرة واحدة ومتثبتش بيانات المنتجات داخل ProductCard"
+        ],
+        "en": [
+          "Create a Component named ProductCard in its own file",
+          "Show two cards inside App: the first for a Keyboard priced 100, the second for a Mouse priced 50",
+          "Each card shows the product name and price through Props",
+          "Write the card markup once and do not hard-code the product data inside ProductCard"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ صفحة فيها Header و CourseCard و Footer وكل Component في ملف مستقل",
+          "ال Header يعرض عنوان My Academy وال Footer يعرض Learning Every Day من خلال Props",
+          "بينهم اعرض كارت لكورس React بوصف Build User Interfaces وكارت لكورس JavaScript بوصف Learn The Fundamentals",
+          "خلي App مسؤول عن تجميع أجزاء الصفحة وتمرير بياناتها"
+        ],
+        "en": [
+          "Create a page with a Header, a CourseCard and a Footer, each Component in its own file",
+          "Header shows the title My Academy and Footer shows Learning Every Day, both through Props",
+          "Between them, show a card for the React course with the description Build User Interfaces and a card for the JavaScript course with the description Learn The Fundamentals",
+          "Make App responsible for assembling the page parts and passing their data"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "صحح الكود التالي علشان يعرض اسم Keyboard والسعر 100 والسعر بعد إضافة 20 يكون 120",
+          "خلي بيانات المنتج جاية من App ومتكتبش النتيجة 120 مباشرة",
+          "اكتب تحت الكود عندك إيه الأخطاء اللي كانت موجودة وسبب كل تعديل"
+        ],
+        "en": [
+          "Fix the code below so it shows the name Keyboard, the price 100, and the price after adding 20 as 120",
+          "Make the product data come from App and do not write the result 120 directly",
+          "Under the code, write what the errors were and why you made each change"
+        ],
+        "code": [
+          {
+            "file": "",
+            "lang": "jsx",
+            "code": "function ProductCard(props) {\n  return (\n    <article>\n      <h2>{props.productName}</h2>\n      <p>Price: props.price</p>\n      <p>Total: {props.price + 20}</p>\n    </article>\n  );\n}\n\nexport default function App() {\n  return <ProductCard name=\"Keyboard\" price=\"100\" />;\n}"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "أنشئ Component باسم ServiceCard في ملف مستقل يعرض عنوان الخدمة ووصفها من Props",
+          "اعرض خدمتين Web Design بوصف Responsive Pages و Web Development بوصف Interactive Websites",
+          "خلي كل كارت بخلفية بيضاء وحدود رمادية خفيفة ومسافة داخلية 20px وزوايا دائرية 12px",
+          "خلي الكارتين جنب بعض في الشاشات الكبيرة وتحت بعض لما عرض الشاشة يقل عن 600px",
+          "اكتب CSS في src/App.css وخلي شكل الكارت موحد من غير تكرار تركيبه"
+        ],
+        "en": [
+          "Create a Component named ServiceCard in its own file that shows the service title and description from Props",
+          "Show two services: Web Design with the description Responsive Pages, and Web Development with the description Interactive Websites",
+          "Give each card a white background, a light gray border, 20px inner spacing and 12px rounded corners",
+          "Place the two cards side by side on large screens and stacked when the screen is narrower than 600px",
+          "Write the CSS in src/App.css and keep one shared card style without repeating the markup"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "working-with-props",
+    "from": 14,
+    "to": 19,
+    "section": 2,
+    "tasks": [
+      {
+        "ar": [
+          "أنشئ Component باسم ProfileCard يستقبل name و job و country",
+          "اعرض بيانات Osama و Developer و Egypt داخل الكارت",
+          "استخدم Destructuring علشان تقرأ Props من غير تكرار props قبل كل قيمة"
+        ],
+        "en": [
+          "Create a Component named ProfileCard that receives name, job and country",
+          "Show Osama, Developer and Egypt inside the card",
+          "Use Destructuring to read the Props without repeating props before each value"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ Component باسم CourseCard يستقبل name و level و price",
+          "القيمة الافتراضية لل level تكون Beginner ولل price تكون 100",
+          "اعرض React من غير level أو price واعرض JavaScript بمستوى Advanced وسعر 200 واعرض HTML بسعر 0",
+          "لازم HTML يفضل سعره 0 والقيم الافتراضية تظهر بس لما القيمة مش مبعوتة أو undefined",
+          "نفذ المطلوب بالقيم الافتراضية لل Props من غير شروط عرض"
+        ],
+        "en": [
+          "Create a Component named CourseCard that receives name, level and price",
+          "The default level is Beginner and the default price is 100",
+          "Show React without level or price, show JavaScript with level Advanced and price 200, and show HTML with price 0",
+          "HTML must keep its price 0; defaults appear only when the value is not sent or is undefined",
+          "Do it with default Prop values, without display conditions"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "عرف Object باسم product داخل App فيه name بقيمة Keyboard و price بقيمة 100 و quantity بقيمة 3",
+          "مرر ال Object كامل ل Component باسم ProductDetails داخل Prop واحدة اسمها product",
+          "اعرض اسم المنتج وسعره وكميته والإجمالي 300",
+          "احسب الإجمالي من البيانات ومتكتبوش كرقم ثابت ومتغيرش قيم ال Object داخل ProductDetails"
+        ],
+        "en": [
+          "Define an Object named product inside App with name Keyboard, price 100 and quantity 3",
+          "Pass the whole Object to a Component named ProductDetails in one Prop named product",
+          "Show the product name, price, quantity and the total 300",
+          "Calculate the total from the data, do not write it as a fixed number, and do not change the Object values inside ProductDetails"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ Object لكل طالب من الطالبين دول داخل App",
+          "الطالب الأول name بقيمة Ahmed و course بقيمة React و progress بقيمة 40",
+          "الطالب التاني name بقيمة Sara و course بقيمة JavaScript و progress بقيمة 75",
+          "اعرض الطالبين بنفس StudentCard وكل واحد يستقبل بيانات الطالب ك Object في Prop اسمها student",
+          "الكارت يعرض الاسم والكورس ونسبة التقدم وبعدها علامة % من غير تغيير البيانات الأصلية"
+        ],
+        "en": [
+          "Create an Object for each of these two students inside App",
+          "The first student: name Ahmed, course React, progress 40",
+          "The second student: name Sara, course JavaScript, progress 75",
+          "Show both with the same StudentCard, each receiving the student data as an Object in a Prop named student",
+          "The card shows the name, the course and the progress followed by a % sign, without changing the original data"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "عرف Object باسم product فيه name بقيمة Mouse و price بقيمة 50 و category بقيمة Accessories",
+          "أنشئ ProductCard يستقبل name و price و category ك Props منفصلة",
+          "اعرض كارتين من نفس ال Object باستخدام Spread Props",
+          "الكارت الأول سعره 50 والتاني سعره 40 من غير ما تغير قيمة السعر في ال Object الأصلي",
+          "باقي البيانات في الكارتين تفضل زي ما هي"
+        ],
+        "en": [
+          "Define an Object named product with name Mouse, price 50 and category Accessories",
+          "Create a ProductCard that receives name, price and category as separate Props",
+          "Show two cards from the same Object using Spread Props",
+          "The first card's price is 50 and the second's is 40, without changing the price in the original Object",
+          "The rest of the data in both cards stays the same"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ Component باسم Panel يستقبل title ويعرض تحته المحتوى الموجود بين وسم البداية والنهاية بتوعه",
+          "لو title مش مبعوت تكون قيمته Information",
+          "استخدم Panel مرتين داخل App الأول بعنوان About React وتحته فقرة Build User Interfaces",
+          "التاني من غير title وتحته قائمة فيها Components و Props",
+          "خلي محتوى الفقرة والقائمة في App ومتثبتهمش داخل Panel",
+          "استخدم Children علشان نفس Panel يقبل المحتويين المختلفين"
+        ],
+        "en": [
+          "Create a Component named Panel that receives title and shows below it the content placed between its opening and closing tags",
+          "If title is not sent, its value is Information",
+          "Use Panel twice inside App: the first with the title About React and a paragraph Build User Interfaces below it",
+          "The second without a title, with a list below it containing Components and Props",
+          "Keep the paragraph and list content in App and do not hard-code them inside Panel",
+          "Use Children so the same Panel accepts both different contents"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "conditional-rendering",
+    "from": 20,
+    "to": 22,
+    "section": 3,
+    "tasks": [
+      {
+        "ar": [
+          "أنشئ Component باسم CoursePrice يستقبل title و price",
+          "اعرض اسم الكورس وتحته Free لو السعر صفر أو السعر وبعده EGP لو الكورس مدفوع",
+          "لو السعر مش مبعوت اعتبره صفر",
+          "جرب HTML بسعر صفر و CSS بسعر 150 و React من غير سعر"
+        ],
+        "en": [
+          "Create a Component named CoursePrice that receives title and price",
+          "Show the course name and below it Free if the price is zero, or the price followed by EGP if the course is paid",
+          "If the price is not sent, treat it as zero",
+          "Try HTML with price zero, CSS with price 150 and React with no price"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "أنشئ Component باسم CourseCard يستقبل title و isSpecial و description",
+          "اعرض اسم الكورس دائما واعرض Special لو isSpecial قيمتها true فقط",
+          "اعرض الوصف لو ليه قيمة ولو مش مبعوت أو فاضي متضيفش عنصر الوصف للصفحة",
+          "جرب React بوصف Learn Components و isSpecial قيمتها true وجرب HTML من غير وصف أو تمييز"
+        ],
+        "en": [
+          "Create a Component named CourseCard that receives title, isSpecial and description",
+          "Always show the course name, and show Special only when isSpecial is true",
+          "Show the description if it has a value; if it is missing or empty, do not add the description element to the page",
+          "Try React with the description Learn Components and isSpecial true, and try HTML with no description and no special mark"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "صحح الكود التالي علشان عدد الدروس يظهر بالشكل المطلوب",
+          "لو عدد الدروس صفر أو مش مبعوت اعرض No Lessons",
+          "لو العدد أكبر من صفر اعرض Lessons: وبعدها العدد",
+          "المطلوب ميظهرش رقم صفر لوحده في الصفحة ومتغيرش القيم المرسلة"
+        ],
+        "en": [
+          "Fix the code below so the lessons count shows in the required way",
+          "If the lessons count is zero or not sent, show No Lessons",
+          "If the count is greater than zero, show Lessons: followed by the count",
+          "The number zero must not show alone on the page, and do not change the values being sent"
+        ],
+        "code": [
+          {
+            "file": "",
+            "lang": "jsx",
+            "code": "function CourseLessons({ lessons }) {\n  return (\n    <section>\n      {lessons && <p>Lessons: {lessons}</p>}\n    </section>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      <CourseLessons lessons={0} />\n      <CourseLessons lessons={12} />\n      <CourseLessons />\n    </main>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "أنشئ CourseCard في ملف مستقل يستقبل title و price و isSpecial و children",
+          "اعرض السعر المدفوع وبعده EGP والكورس المجاني اعرض له Free بلون أخضر",
+          "لو الكورس مميز اعرض Special وخلي حدود الكارت بلون مختلف عن الكارت العادي",
+          "اعرض children تحت بيانات الكورس",
+          "جرب React مجاني ومميز وتحته Learn Components وجرب CSS بسعر 120 من غير تمييز",
+          "نسق الكود والتصميم بطريقتك والمطلوب يتحقق في الحالتين"
+        ],
+        "en": [
+          "Create a CourseCard in its own file that receives title, price, isSpecial and children",
+          "Show the paid price followed by EGP, and for a free course show Free in green",
+          "If the course is special, show Special and give the card a different border color from a normal card",
+          "Show children below the course data",
+          "Try React as free and special with Learn Components below it, and try CSS at price 120 with no special mark",
+          "Format the code and design your own way; the requirement must hold in both cases"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "rendering-lists-and-filtering",
+    "from": 23,
+    "to": 28,
+    "section": 3,
+    "tasks": [
+      {
+        "ar": [
+          "انقل بيانات الكورسات التالية لملف src/data/courses.js",
+          "اعرض الكورسات في App من خلال Component مستقل باسم CourseCard يعرض الاسم وعدد الدروس",
+          "كل بيانات الكورسات تكون في ملف البيانات فقط",
+          "في التكليف ده اعرض الكورسات الأربعة بشكل مباشر من المصفوفة من غير map"
+        ],
+        "en": [
+          "Move the course data below into src/data/courses.js",
+          "Show the courses in App through a separate Component named CourseCard that shows the name and the lessons count",
+          "All course data lives only in the data file",
+          "In this assignment, show the four courses directly from the array without map"
+        ],
+        "code": [
+          {
+            "file": "src/data/courses.js",
+            "lang": "jsx",
+            "code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 0,\n    isSpecial: false,\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 120,\n    isSpecial: true,\n  },\n  {\n    id: 3,\n    title: \"JavaScript\",\n    lessons: 80,\n    price: 200,\n    isSpecial: false,\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 28,\n    price: 0,\n    isSpecial: true,\n  },\n];\n\nexport default courses;"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "استخدم نفس بيانات التكليف السابق ونفس CourseCard",
+          "اعرض كل الكورسات من المصفوفة من غير تكرار استدعاء CourseCard لكل كورس",
+          "كل كارت يكون ليه key ثابت مأخوذ من بياناته ومتستخدمش ترتيب العنصر أو رقم عشوائي",
+          "إضافة كورس جديد لملف البيانات لازم تخليه يظهر من غير تعديل JSX في App"
+        ],
+        "en": [
+          "Use the same data from the previous assignment and the same CourseCard",
+          "Show every course in the array without calling CourseCard once per course by hand",
+          "Each card has a stable key taken from its data; do not use the item's position or a random number",
+          "Adding a new course to the data file must make it appear without editing the JSX in App"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "صحح الكود التالي علشان يعرض رقم كل كورس داخل الكارت",
+          "المطلوب HTML ومعاه Course ID: 1 و CSS ومعاه Course ID: 2",
+          "حافظ على وجود key ثابت لكل عنصر ومتكتبش الرقم يدويا داخل CourseCard"
+        ],
+        "en": [
+          "Fix the code below so it shows each course's number inside the card",
+          "Expected: HTML with Course ID: 1 and CSS with Course ID: 2",
+          "Keep a stable key for each item and do not type the number by hand inside CourseCard"
+        ],
+        "code": [
+          {
+            "file": "src/App.jsx",
+            "lang": "jsx",
+            "code": "const courses = [\n  { id: 1, title: \"HTML\" },\n  { id: 2, title: \"CSS\" },\n];\n\nfunction CourseCard({ key, title }) {\n  return (\n    <article>\n      <h2>{title}</h2>\n      <p>Course ID: {key}</p>\n    </article>\n  );\n}\n\nexport default function App() {\n  return (\n    <main>\n      {courses.map((course) => (\n        <CourseCard key={course.id} title={course.title} />\n      ))}\n    </main>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "استخدم بيانات التكليف الأول واعرض الكورسات المجانية والمميزة في نفس الوقت فقط",
+          "اعرض النتيجة من خلال CourseCard ومتغيرش المصفوفة الأصلية",
+          "المطلوب يظهر React فقط مع البيانات الحالية",
+          "غير قيمة السعر أو التمييز في ملف البيانات وجرب إن النتيجة بتتغير حسب الشرط"
+        ],
+        "en": [
+          "Use the data from the first assignment and show only the courses that are both free and special",
+          "Show the result through CourseCard and do not change the original array",
+          "With the current data, only React should appear",
+          "Change a price or special value in the data file and check that the result changes with the condition"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "استخدم بيانات التكليف الأول واعرض الكورسات اللي عدد دروسها أكبر من minimumLessons",
+          "ابدأ بقيمة 100 في minimumLessons والمطلوب تظهر No Courses Found من غير كروت",
+          "جرب قيمة 40 والمطلوب يظهر CSS و JavaScript فقط وتختفي الرسالة",
+          "لو مصفوفة الكورسات نفسها فاضية لازم تظهر نفس الرسالة",
+          "متكتبش أسماء الكورسات في شرط العرض"
+        ],
+        "en": [
+          "Use the data from the first assignment and show the courses whose lessons count is greater than minimumLessons",
+          "Start with minimumLessons at 100; the expected result is No Courses Found with no cards",
+          "Try 40; the expected result is CSS and JavaScript only, and the message disappears",
+          "If the courses array itself is empty, the same message must show",
+          "Do not write course names in the display condition"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "استخدم بيانات التكليف الأول وأنشئ Component مستقل باسم CoursesStats يستقبل مصفوفة courses",
+          "اعرض إجمالي الكورسات وعدد الكورسات المجانية وعدد الكورسات المميزة فوق قائمة الكورسات",
+          "مع البيانات الحالية المطلوب Total Courses: 4 و Free Courses: 2 و Special Courses: 2",
+          "احسب الأعداد من البيانات ومتكتبهاش بشكل ثابت",
+          "لو المصفوفة فاضية خلي الإحصاءات كلها صفر واعرض No Courses Found بدل الكروت",
+          "اعرض كل الكورسات تحت الإحصاءات باستخدام CourseCard"
+        ],
+        "en": [
+          "Use the data from the first assignment and create a separate Component named CoursesStats that receives the courses array",
+          "Above the course list, show the total courses, the number of free courses and the number of special courses",
+          "With the current data the expected result is Total Courses: 4, Free Courses: 2 and Special Courses: 2",
+          "Calculate the numbers from the data and do not write them as fixed values",
+          "If the array is empty, make all stats zero and show No Courses Found instead of the cards",
+          "Show all the courses below the stats using CourseCard"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "استخدم نفس بيانات الكورسات ونفس CourseCard الموجودين في التطبيق",
+          "اعرض الكورسات بترتيب عكسي بحيث آخر كورس في البيانات يظهر الأول",
+          "متغيرش ترتيب المصفوفة الأصلية ومتكتبش ترتيب الكورسات يدويا",
+          "حافظ على key ثابت لكل كورس",
+          "مع بيانات التكليف الأول الترتيب المطلوب React ثم JavaScript ثم CSS ثم HTML",
+          "لو مصفوفة الكورسات فاضية اعرض No Courses Found"
+        ],
+        "en": [
+          "Use the same course data and the same CourseCard already in the app",
+          "Show the courses in reverse order so the last course in the data appears first",
+          "Do not change the order of the original array and do not write the course order by hand",
+          "Keep a stable key for each course",
+          "With the data from the first assignment, the required order is React, then JavaScript, then CSS, then HTML",
+          "If the courses array is empty, show No Courses Found"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "استخدم نفس بيانات الكورسات ونفس CourseCard الموجودين في التطبيق",
+          "اعرض أعلى 3 كورسات من ناحية عدد الدروس بترتيب تنازلي",
+          "لو البيانات فيها أقل من 3 كورسات اعرض المتاح ولو فاضية اعرض No Courses Found",
+          "متغيرش ترتيب المصفوفة الأصلية ومتكتبش أسماء الكورسات المختارة يدويا",
+          "حافظ على key ثابت لكل كورس",
+          "مع بيانات التكليف الأول المطلوب JavaScript بعدد 80 ثم CSS بعدد 50 ثم HTML بعدد 30"
+        ],
+        "en": [
+          "Use the same course data and the same CourseCard already in the app",
+          "Show the top 3 courses by lessons count, in descending order",
+          "If the data has fewer than 3 courses, show what is available; if it is empty, show No Courses Found",
+          "Do not change the order of the original array and do not write the chosen course names by hand",
+          "Keep a stable key for each course",
+          "With the data from the first assignment, the required result is JavaScript with 80, then CSS with 50, then HTML with 30"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "events-and-event-propagation",
+    "from": 29,
+    "to": 32,
+    "section": 4,
+    "tasks": [
+      {
+        "ar": [
+          "كمل على تطبيق الكورسات الحالي وعدل ملف CourseCard.jsx من غير ما تغير بيانات الكورسات أو باقي الكارت",
+          "الكود التالي فيه مشكلة في توقيت تشغيل الدالة صححها",
+          "المطلوب اسم الكورس وعدد دروسه يظهروا في ال Console عند الضغط على Show Course Info فقط",
+          "لو عدد الدروس مش موجود اعرض صفر وجرب الزرار في أكتر من كارت"
+        ],
+        "en": [
+          "Continue on the current courses app and edit CourseCard.jsx without changing the course data or the rest of the card",
+          "The code below has a problem with when the function runs; fix it",
+          "Expected: the course name and its lessons count show in the Console only when you click Show Course Info",
+          "If the lessons count is missing, show zero, and try the button on more than one card"
+        ],
+        "code": [
+          {
+            "file": "src/components/CourseCard.jsx",
+            "lang": "jsx",
+            "code": "import \"./course-card.css\";\n\nfunction CourseCard({\n  id,\n  title,\n  lessons,\n  price = 0,\n  challenges,\n  isSpecial = false,\n  children,\n}) {\n  function showCourseInfo() {\n    console.log(`Course: ${title}`);\n    console.log(`Lessons: ${lessons ?? 0}`);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lessons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? (\n          <span className=\"free\">Free</span>\n        ) : (\n          <span>{price} EGP</span>\n        )}\n        <span>\n          {challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}\n        </span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showCourseInfo()}>\n        Show Course Info\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+          }
+        ]
+      },
+      {
+        "ar": [
+          "في نفس كارت الكورس اعمل زرار Save Course و زرار Share Course",
+          "الزرار الأول يطبع Save وبعدها اسم الكورس والتاني يطبع Share وبعدها اسم الكورس في ال Console",
+          "خلي الزرارين يستخدموا دالة واحدة تستقبل نوع العملية واسم الكورس",
+          "مفيش رسالة تظهر قبل الضغط ومش مطلوب حفظ فعلي أو مشاركة فعلية"
+        ],
+        "en": [
+          "In the same course card, add a Save Course button and a Share Course button",
+          "The first button prints Save followed by the course name, and the second prints Share followed by the course name, in the Console",
+          "Make both buttons use one function that receives the type of action and the course name",
+          "No message shows before clicking, and no real saving or sharing is needed"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف زرار Course Details داخل الكارت وخلي نصه جوة span واسم ال Class بتاع الزرار course-details",
+          "عند الضغط اطبع نوع الحدث واسم ال Class ونص الزرار ثم اسم العنصر اللي ضغطت عليه",
+          "اسم ال Class ونص الزرار لازم يفضلوا خاصين بالزرار حتى لو ضغطت على ال span",
+          "جرب الضغط على النص ثم على مساحة فاضية داخل الزرار ولاحظ الفرق من غير كتابة القيم المطبوعة بشكل ثابت في الدالة"
+        ],
+        "en": [
+          "Add a Course Details button inside the card, put its text inside a span, and give the button the class name course-details",
+          "On click, print the event type, the class name and the button text, then the name of the element you clicked",
+          "The class name and the button text must stay the button's own even when you click the span",
+          "Try clicking the text, then an empty area inside the button, and notice the difference, without writing the printed values as fixed text in the function"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "خلي الضغط على عنوان الكورس أو مساحة الكارت يطبع Card وبعدها اسم الكورس",
+          "زرار Save Course يطبع Save واسم الكورس فقط وزرار Share Course يطبع Share واسم الكورس فقط",
+          "الضغط على أي زرار ميشغلش رسالة الكارت معاه",
+          "خلي الزرارين يستخدموا نفس الدالة وجرب النتيجة على أكتر من كورس من غير تغيير بيانات التطبيق"
+        ],
+        "en": [
+          "Make clicking the course title or the card area print Card followed by the course name",
+          "The Save Course button prints only Save and the course name, and the Share Course button prints only Share and the course name",
+          "Clicking any button must not also trigger the card message",
+          "Make both buttons use the same function and try the result on more than one course without changing the app data"
+        ],
+        "code": []
+      }
+    ]
+  },
+  {
+    "slug": "state-course-interactions-and-inputs",
+    "to": 39,
+    "section": 5,
+    "tasks": [
+      {
+        "ar": [
+          "كمل على تطبيق الكورسات وعلى CourseCard.jsx من آخر قسم تكليفات مع الحفاظ على بيانات الكارت وزرار المشاركة",
+          "حول زرار Save Course من طباعة رسالة فقط إلى زرار بيغير حالة حفظ الكورس باستخدام useState",
+          "الحالة تبدأ غير محفوظة وبعد الضغط النص يبقى Unsave Course وتظهر رسالة Course Saved والضغط التاني يرجع الحالة الأولى",
+          "جرب تحفظ كورس واحد واتأكد إن باقي الكروت متغيرتش وإن الضغط على الزرار مش بيشغل حدث الكارت الأب",
+          "الحفظ هنا داخل ذاكرة التطبيق فقط وبعد تحديث الصفحة الحالة ترجع من البداية مش مطلوب Backend أو Local Storage"
+        ],
+        "en": [
+          "Continue on the courses app and on CourseCard.jsx from the last assignments section, keeping the card data and the share button",
+          "Turn the Save Course button from only printing a message into a button that toggles the saved state of the course with useState",
+          "The state starts unsaved; after a click the text becomes Unsave Course and a Course Saved message shows; a second click returns to the first state",
+          "Save one course and check that the other cards did not change and that clicking the button does not trigger the parent card's event",
+          "Saving lives in app memory only; after a refresh the state starts over. No backend or Local Storage is needed"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "كمل على الحل السابق واستقبل description ضمن ال Props الموجودة في بيانات الكورسات الحالية",
+          "الوصف يكون مخفي في البداية وزرار Show Description يظهره ويتحول إلى Hide Description",
+          "الكورس اللي مفيهوش وصف ميظهرلوش زرار الوصف ولا مساحة فاضية مكانه",
+          "استخدم State منفصلة للوصف علشان إظهاره أو إخفاءه ميغيرش حفظ الكورس",
+          "جرب حفظ الكورس ثم إظهار الوصف وإخفاءه واتأكد إن رسالة الحفظ لسه ظاهرة"
+        ],
+        "en": [
+          "Continue on the previous solution and receive description as one of the props already in the course data",
+          "The description is hidden at first; a Show Description button shows it and changes to Hide Description",
+          "A course with no description shows neither the button nor an empty space in its place",
+          "Use a separate state for the description so showing or hiding it does not change the saved state",
+          "Try saving the course, then showing and hiding the description, and check that the save message is still visible"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "خلي الكارت المحفوظ مميز بإطار أخضر ورسالة الحفظ بنفس اللون",
+          "ضيف Class باسم is-saved وقت الحفظ فقط وحافظ على Class course-card",
+          "استخدم نفس State الموجودة من غير State جديدة للون ومن غير تعديل مباشر للعنصر في ال DOM",
+          "ضيف التنسيقات إلى ملف course-card.css الموجود من غير مسح التنسيقات القديمة",
+          "لما تلغي الحفظ الكارت يرجع لشكله الأصلي والوصف يحتفظ بحالته"
+        ],
+        "en": [
+          "Give the saved card a green border and the save message the same color",
+          "Add a class named is-saved only while the course is saved, and keep the course-card class",
+          "Use the existing state, with no new state for the color and no direct editing of the element in the DOM",
+          "Add the styles to the existing course-card.css without deleting the old styles",
+          "When you unsave, the card returns to its original look and the description keeps its state"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف زرار Reset Card يرجع الكارت غير محفوظ ويخفي وصفه",
+          "الزرار يبقى Disabled لما الكارت يكون أصلا غير محفوظ ووصفه مخفي",
+          "خلي إعادة الحالة للكارت اللي ضغطت عليه بس من غير تأثير على باقي الكروت",
+          "جرب تحفظ كارتين وتظهر الوصف في واحد وبعدها اعمل Reset لكارت واحد واتأكد إن التاني زي ما هو",
+          "متعملش تحديث للصفحة ومتغيرش بيانات الكورس الأصلية"
+        ],
+        "en": [
+          "Add a Reset Card button that makes the card unsaved and hides its description",
+          "The button is Disabled when the card is already unsaved and its description is hidden",
+          "Reset only the card you clicked, with no effect on the other cards",
+          "Try saving two cards and showing the description on one, then Reset one card and check that the other stays as it is",
+          "Do not refresh the page and do not change the original course data"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف Component باسم CourseWelcome تحت إحصائيات الكورسات وفوق الكروت مع الحفاظ على باقي التطبيق",
+          "جواه حقل Your Name مربوط ب State عن طريق value و onChange",
+          "أثناء الكتابة اعرض Welcome, Osama حسب الاسم المكتوب",
+          "لو الحقل فاضي أو فيه مسافات بس اعرض Choose Your Next Course ومتغيرش النص الأصلي داخل الحقل أثناء الكتابة",
+          "زرار Clear Name يمسح الاسم ويرجع الرسالة الافتراضية ويكون Disabled لما الحقل فاضي تماما",
+          "تغيير الاسم أو مسحه ميغيرش حفظ الكروت ولا وصفها ومش مطلوب بحث أو فلترة في التكليف ده"
+        ],
+        "en": [
+          "Add a component named CourseWelcome under the course stats and above the cards, keeping the rest of the app",
+          "Inside it, a Your Name field tied to state with value and onChange",
+          "While typing, show Welcome, Osama based on the name typed",
+          "If the field is empty or has only spaces, show Choose Your Next Course, and do not change the text inside the field while typing",
+          "A Clear Name button clears the name and restores the default message, and it is Disabled when the field is completely empty",
+          "Changing or clearing the name must not change the saved cards or their descriptions; no search or filtering is needed in this assignment"
+        ],
+        "code": []
+      }
+    ],
+    "from": 33
+  },
+  {
+    "slug": "search-course-filters-and-reset",
+    "to": 45,
+    "section": 5,
+    "tasks": [
+      {
+        "ar": [
+          "كمل على تطبيق الكورسات من القسم السابق من غير عداد ومن غير تغيير بيانات الكورسات",
+          "بدل فلاتر الشرح اعمل اختيار يساعد الطالب يلاقي كورسات طويلة حسب عدد الدروس",
+          "الاختيارات تكون Any Length و 20 Or More و 50 Or More و 100 Or More",
+          "الكورس اللي عدد دروسه مساوي للحد المطلوب لازم يظهر واللي أقل منه يختفي",
+          "اعتبر الكورس اللي مفيهوش عدد دروس كأنه صفر",
+          "اختبر الاختيار بحد أكبر من كل الأعداد الموجودة ثم ارجع للاختيار الأول وتأكد إن الكورسات رجعت"
+        ],
+        "en": [
+          "Continue on the courses app from the previous section, without the counter and without changing the course data",
+          "Instead of the lesson filters, add a select that helps a student find long courses by lesson count",
+          "The options are Any Length, 20 Or More, 50 Or More and 100 Or More",
+          "A course whose lesson count equals the limit must show, and one below it hides",
+          "Treat a course with no lesson count as zero",
+          "Test the select with a limit above every existing count, then go back to the first option and check that the courses return"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف وسيلة يختار بيها الطالب الكورسات اللي فيها تكليفات أو اللي مفيهاش أو الكل",
+          "استخدم خاصية challenges الموجودة فعلا في البيانات ومتضفش خاصية جديدة لكل كورس",
+          "القيم الموجودة هي النصوص Yes و No وخد بالك إن الاتنين نصوص غير فارغة",
+          "الاختيار الجديد يشتغل مع حد الدروس السابق وميلغهوش",
+          "جرب حالة فيها نتائج لكل شرط لوحده لكن مفيش كورس بيحقق الشرطين معا واعرض No Courses Found"
+        ],
+        "en": [
+          "Add a way for the student to pick courses that have challenges, courses that do not, or all",
+          "Use the challenges property already in the data and do not add a new property to each course",
+          "The values are the strings Yes and No; note that both are non-empty strings",
+          "The new choice works together with the lesson limit and does not cancel it",
+          "Try a case where each condition has results on its own but no course meets both, and show No Courses Found"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف حقل ميزانية يخلي الطالب يشوف الكورسات اللي سعرها أقل من أو يساوي المبلغ اللي كتبه",
+          "الحقل الفاضي معناه إن مفيش حد أقصى للسعر لكن كتابة صفر معناها الكورسات المجانية فقط",
+          "لو كتب رقم سالب تعامل مع الحد كأنه صفر ومتسمحش إن ده يعرض كورسات مدفوعة",
+          "فلتر الميزانية يشتغل مع حد الدروس ووجود التكليفات",
+          "اختبر كورس سعره مساوي للميزانية ثم ميزانية أقل من سعره وبعدها امسح الحقل",
+          "حافظ على Array الأصلية وخلي الإحصائيات مرتبطة بالنتائج"
+        ],
+        "en": [
+          "Add a budget field so the student sees courses priced at or below the amount they typed",
+          "An empty field means no price limit, but typing zero means free courses only",
+          "If a negative number is typed, treat the limit as zero and do not let it show paid courses",
+          "The budget filter works with the lesson limit and the challenges choice",
+          "Test a course priced equal to the budget, then a budget below its price, then clear the field",
+          "Keep the original array and keep the stats tied to the results"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "اعمل حقل Exclude From Title يخفي الكورسات اللي عنوانها يحتوي على الكلمة المكتوبة",
+          "ده استبعاد مش بحث عادي فلو كتبت script الكورسات اللي فيها الكلمة دي هي اللي تختفي",
+          "المقارنة متفرقش بين الحروف الكبيرة والصغيرة وتجاهل مسافات بداية ونهاية الكلمة",
+          "لو الحقل فاضي أو مسافات بس متخفيش أي كورس بسببه",
+          "جرب الاستبعاد مع الفلاتر الثلاثة السابقة واتأكد إن كل الشروط بتشتغل معا"
+        ],
+        "en": [
+          "Add an Exclude From Title field that hides courses whose title contains the typed word",
+          "This is exclusion, not normal search: if you type script, the courses that contain that word are the ones that disappear",
+          "The comparison ignores upper and lower case and ignores spaces at the start and end of the word",
+          "If the field is empty or only spaces, do not hide any course because of it",
+          "Try the exclusion together with the three previous filters and check that all conditions work at the same time"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "حول الفلاتر الأربعة للوحة اختيار واحدة تعرض فوق النتائج Showing X Of Y Courses",
+          "اعرض كمان Active Filters: N بعدد الفلاتر اللي ليها تأثير فعلي مش عدد الحقول الموجودة",
+          "الميزانية صفر تتحسب فلتر فعال والاستبعاد اللي فيه مسافات بس ميتحسبش",
+          "ضيف زرار يرجع الفلاتر الأربعة لحالتها الأولى من غير Reload ومن غير مسح اسم المستخدم في CourseWelcome",
+          "بعد إعادة الفلاتر المفروض يظهر كل الكورسات وعدد الفلاتر يبقى صفر",
+          "متخزنش عدد النتائج أو عدد الفلاتر في State مستقلة ومتغيرش بيانات الكورسات الأصلية"
+        ],
+        "en": [
+          "Turn the four filters into one panel shown above the results with Showing X Of Y Courses",
+          "Also show Active Filters: N, counting the filters that actually have an effect, not the number of fields",
+          "A budget of zero counts as an active filter, and an exclusion that has only spaces does not",
+          "Add a button that returns the four filters to their initial state without a reload and without clearing the name in CourseWelcome",
+          "After the reset, all courses should show and the filter count should be zero",
+          "Do not store the result count or the filter count in separate state, and do not change the original course data"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف زرار Practice Plan كاختيار سريع لطالب عاوز كورس فيه 20 درس على الأقل وفيه تكليفات وسعره بحد أقصى 50 وعنوانه مفيهوش intro",
+          "لما تضغط عليه القيم الأربع تتغير جوة الحقول نفسها والنتائج والملخص يتحدثوا معا",
+          "متعملش Array نتائج مخصوصة للزرار ومتكتبش شروط فلترة ثانية مختلفة عنه",
+          "بعد اختيار الخطة الطالب يقدر يغير أي حقل يدويا وباقي القيم تفضل زي ما هي",
+          "جرب تضغط الخطة بعد قيم مختلفة ثم Reset ثم اختار الخطة تاني واتأكد إن النتيجة ثابتة",
+          "لو بياناتك الحالية مفيهاش كورس مطابق اعرض رسالة عدم وجود نتائج عادي من غير تعديل البيانات لإجبار نتيجة تظهر"
+        ],
+        "en": [
+          "Add a Practice Plan button as a quick choice for a student who wants a course with at least 20 lessons, with challenges, priced at most 50, and whose title does not contain intro",
+          "When pressed, the four values change inside the fields themselves, and the results and the summary update together",
+          "Do not build a special results array for the button and do not write a second set of filter conditions",
+          "After choosing the plan, the student can change any field by hand and the other values stay as they are",
+          "Try pressing the plan after different values, then Reset, then choose the plan again, and check that the result is stable",
+          "If your current data has no matching course, show the normal no-results message and do not edit the data to force a result"
+        ],
+        "code": []
+      }
+    ],
+    "from": 40
+  }
 ]

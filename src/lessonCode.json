@@ -1,529 +1,575 @@
 {
-"4": [
-{
-"file": "Terminal",
-"lang": "bash",
-"code": "# Install React With Build Tool Vite\nnpm create vite@latest\n\n# Start Development Server\nnpm run dev",
-"note": "Commands from the lesson"
-}
-],
-"5": [
-{
-"file": "Terminal",
-"lang": "bash",
-"code": "npm install dayjs\nnpm uninstall dayjs\nnpm i dayjs",
-"note": "Commands from the lesson"
-},
-{
-"file": "settings.json",
-"lang": "json",
-"code": "\"terminal.integrated.automationProfile.windows\": {\n  \"path\": \"C:\\\\Windows\\\\System32\\\\cmd.exe\"\n},",
-"note": "VS Code setting: open Run in CMD instead of PowerShell"
-}
-],
-"7": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import './App.css'\n\nfunction App() {\n  return (\n    <>\n      <h1>Learn React</h1>\n      <p className=\"description\">Elzero Web School</p>\n    </>\n  );\n}\n\nexport default App;"
-}
-],
-"8": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import './App.css'\n\nfunction App() {\n\n  const courseName = \"Reactjs\";\n  const instructor = \"Elzero\";\n\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n  };\n\n  return (\n    <div>\n      <h1>Learn {courseName}</h1>\n      <p className=\"description\">Elzero Web School By {instructor}</p>\n      <p>{50 * 50}</p>\n      <p>{\"reactjs\".toUpperCase()}</p>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n    </div>\n  );\n}\n\nexport default App;"
-}
-],
-"9": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import './App.css'\n\nfunction CourseCard() {\n\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n    price: 100,\n  };\n\n  return (\n    <div>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n      <p>Price Is: {course.price}</p>\n    </div>\n  );\n\n}\n\nfunction App() {\n  return (\n    <>\n      <CourseCard />\n      <CourseCard />\n      <CourseCard />\n    </>\n  );\n}\n\nexport default App;"
-}
-],
-"10": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import './App.css'\nimport CourseCard from './components/CourseCard';\n\nfunction App() {\n  return (\n    <>\n      <CourseCard />\n      <CourseCard />\n      <CourseCard />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "function CourseCard() {\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n    price: 100,\n  };\n  return (\n    <div>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n      <p>Price Is: {course.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"11": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import './App.css'\nimport CourseCard from './components/CourseCard';\n\nfunction App() {\n  return (\n    <>\n      <CourseCard \n        title=\"HTML\" \n        lessons={30}\n        price={15}\n      />\n      <CourseCard \n        title=\"CSS\" \n        lessons={60}\n        price={35}\n      />\n      <CourseCard \n        title=\"JS\" \n        lessons={80}\n        price={50}\n      />\n      <CourseCard \n        title=\"Reactjs\" \n        lessons={70}\n        price={40}\n      />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "function CourseCard(courseDetails) {\n\n  // console.log(courseDetails);\n  // console.log(typeof courseDetails.title);\n  // console.log(typeof courseDetails.lessons);\n\n  return (\n    <div>\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"12": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <CourseCard title=\"HTML\" lessons={30} price={15} />\n      <CourseCard title=\"CSS\" lessons={60} price={35} />\n      <CourseCard title=\"JS\" lessons={80} price={50} />\n      <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/layout/Header.jsx",
-"lang": "jsx",
-"code": "import \"./header.css\";\nimport Navbar from \"./Navbar\";\n\nfunction Header() {\n  return (\n    <header className=\"site-header\">\n      <div>\n        <a className=\"site-logo\" href=\"/\">\n          Elzero Web School\n        </a>\n      </div>\n\n\t  <Navbar />\n    </header>\n  );\n}\nexport default Header;"
-},
-{
-"file": "src/components/layout/header.css",
-"lang": "css",
-"code": ".site-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 20px;\n  background-color: #282c34;\n}\n.site-header a {\n  color: white;\n  text-decoration: none;\n}\n.site-logo {\n  font-size: 24px;\n  font-weight: bold;\n}\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n}"
-},
-{
-"file": "jsx",
-"lang": "jsx",
-"code": "function CourseCard(courseDetails) {\n  return (\n    <div>\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"13": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} />\n          <CourseCard title=\"CSS\" lessons={60} price={35} />\n          <CourseCard title=\"JS\" lessons={80} price={50} />\n          <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n          <CourseCard title=\"Git\" lessons={20} price={15} />\n          <CourseCard title=\"Github\" lessons={25} price={20} />\n          <CourseCard title=\"TypeScript\" lessons={40} price={30} />\n          <CourseCard title=\"Gulpjs\" lessons={20} price={15} />\n        </div>\n      </main>\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/app.css",
-"lang": "css",
-"code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard(courseDetails) {\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-},
-{
-"file": "src/components/course-card.css",
-"lang": "css",
-"code": ".course-card {\n  min-width: 0;\n  padding: 28px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card p {\n  margin: 0;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n.course-card p:first-child {\n  margin-bottom: 20px;\n  color: #0f172a;\n  font-size: 22px;\n  font-weight: bold;\n}\n.course-card p:nth-child(2) {\n  padding-bottom: 20px;\n  color: #64748b;\n  border-bottom: 1px solid #e2e8f0;\n}\n.course-card p:last-child {\n  padding-top: 20px;\n  color: #1d4ed8;\n  font-size: 20px;\n  font-weight: bold;\n}"
-},
-{
-"file": "src/index.css",
-"lang": "css",
-"code": "body {\n  margin: 0;\n  font-family: Arial, Helvetica, sans-serif;\n}\nmain {\n  width: 100%;\n  max-width: 1200px;\n  margin-inline: auto;\n  padding: 40px 24px;\n  flex: 1;\n}"
-},
-{
-"file": "src/components/layout/header.css",
-"lang": "css",
-"code": ".site-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 24px;\n  padding: 24px max(24px, calc((100% - 1152px) / 2));\n  background-color: #0f172a;\n  border-bottom: 3px solid #2563eb;\n}\n.site-logo {\n  color: #f8fafc;\n  font-size: 24px;\n  font-weight: bold;\n  letter-spacing: -1px;\n  text-decoration: none;\n}\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.site-nav a {\n  padding: 10px 16px;\n  color: #cbd5e1;\n  border-radius: 8px;\n  transition: background-color 0.2s, color 0.2s;\n  text-decoration: none;\n}\n.site-nav a:hover {\n  color: white;\n  background-color: #1e3a5f;\n}\n@media (max-width: 600px) {\n  .site-header {\n    flex-direction: column;\n    text-align: center;\n  }\n  .site-nav {\n    justify-content: center;\n  }\n}"
-}
-],
-"14": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title: courseInfo, lessons, price }) {\n\n  // const { title, lessons, price } = courseDetails;\n  console.log(courseInfo);\n  console.log(lessons);\n  console.log(price);\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseInfo}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"15": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} />\n          <CourseCard title=\"CSS\" lessons={60} price={35} />\n          <CourseCard title=\"JS\" lessons={80} price={50} />\n          <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n          <CourseCard title=\"Git\" lessons={20} price={15} />\n          <CourseCard title=\"Github\" lessons={25} price={20} />\n          <CourseCard title=\"TypeScript\" lessons={40} price={30} />\n          <CourseCard title=\"Gulpjs\" lessons={20} price={15} />\n          <CourseCard title=\"Gruntjs\" lessons={20} price=\"\" />\n          <CourseCard title=\"Unit Test\" lessons={10} />\n        </div>\n      </main>\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ \n  title: courseInfo = \"Unknown\", \n  lessons = 0, \n  price = 0 \n}) {\n\n  console.log(courseInfo);\n  console.log(lessons);\n  console.log(price);\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseInfo}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"16": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 40,\n    price: 25,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard course={htmlCourse} />\n          <CourseCard course={cssCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({course}) {\n\n  // console.log(details);\n  // console.log(typeof details);\n\n  // console.log(course);\n\n  const { title, lessons, price } = course;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"17": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 40,\n    price: 25,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard course={htmlCourse} />\n          <CourseCard course={cssCourse} />\n          <CourseCard course={{title: \"JS\", lessons: 60, price: 50}} />\n          <CourseCard course={{title: \"Reactjs\", lessons: 50}} />\n          <CourseCard course={{title: \"TypeScript\"}} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ course }) {\n\n  // const { course } = props;\n\n  const { title = \"Unknown\", lessons = 0, price = 0 } = course;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"18": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard duration={50} {...htmlCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price, duration }) {\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n      <p>Duration Is: {duration}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"19": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n  }\n\n  const jsCourse = {\n    title: \"JS\",\n    lessons: 60,\n    price: 28,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard {...htmlCourse}>\n            <a href=\"https://elzero.org\">Elzero Course</a>\n          </CourseCard>\n          <CourseCard {...cssCourse}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard {...jsCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price, children }) {\n\n  console.log(children);\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n      \n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"20": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15}>\n            <p>This Course Has No Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"CSS\" lessons={50} price={25}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"JS\" lessons={60}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"Reactjs\">\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, children }) {\n\n  // console.log(lessons);\n\n  // let priceText;\n\n  // if (price === 0) {\n\n  //   priceText = \"Free\";\n\n  // } else {\n\n  //   priceText = `${price} EGP`;\n\n  // }\n\n  // let lessonsText;\n\n  // if (lessons === undefined) {\n\n  //   lessonsText = \"This Course Has No Lessons\";\n\n  // } else {\n\n  //   lessonsText = `Course Lesssons Number Is ${lessons}`;\n\n  // }\n\n  // Condition ? ValueIfTrue : ValueIfFalse;\n  // price === 0 ? \"Free\" : `${price} EGP`;\n  // lessons === undefined ? \"This Course Has No Lessons\" : `Course Lesssons Number Is ${lessons}`;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>{lessons === undefined ? \"Course Has No Lessons\" : `Lesssons Number Is ${lessons}`}</p>\n      <p>Price Is: {price === 0 ? \"Free\" : `${price} EGP`}</p>\n      \n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"21": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} isSpecial={true} />\n          <CourseCard title=\"CSS\" lessons={50} price={25} challenges=\"Yes\" isSpecial={true} />\n          <CourseCard title=\"JS\" lessons={60} challenges=\"Yes\" />\n          <CourseCard title=\"Reactjs\" challenges=\"Yes\" />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  console.log(challenges);\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>{lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}</p>\n      <p>Price Is: {price === 0 ? \"Free\" : `${price} EGP`}</p>\n      <p>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</p>\n      {/* {isSpecial ? <span>Special Course</span> : null} */}\n      {isSpecial && <span>Special Course</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-},
-{
-"file": "src/components/course-card.css",
-"lang": "css",
-"code": ".course-card {\n  min-width: 0;\n  padding: 28px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n  position: relative;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card p {\n  margin: 0;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n.course-card p:first-child {\n  margin-bottom: 20px;\n  color: #0f172a;\n  font-size: 22px;\n  font-weight: bold;\n}\n.course-card p:nth-child(2) {\n  padding-bottom: 20px;\n  color: #64748b;\n  border-bottom: 1px solid #e2e8f0;\n}\n.course-card p:last-child {\n  padding-top: 20px;\n  color: #1d4ed8;\n  font-size: 20px;\n  font-weight: bold;\n}\n.course-card .special {\n  position: absolute;\n  right: 10px;\n  top: 10px;\n  background-color: #F44336;\n  color: wheat;\n  font-weight: bold;\n  padding: 4px 5px 5px;\n  border-radius: 6px;\n  font-size: 12px;\n}"
-}
-],
-"22": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  return (\n    <div className=\"course-card\">\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-},
-{
-"file": "src/components/course-card.css",
-"lang": "css",
-"code": ".course-card {\n  min-width: 0;\n  padding: 20px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 8px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n  position: relative;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card h3 {\n  margin-top: 0;\n}\n.course-card .lessons-count {\n  color: #888;\n}\n.course-card .info {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  border-top: 1px solid #ccc;\n  padding-top: 15px;\n}\n.course-card .info .free {\n  background-color: #F44336;\n  color: white;\n  padding: 3px 10px 4px;\n  font-weight: bold;\n  font-size: 12px;\n  border-radius: 6px;\n}\n.course-card .special {\n  position: absolute;\n  top: 15px;\n  right: 15px;\n  background-color: #009688;\n  color: white;\n  padding: 3px 10px 4px;\n  font-weight: bold;\n  font-size: 12px;\n  border-radius: 6px;\n}"
-}
-],
-"23": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  // const htmlCourse = {\n  //   title: \"HTML\",\n  //   lessons: 30,\n  //   price: 15,\n  //   isSpecial: true,\n  //   challenges: \"No\",\n  // }\n  // const cssCourse = {\n  //   title: \"CSS\",\n  //   lessons: 50,\n  //   price: 25,\n  //   isSpecial: false,\n  //   challenges: \"Yes\",\n  // }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard {...courses[0]} />\n          <CourseCard {...courses[1]} />\n          <CourseCard {...courses[2]} />\n          <CourseCard {...courses[3]} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/data/courses.js",
-"lang": "javascript",
-"code": "const courses = [\n  {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n  },\n  {\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n  },\n];\n\nexport default courses;"
-}
-],
-"24": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  const numbers = [1, 2, 3, 4];\n\n  // const result = numbers.map((num) => {\n  //   return num * 2;\n  // });\n\n  const result = numbers.map((num) => num);\n\n  console.log(result);\n\n  return (\n    <div className=\"course-card\">\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-},
-{
-"file": "src/data/courses.js",
-"lang": "javascript",
-"code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    id: 3,\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n  },\n  {\n    id: 5,\n    title: \"Git\",\n    lessons: 20,\n    price: 20,\n    isSpecial: false,\n    challenges: \"No\",\n  },\n  {\n    id: 6,\n    title: \"GitHub\",\n    lessons: 25,\n    price: 25,\n    isSpecial: true,\n    challenges: \"No\",\n  }\n];\n\nexport default courses;"
-}
-],
-"25": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"26": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  // const specialCourses = courses.filter((course) => course.isSpecial === true);\n  // console.log(specialCourses);\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          {courses.filter((course) => course.isSpecial === true).map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-}
-],
-"27": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  const bigCourses = courses.filter((course) => {\n    return course.lessons > 50;\n  });\n\n  console.log(bigCourses);\n  console.log(bigCourses.length);\n\n  // {Condition ? (\n\n  //   <div>If True</div> \n\n  // ) : (\n\n  //   <div>If False</div> \n\n  // )}\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        {bigCourses.length > 0 ? (\n\n          <div className=\"courses\" id=\"courses\">\n            {bigCourses.map((course) => {\n              return <CourseCard key={course.id} {...course} />;\n            })}\n          </div>\n\n        ) : (\n\n          <div>No Big Courses</div> \n\n        )}\n\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-}
-],
-"28": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/CoursesStats.jsx",
-"lang": "jsx",
-"code": "import \"./course-stats.css\";\n\nfunction Stats({ courses }) {\n  // console.log(courses);\n\n  const totalCourses = courses.length;\n\n  const freeCourses = courses.filter((course) => {\n    return (course.price ?? 0) === 0;\n  }).length;\n\n  const specialCourses = courses.filter((course) => {\n    return course.isSpecial === true;\n  }).length;\n\n  return (\n    <div className=\"course-stats\">\n      <div className=\"course-stats-item\">\n        <span>{totalCourses}</span>\n        <p>Total Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{freeCourses}</span>\n        <p>Free Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{specialCourses}</span>\n        <p>Special Courses</p>\n      </div>\n    </div>\n  );\n}\n\nexport default Stats;"
-},
-{
-"file": "src/components/course-stats.css",
-"lang": "css",
-"code": ".course-stats {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 20px;\n  margin-bottom: 30px;\n}\n.course-stats-item {\n  padding: 24px;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  background-color: #fff;\n  text-align: center;\n}\n.course-stats-item span {\n  display: block;\n  margin-bottom: 8px;\n  color: #2563eb;\n  font-size: 36px;\n  font-weight: bold;\n}\n.course-stats-item p {\n  margin: 0;\n  color: #475569;\n  font-size: 16px;\n}"
-}
-],
-"29": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showCourseName() {\n    console.log(`Course Name Is: ${title}`);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showCourseName}>\n        Click To Show Course Name\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"30": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showMsg(msg) {\n    console.log(msg);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={() => showMsg(\"Save Course\")}>\n        Save Course\n      </button>\n      <button type=\"button\" onClick={() => showMsg(\"Share Course\")}>\n        Share Course\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"31": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showEventInfo(event) {\n    console.log(event);\n    console.log(typeof event);\n    console.log(event.type);\n    console.log(event.currentTarget);\n    console.log(event.currentTarget.textContent);\n    console.log(event.currentTarget.className);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showEventInfo} className=\"show\">\n        Show Event Info\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"32": [
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function cardClicked() {\n    console.log(\"Card Clicked\");\n  }\n\n  function btnClicked(event) {\n    event.stopPropagation();\n    console.log(\"Button Clicked\");\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`} onClick={cardClicked}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" className=\"show\" onClick={btnClicked}>\n        Click\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-}
-],
-"34": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/Counter.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\n\nfunction Counter() {\n\n  // console.log(useState(0));\n\n  // Destructuring Array\n  const [count, setCount] = useState(0);\n\n  // console.log(count);\n  // console.log(setCount);\n\n  // function increaseCount() {\n  //   setCount(count + 1);\n  // }\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button type=\"button\" onClick={() => setCount(count + 1)}>Increase</button>\n    </div>\n  )\n}\n\nexport default Counter;"
-}
-],
-"35": [
-{
-"file": "src/components/Counter.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\n\nfunction Counter() {\n  // Destructuring Array\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n  return (\n    <div>\n      {/* { isVisible ? <p>Count: {count}</p> : null } */}\n      { isVisible && <p>Count: {count}</p> }\n      <button type=\"button\" onClick={() => setCount(count + 1)}>Increase</button>\n      <button type=\"button\" onClick={() => setCount(count - 1)}>Decrease</button>\n\n      {/* <button type=\"button\" onClick={() => setVisible(true)}>Show</button>\n      <button type=\"button\" onClick={() => setVisible(false)}>Hide</button> */}\n\n      <button type=\"button\" onClick={() => setVisible(!isVisible)}>\n        { isVisible ? \"Hide\" : \"Show\" }\n      </button>\n    </div>\n  )\n}\n\nexport default Counter;"
-}
-],
-"36": [
-{
-"file": "src/components/Counter.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className=\"counter-value\">Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
-},
-{
-"file": "src/components/counter.css",
-"lang": "css",
-"code": ".counter {\n  width: 100%;\n  max-width: 440px;\n  box-sizing: border-box;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  text-align: center;\n}\n\n.counter .counter-value {\n  margin: 0 0 24px;\n  padding: 24px 12px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 36px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  overflow-wrap: anywhere;\n}\n\n.counter .counter-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.counter .counter-actions button {\n  flex: 1 1 100px;\n  padding: 12px 16px;\n  border: 1px solid transparent;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s;\n}\n\n.counter .counter-actions button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n/* Increase */\n.counter .counter-increase {\n  background-color: #2563eb;\n  color: #fff;\n}\n\n.counter .counter-increase:hover {\n  background-color: #1d4ed8;\n}\n\n/* Decrease */\n.counter .counter-decrease {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}\n\n.counter .counter-decrease:hover {\n  background-color: #ffe4e6;\n}\n\n/* Show And Hide */\n.counter .counter-toggle {\n  background-color: #f1f5f9;\n  color: #475569;\n  border-color: #e2e8f0;\n}\n\n.counter .counter-toggle:hover {\n  background-color: #e2e8f0;\n}"
-},
-{
-"file": "src/components/CourseCard.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./course-card.css\";\n\nfunction CourseCard({\n  id,\n  title,\n  lessons,\n  price = 0,\n  challenges,\n  description,\n  isSpecial = false,\n  children,\n}) {\n  const [isVisible, setVisible] = useState(false);\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? (\n          <span className=\"free\">Free</span>\n        ) : (\n          <span>{price} EGP</span>\n        )}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n\n      {description && (\n        <button\n          className=\"description-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide Description\" : \"Show Description\"}\n        </button>\n      )}\n\n      {isVisible && <p className=\"course-description\">{description}</p>}\n\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
-},
-{
-"file": "src/components/course-card.css",
-"lang": "css",
-"code": ".course-card {\n  position: relative;\n  min-width: 0;\n  padding: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.course-card:hover {\n  border-color: #93c5fd;\n  box-shadow: 0 12px 32px rgb(15 23 42 / 10%);\n}\n\n.course-card h3 {\n  margin: 0 0 12px;\n  padding-right: 85px;\n  color: #0f172a;\n  font-size: 24px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.course-card .lessons-count {\n  margin: 0 0 20px;\n  color: #64748b;\n  font-size: 14px;\n  line-height: 1.6;\n}\n\n/* Price And Challenges */\n.course-card .info {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding-top: 18px;\n  border-top: 1px solid #e2e8f0;\n}\n\n.course-card .info > span:first-child {\n  color: #2563eb;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.course-card .info > span:last-child {\n  color: #64748b;\n  font-size: 13px;\n}\n\n.course-card .info > .free {\n  padding: 5px 12px;\n  background-color: #dcfce7;\n  color: #15803d;\n  border-radius: 8px;\n  font-size: 13px;\n}\n\n/* Special Badge */\n.course-card .special {\n  position: absolute;\n  top: 24px;\n  right: 20px;\n  padding: 5px 10px;\n  background-color: #fef3c7;\n  color: #92400e;\n  border: 1px solid #fde68a;\n  border-radius: 8px;\n  font-size: 12px;\n  font-weight: 700;\n}\n\n/* Description Button */\n.course-card .description-toggle {\n  display: block;\n  width: 100%;\n  margin-top: 22px;\n  padding: 12px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #bfdbfe;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    color 0.2s,\n    border-color 0.2s;\n}\n\n.course-card .description-toggle:hover {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n.course-card .description-toggle:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n.course-card .description-toggle[aria-expanded=\"true\"] {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n/* Description */\n.course-card .course-description {\n  margin: 16px 0 0;\n  padding: 16px;\n  background-color: #f8fafc;\n  color: #475569;\n  border-left: 3px solid #2563eb;\n  border-radius: 0 10px 10px 0;\n  font-size: 14px;\n  line-height: 1.8;\n  overflow-wrap: anywhere;\n}"
-},
-{
-"file": "src/data/courses.js",
-"lang": "javascript",
-"code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n    description: \"HTML Course Description\",\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n    description: \"CSS Course Description\",\n  },\n  {\n    id: 3,\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n    description: \"JS Course Description\",\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n    description: \"Reactjs Course Description\",\n  },\n  {\n    id: 5,\n    title: \"Git\",\n    lessons: 20,\n    price: 20,\n    isSpecial: false,\n    challenges: \"No\",\n  },\n  {\n    id: 6,\n    title: \"GitHub\",\n    lessons: 25,\n    price: 25,\n    isSpecial: true,\n    challenges: \"No\",\n  }\n];\n\nexport default courses;"
-}
-],
-"37": [
-{
-"file": "src/components/Counter.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  let countClass = 'zero';\n\n  if (count > 0) {\n    countClass = 'positive';\n  } else if (count < 0) {\n    countClass = 'negative';\n  }\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className={`counter-value ${countClass}`}>Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
-},
-{
-"file": "src/components/counter.css",
-"lang": "css",
-"code": ".counter .counter-value.zero {\n  background-color: #eff6ff;\n  color: #2563eb;\n  border-color: #dbeafe;\n}\n\n.counter .counter-value.positive {\n  background-color: #f0fdf4;\n  color: #15803d;\n  border-color: #bbf7d0;\n}\n\n.counter .counter-value.negative {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}"
-}
-],
-"38": [
-{
-"file": "src/components/Counter.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  let countClass = 'zero';\n\n  if (count > 0) {\n    countClass = 'positive';\n  } else if (count < 0) {\n    countClass = 'negative';\n  }\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className={`counter-value ${countClass}`}>Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}\n          disabled={count >= 10}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}\n          disabled={count === 0}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(0)}\n          disabled={count === 0}>\n          Reset\n        </button>\n        \n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
-}
-],
-"39": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/components/NamePreview.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./name-preview.css\";\n\nfunction NamePreview() {\n  const [name, setName] = useState(\"\");\n\n  return (\n    <div className=\"name-preview\">\n      <h3>Name Preview</h3>\n\n      <label htmlFor=\"user-name\">Username</label>\n\n      <input\n        type=\"text\"\n        id=\"user-name\"\n        placeholder=\"Enter Your Name\"\n        value={name}\n        onChange={(event) => setName(event.target.value)}\n      />\n\n      <p className=\"name-preview-message\">Hello, {name}</p>\n\n      <button type=\"button\" onClick={() => setName(\"\")}>\n        Clear\n      </button>\n    </div>\n  );\n}\n\nexport default NamePreview;"
-},
-{
-"file": "src/components/name-preview.css",
-"lang": "css",
-"code": ".name-preview {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 440px;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.name-preview h3 {\n  margin: 0 0 24px;\n  color: #0f172a;\n  font-size: 22px;\n}\n\n.name-preview label {\n  display: block;\n  margin-bottom: 10px;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.name-preview input {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 13px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s,\n    background-color 0.2s;\n}\n\n.name-preview input::placeholder {\n  color: #64748b;\n}\n\n.name-preview input:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.name-preview .name-preview-message {\n  margin: 20px 0;\n  padding: 20px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 20px;\n  font-weight: 600;\n  line-height: 1.6;\n  text-align: center;\n  overflow-wrap: anywhere;\n}\n\n.name-preview button {\n  width: 100%;\n  padding: 12px 16px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\n.name-preview button:hover {\n  background-color: #1d4ed8;\n}\n\n.name-preview button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}"
-}
-],
-"40": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()) // css Include ht ? No \n  );\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={filteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <input\n            className=\"courses-search-input\"\n            type=\"text\"\n            id=\"search\"\n            placeholder=\"Enter Course Title\"\n            value={search}\n            onChange={(event) => setSearch(event.target.value)}\n          />\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {filteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "css",
-"lang": "css",
-"code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.courses-search-input {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 14px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n\n.courses-search-input:hover {\n  border-color: #94a3b8;\n}\n\n.courses-search-input:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-}
-],
-"41": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()),\n  );\n\n  const typeFilterdCourses = filteredCourses.filter((course) => {\n\n    if (typeFilter === \"free\") {\n\n      return course.price === 0; // True || False And Function End\n\n    }\n\n    if (typeFilter === \"paid\") {\n\n      return course.price > 0; // True || False And Function End\n\n    }\n\n    return true;\n\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={typeFilterdCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)} />\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {typeFilterdCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "css",
-"lang": "css",
-"code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 200px;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: 1fr;\n  }\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-}
-],
-"42": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()),\n  );\n\n  const typeFilterdCourses = filteredCourses.filter((course) => {\n    if (typeFilter === \"free\") {\n      return course.price === 0; // True || False And Function End\n    }\n\n    if (typeFilter === \"paid\") {\n      return course.price > 0; // True || False And Function End\n    }\n\n    return true;\n  });\n\n  const displayedCourses = typeFilterdCourses.filter((course) => {\n    if (specialOnly) {\n      return course.isSpecial;\n    }\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={displayedCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}/>\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)} />\n              Special Courses Only\n            </label>\n\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {displayedCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/App.css",
-"lang": "css",
-"code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 200px auto;\n  align-items: stretch;\n  gap: 12px;\n}\n\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n@media (max-width: 900px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr) 200px;\n  }\n\n  .courses-special-filter {\n    grid-column: 1 / -1;\n  }\n}\n\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .courses-special-filter {\n    white-space: normal;\n  }\n}\n\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-},
-{
-"file": "src/components/CoursesStats.jsx",
-"lang": "jsx",
-"code": "import \"./course-stats.css\";\n\nfunction Stats({ courses }) {\n\n  const totalCourses = courses.length;\n\n  const freeCourses = courses.filter((course) => {\n    return (course.price ?? 0) === 0;\n  }).length;\n\n  const paidCourses = courses.filter((course) => {\n    return course.price > 0;\n  }).length;\n\n  const specialCourses = courses.filter((course) => {\n    return course.isSpecial === true;\n  }).length;\n\n  return (\n    <div className=\"course-stats\">\n      <div className=\"course-stats-item\">\n        <span>{totalCourses}</span>\n        <p>Total Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{paidCourses}</span>\n        <p>Paid Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{freeCourses}</span>\n        <p>Free Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{specialCourses}</span>\n        <p>Special Courses</p>\n      </div>\n    </div>\n  );\n}\n\nexport default Stats;"
-}
-],
-"43": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n\n    if (!course.title.toLowerCase().includes(search.toLowerCase())) return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}/>\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)} />\n              Special Courses Only\n            </label>\n\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-}
-],
-"44": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  // function resetFilters() {\n  //   setSearch(\"\");\n  //   setTypeFilter(\"all\");\n  //   setSpecialOnly(false);\n  // }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}\n            />\n\n            <select\n              id=\"type-filter\"\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)}\n              />\n              Special Courses Only\n            </label>\n\n            <button\n              className=\"courses-reset\"\n              type=\"button\"\n              onClick={() => {\n                setSearch(\"\");\n                setTypeFilter(\"all\");\n                setSpecialOnly(false);\n              }}\n              disabled={search === \"\" && typeFilter === \"all\" && !specialOnly}>\n              Reset\n            </button>\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "css",
-"lang": "css",
-"code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 180px auto auto;\n  align-items: stretch;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n@media (max-width: 900px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr) 200px;\n  }\n  .courses-special-filter {\n    grid-column: 1 / -1;\n  }\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .courses-special-filter {\n    white-space: normal;\n  }\n}\n.courses-reset {\n  padding: 10px 18px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.courses-reset:hover:not(:disabled) {\n  background-color: #1d4ed8;\n}\n.courses-reset:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n.courses-reset:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-}
-],
-"45": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/App.css",
-"lang": "css",
-"code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
-},
-{
-"file": "src/components/CoursesFilter.jsx",
-"lang": "jsx",
-"code": "import \"./courses-filter.css\";\n\nfunction CoursesFilter({\n  search,\n  setSearch,\n  typeFilter,\n  setTypeFilter,\n  specialOnly,\n  setSpecialOnly\n}) {\n  // console.log(props);\n  return (\n    <div className=\"courses-search\">\n      <label className=\"courses-search-label\" htmlFor=\"search\">\n        Search Courses\n      </label>\n\n      <div className=\"courses-search-controls\">\n        <input\n          className=\"courses-search-input\"\n          type=\"text\"\n          id=\"search\"\n          placeholder=\"Enter Course Title\"\n          value={search}\n          onChange={(event) => setSearch(event.target.value)}/>\n\n        <select\n          id=\"type-filter\"\n          className=\"courses-search-select\"\n          aria-label=\"Filter Courses By Price\"\n          value={typeFilter}\n          onChange={(event) => setTypeFilter(event.target.value)}>\n          <option value=\"all\">All Courses</option>\n          <option value=\"free\">Free Courses</option>\n          <option value=\"paid\">Paid Courses</option>\n        </select>\n\n        <label className=\"courses-special-filter\">\n          <input\n            type=\"checkbox\"\n            checked={specialOnly}\n            onChange={(event) => setSpecialOnly(event.target.checked)}/>\n          Special Courses Only\n        </label>\n\n        <button\n          className=\"courses-reset\"\n          type=\"button\"\n          onClick={() => {\n            setSearch(\"\");\n            setTypeFilter(\"all\");\n            setSpecialOnly(false);\n          }}\n          disabled={search === \"\" && typeFilter === \"all\" && !specialOnly}>\n          Reset\n        </button>\n      </div>\n    </div>\n  )\n}\n\nexport default CoursesFilter;"
-},
-{
-"file": "src/components/courses-filter.css",
-"lang": "css",
-"code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 180px auto auto;\n  align-items: stretch;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n@media (max-width: 1000px) {\n  .courses-search-controls {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .courses-special-filter {\n    grid-column: auto;\n    white-space: normal;\n  }\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n.courses-reset {\n  padding: 10px 18px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.courses-reset:hover:not(:disabled) {\n  background-color: #1d4ed8;\n}\n.courses-reset:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n.courses-reset:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}"
-}
-],
-"46": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\nimport { Routes, Route } from \"react-router\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        <Routes>\n          <Route path=\"/\" element={<h2>Home Page</h2>} />\n          <Route path=\"/test\" element={<h2>Test Page</h2>} />\n        </Routes>\n\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/main.jsx",
-"lang": "jsx",
-"code": "import { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { BrowserRouter } from 'react-router'\nimport './index.css'\nimport App from './App.jsx'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <BrowserRouter>\n      <App />\n    </BrowserRouter>\n  </StrictMode>,\n)"
-}
-],
-"47": [
-{
-"file": "src/App.jsx",
-"lang": "jsx",
-"code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\nimport { Routes, Route } from \"react-router\";\n\n// Import Pages\nimport Courses from \"./pages/Courses\";\nimport About from \"./pages/About\";\nimport Register from \"./pages/Register\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        <Routes>\n          <Route path=\"/about\" element={<About />} />\n          <Route path=\"/courses\" element={<Courses />} />\n          <Route path=\"/register\" element={<Register />} />\n        </Routes>\n\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
-},
-{
-"file": "src/pages/About.jsx",
-"lang": "jsx",
-"code": "function About() {\n  return <h2>About Page</h2>;\n}\n\nexport default About;"
-},
-{
-"file": "src/pages/Register.jsx",
-"lang": "jsx",
-"code": "function Register() {\n  return <h2>Register Page</h2>;\n}\n\nexport default Register;"
-},
-{
-"file": "src/pages/Courses.jsx",
-"lang": "jsx",
-"code": "function Courses() {\n  return <h2>Courses Page</h2>;\n}\n\nexport default Courses;"
-},
-{
-"file": "src/components/layout/Navbar.jsx",
-"lang": "jsx",
-"code": "import { Link } from \"react-router\";\nfunction Navbar() {\n  return (\n    <nav className=\"site-nav\">\n      <Link to=\"/about\">About</Link>\n      <Link to=\"/courses\">Courses</Link>\n      <Link to=\"/register\">Register</Link>\n    </nav>\n  );\n}\nexport default Navbar;"
-}
-]
+  "4": [
+    {
+      "file": "Terminal",
+      "lang": "bash",
+      "code": "# Install React With Build Tool Vite\nnpm create vite@latest\n\n# Start Development Server\nnpm run dev",
+      "note": "Commands from the lesson"
+    }
+  ],
+  "5": [
+    {
+      "file": "Terminal",
+      "lang": "bash",
+      "code": "npm install dayjs\nnpm uninstall dayjs\nnpm i dayjs",
+      "note": "Commands from the lesson"
+    },
+    {
+      "file": "settings.json",
+      "lang": "json",
+      "code": "\"terminal.integrated.automationProfile.windows\": {\n  \"path\": \"C:\\\\Windows\\\\System32\\\\cmd.exe\"\n},",
+      "note": "VS Code setting: open Run in CMD instead of PowerShell"
+    }
+  ],
+  "7": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import './App.css'\n\nfunction App() {\n  return (\n    <>\n      <h1>Learn React</h1>\n      <p className=\"description\">Elzero Web School</p>\n    </>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "8": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import './App.css'\n\nfunction App() {\n\n  const courseName = \"Reactjs\";\n  const instructor = \"Elzero\";\n\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n  };\n\n  return (\n    <div>\n      <h1>Learn {courseName}</h1>\n      <p className=\"description\">Elzero Web School By {instructor}</p>\n      <p>{50 * 50}</p>\n      <p>{\"reactjs\".toUpperCase()}</p>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n    </div>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "9": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import './App.css'\n\nfunction CourseCard() {\n\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n    price: 100,\n  };\n\n  return (\n    <div>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n      <p>Price Is: {course.price}</p>\n    </div>\n  );\n\n}\n\nfunction App() {\n  return (\n    <>\n      <CourseCard />\n      <CourseCard />\n      <CourseCard />\n    </>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "10": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import './App.css'\nimport CourseCard from './components/CourseCard';\n\nfunction App() {\n  return (\n    <>\n      <CourseCard />\n      <CourseCard />\n      <CourseCard />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "function CourseCard() {\n  const course = {\n    title: \"Reactjs\",\n    lessons: 60,\n    duration: 10, // Minute\n    price: 100,\n  };\n  return (\n    <div>\n      <p>Course Name Is: {course.title}</p>\n      <p>Course Lesssons Number Is: {course.lessons}</p>\n      <p>Course Total Duration In Minutes Is: {course.lessons * course.duration}</p>\n      <p>Price Is: {course.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "11": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import './App.css'\nimport CourseCard from './components/CourseCard';\n\nfunction App() {\n  return (\n    <>\n      <CourseCard \n        title=\"HTML\" \n        lessons={30}\n        price={15}\n      />\n      <CourseCard \n        title=\"CSS\" \n        lessons={60}\n        price={35}\n      />\n      <CourseCard \n        title=\"JS\" \n        lessons={80}\n        price={50}\n      />\n      <CourseCard \n        title=\"Reactjs\" \n        lessons={70}\n        price={40}\n      />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "function CourseCard(courseDetails) {\n\n  // console.log(courseDetails);\n  // console.log(typeof courseDetails.title);\n  // console.log(typeof courseDetails.lessons);\n\n  return (\n    <div>\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "12": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <CourseCard title=\"HTML\" lessons={30} price={15} />\n      <CourseCard title=\"CSS\" lessons={60} price={35} />\n      <CourseCard title=\"JS\" lessons={80} price={50} />\n      <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/layout/Header.jsx",
+      "lang": "jsx",
+      "code": "import \"./header.css\";\nimport Navbar from \"./Navbar\";\n\nfunction Header() {\n  return (\n    <header className=\"site-header\">\n      <div>\n        <a className=\"site-logo\" href=\"/\">\n          Elzero Web School\n        </a>\n      </div>\n\n\t  <Navbar />\n    </header>\n  );\n}\nexport default Header;"
+    },
+    {
+      "file": "src/components/layout/header.css",
+      "lang": "css",
+      "code": ".site-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 20px;\n  background-color: #282c34;\n}\n.site-header a {\n  color: white;\n  text-decoration: none;\n}\n.site-logo {\n  font-size: 24px;\n  font-weight: bold;\n}\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n}"
+    },
+    {
+      "file": "jsx",
+      "lang": "jsx",
+      "code": "function CourseCard(courseDetails) {\n  return (\n    <div>\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "13": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} />\n          <CourseCard title=\"CSS\" lessons={60} price={35} />\n          <CourseCard title=\"JS\" lessons={80} price={50} />\n          <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n          <CourseCard title=\"Git\" lessons={20} price={15} />\n          <CourseCard title=\"Github\" lessons={25} price={20} />\n          <CourseCard title=\"TypeScript\" lessons={40} price={30} />\n          <CourseCard title=\"Gulpjs\" lessons={20} price={15} />\n        </div>\n      </main>\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/app.css",
+      "lang": "css",
+      "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard(courseDetails) {\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseDetails.title}</p>\n      <p>Course Lesssons Number Is: {courseDetails.lessons}</p>\n      <p>Price Is: {courseDetails.price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    },
+    {
+      "file": "src/components/course-card.css",
+      "lang": "css",
+      "code": ".course-card {\n  min-width: 0;\n  padding: 28px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card p {\n  margin: 0;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n.course-card p:first-child {\n  margin-bottom: 20px;\n  color: #0f172a;\n  font-size: 22px;\n  font-weight: bold;\n}\n.course-card p:nth-child(2) {\n  padding-bottom: 20px;\n  color: #64748b;\n  border-bottom: 1px solid #e2e8f0;\n}\n.course-card p:last-child {\n  padding-top: 20px;\n  color: #1d4ed8;\n  font-size: 20px;\n  font-weight: bold;\n}"
+    },
+    {
+      "file": "src/index.css",
+      "lang": "css",
+      "code": "body {\n  margin: 0;\n  font-family: Arial, Helvetica, sans-serif;\n}\nmain {\n  width: 100%;\n  max-width: 1200px;\n  margin-inline: auto;\n  padding: 40px 24px;\n  flex: 1;\n}"
+    },
+    {
+      "file": "src/components/layout/header.css",
+      "lang": "css",
+      "code": ".site-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 24px;\n  padding: 24px max(24px, calc((100% - 1152px) / 2));\n  background-color: #0f172a;\n  border-bottom: 3px solid #2563eb;\n}\n.site-logo {\n  color: #f8fafc;\n  font-size: 24px;\n  font-weight: bold;\n  letter-spacing: -1px;\n  text-decoration: none;\n}\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.site-nav a {\n  padding: 10px 16px;\n  color: #cbd5e1;\n  border-radius: 8px;\n  transition: background-color 0.2s, color 0.2s;\n  text-decoration: none;\n}\n.site-nav a:hover {\n  color: white;\n  background-color: #1e3a5f;\n}\n@media (max-width: 600px) {\n  .site-header {\n    flex-direction: column;\n    text-align: center;\n  }\n  .site-nav {\n    justify-content: center;\n  }\n}"
+    }
+  ],
+  "14": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title: courseInfo, lessons, price }) {\n\n  // const { title, lessons, price } = courseDetails;\n  console.log(courseInfo);\n  console.log(lessons);\n  console.log(price);\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseInfo}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "15": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} />\n          <CourseCard title=\"CSS\" lessons={60} price={35} />\n          <CourseCard title=\"JS\" lessons={80} price={50} />\n          <CourseCard title=\"Reactjs\" lessons={70} price={40} />\n          <CourseCard title=\"Git\" lessons={20} price={15} />\n          <CourseCard title=\"Github\" lessons={25} price={20} />\n          <CourseCard title=\"TypeScript\" lessons={40} price={30} />\n          <CourseCard title=\"Gulpjs\" lessons={20} price={15} />\n          <CourseCard title=\"Gruntjs\" lessons={20} price=\"\" />\n          <CourseCard title=\"Unit Test\" lessons={10} />\n        </div>\n      </main>\n      \n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ \n  title: courseInfo = \"Unknown\", \n  lessons = 0, \n  price = 0 \n}) {\n\n  console.log(courseInfo);\n  console.log(lessons);\n  console.log(price);\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {courseInfo}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "16": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 40,\n    price: 25,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard course={htmlCourse} />\n          <CourseCard course={cssCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({course}) {\n\n  // console.log(details);\n  // console.log(typeof details);\n\n  // console.log(course);\n\n  const { title, lessons, price } = course;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "17": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 40,\n    price: 25,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard course={htmlCourse} />\n          <CourseCard course={cssCourse} />\n          <CourseCard course={{title: \"JS\", lessons: 60, price: 50}} />\n          <CourseCard course={{title: \"Reactjs\", lessons: 50}} />\n          <CourseCard course={{title: \"TypeScript\"}} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ course }) {\n\n  // const { course } = props;\n\n  const { title = \"Unknown\", lessons = 0, price = 0 } = course;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "18": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard duration={50} {...htmlCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price, duration }) {\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n      <p>Duration Is: {duration}</p>\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "19": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n\n  const htmlCourse = {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n  }\n\n  const cssCourse = {\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n  }\n\n  const jsCourse = {\n    title: \"JS\",\n    lessons: 60,\n    price: 28,\n  }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard {...htmlCourse}>\n            <a href=\"https://elzero.org\">Elzero Course</a>\n          </CourseCard>\n          <CourseCard {...cssCourse}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard {...jsCourse} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price, children }) {\n\n  console.log(children);\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>Course Lesssons Number Is: {lessons}</p>\n      <p>Price Is: {price}</p>\n      \n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "20": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15}>\n            <p>This Course Has No Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"CSS\" lessons={50} price={25}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"JS\" lessons={60}>\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n          <CourseCard title=\"Reactjs\">\n            <p>This Course Has Challanges</p>\n          </CourseCard>\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, children }) {\n\n  // console.log(lessons);\n\n  // let priceText;\n\n  // if (price === 0) {\n\n  //   priceText = \"Free\";\n\n  // } else {\n\n  //   priceText = `${price} EGP`;\n\n  // }\n\n  // let lessonsText;\n\n  // if (lessons === undefined) {\n\n  //   lessonsText = \"This Course Has No Lessons\";\n\n  // } else {\n\n  //   lessonsText = `Course Lesssons Number Is ${lessons}`;\n\n  // }\n\n  // Condition ? ValueIfTrue : ValueIfFalse;\n  // price === 0 ? \"Free\" : `${price} EGP`;\n  // lessons === undefined ? \"This Course Has No Lessons\" : `Course Lesssons Number Is ${lessons}`;\n\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>{lessons === undefined ? \"Course Has No Lessons\" : `Lesssons Number Is ${lessons}`}</p>\n      <p>Price Is: {price === 0 ? \"Free\" : `${price} EGP`}</p>\n      \n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "21": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard title=\"HTML\" lessons={30} price={15} isSpecial={true} />\n          <CourseCard title=\"CSS\" lessons={50} price={25} challenges=\"Yes\" isSpecial={true} />\n          <CourseCard title=\"JS\" lessons={60} challenges=\"Yes\" />\n          <CourseCard title=\"Reactjs\" challenges=\"Yes\" />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  console.log(challenges);\n  return (\n    <div className=\"course-card\">\n      <p>Course Name Is: {title}</p>\n      <p>{lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}</p>\n      <p>Price Is: {price === 0 ? \"Free\" : `${price} EGP`}</p>\n      <p>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</p>\n      {/* {isSpecial ? <span>Special Course</span> : null} */}\n      {isSpecial && <span>Special Course</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    },
+    {
+      "file": "src/components/course-card.css",
+      "lang": "css",
+      "code": ".course-card {\n  min-width: 0;\n  padding: 28px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n  position: relative;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card p {\n  margin: 0;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n.course-card p:first-child {\n  margin-bottom: 20px;\n  color: #0f172a;\n  font-size: 22px;\n  font-weight: bold;\n}\n.course-card p:nth-child(2) {\n  padding-bottom: 20px;\n  color: #64748b;\n  border-bottom: 1px solid #e2e8f0;\n}\n.course-card p:last-child {\n  padding-top: 20px;\n  color: #1d4ed8;\n  font-size: 20px;\n  font-weight: bold;\n}\n.course-card .special {\n  position: absolute;\n  right: 10px;\n  top: 10px;\n  background-color: #F44336;\n  color: wheat;\n  font-weight: bold;\n  padding: 4px 5px 5px;\n  border-radius: 6px;\n  font-size: 12px;\n}"
+    }
+  ],
+  "22": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  return (\n    <div className=\"course-card\">\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    },
+    {
+      "file": "src/components/course-card.css",
+      "lang": "css",
+      "code": ".course-card {\n  min-width: 0;\n  padding: 20px;\n  background-color: white;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 8px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition: box-shadow 0.2s;\n  position: relative;\n}\n.course-card:hover {\n  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);\n}\n.course-card h3 {\n  margin-top: 0;\n}\n.course-card .lessons-count {\n  color: #888;\n}\n.course-card .info {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  border-top: 1px solid #ccc;\n  padding-top: 15px;\n}\n.course-card .info .free {\n  background-color: #F44336;\n  color: white;\n  padding: 3px 10px 4px;\n  font-weight: bold;\n  font-size: 12px;\n  border-radius: 6px;\n}\n.course-card .special {\n  position: absolute;\n  top: 15px;\n  right: 15px;\n  background-color: #009688;\n  color: white;\n  padding: 3px 10px 4px;\n  font-weight: bold;\n  font-size: 12px;\n  border-radius: 6px;\n}"
+    }
+  ],
+  "23": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  // const htmlCourse = {\n  //   title: \"HTML\",\n  //   lessons: 30,\n  //   price: 15,\n  //   isSpecial: true,\n  //   challenges: \"No\",\n  // }\n  // const cssCourse = {\n  //   title: \"CSS\",\n  //   lessons: 50,\n  //   price: 25,\n  //   isSpecial: false,\n  //   challenges: \"Yes\",\n  // }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          <CourseCard {...courses[0]} />\n          <CourseCard {...courses[1]} />\n          <CourseCard {...courses[2]} />\n          <CourseCard {...courses[3]} />\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/data/courses.js",
+      "lang": "javascript",
+      "code": "const courses = [\n  {\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n  },\n  {\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n  },\n];\n\nexport default courses;"
+    }
+  ],
+  "24": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  const numbers = [1, 2, 3, 4];\n\n  // const result = numbers.map((num) => {\n  //   return num * 2;\n  // });\n\n  const result = numbers.map((num) => num);\n\n  console.log(result);\n\n  return (\n    <div className=\"course-card\">\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    },
+    {
+      "file": "src/data/courses.js",
+      "lang": "javascript",
+      "code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    id: 3,\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n  },\n  {\n    id: 5,\n    title: \"Git\",\n    lessons: 20,\n    price: 20,\n    isSpecial: false,\n    challenges: \"No\",\n  },\n  {\n    id: 6,\n    title: \"GitHub\",\n    lessons: 25,\n    price: 25,\n    isSpecial: true,\n    challenges: \"No\",\n  }\n];\n\nexport default courses;"
+    }
+  ],
+  "25": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "26": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  // const specialCourses = courses.filter((course) => course.isSpecial === true);\n  // console.log(specialCourses);\n\n  return (\n    <>\n      <Header />\n      <main>\n        <div className=\"courses\" id=\"courses\">\n          {courses.filter((course) => course.isSpecial === true).map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "27": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\n\nfunction App() {\n\n  const bigCourses = courses.filter((course) => {\n    return course.lessons > 50;\n  });\n\n  console.log(bigCourses);\n  console.log(bigCourses.length);\n\n  // {Condition ? (\n\n  //   <div>If True</div> \n\n  // ) : (\n\n  //   <div>If False</div> \n\n  // )}\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        {bigCourses.length > 0 ? (\n\n          <div className=\"courses\" id=\"courses\">\n            {bigCourses.map((course) => {\n              return <CourseCard key={course.id} {...course} />;\n            })}\n          </div>\n\n        ) : (\n\n          <div>No Big Courses</div> \n\n        )}\n\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "28": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/CoursesStats.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-stats.css\";\n\nfunction Stats({ courses }) {\n  // console.log(courses);\n\n  const totalCourses = courses.length;\n\n  const freeCourses = courses.filter((course) => {\n    return (course.price ?? 0) === 0;\n  }).length;\n\n  const specialCourses = courses.filter((course) => {\n    return course.isSpecial === true;\n  }).length;\n\n  return (\n    <div className=\"course-stats\">\n      <div className=\"course-stats-item\">\n        <span>{totalCourses}</span>\n        <p>Total Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{freeCourses}</span>\n        <p>Free Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{specialCourses}</span>\n        <p>Special Courses</p>\n      </div>\n    </div>\n  );\n}\n\nexport default Stats;"
+    },
+    {
+      "file": "src/components/course-stats.css",
+      "lang": "css",
+      "code": ".course-stats {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 20px;\n  margin-bottom: 30px;\n}\n.course-stats-item {\n  padding: 24px;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  background-color: #fff;\n  text-align: center;\n}\n.course-stats-item span {\n  display: block;\n  margin-bottom: 8px;\n  color: #2563eb;\n  font-size: 36px;\n  font-weight: bold;\n}\n.course-stats-item p {\n  margin: 0;\n  color: #475569;\n  font-size: 16px;\n}"
+    }
+  ],
+  "29": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showCourseName() {\n    console.log(`Course Name Is: ${title}`);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showCourseName}>\n        Click To Show Course Name\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "30": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showMsg(msg) {\n    console.log(msg);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={() => showMsg(\"Save Course\")}>\n        Save Course\n      </button>\n      <button type=\"button\" onClick={() => showMsg(\"Share Course\")}>\n        Share Course\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "31": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function showEventInfo(event) {\n    console.log(event);\n    console.log(typeof event);\n    console.log(event.type);\n    console.log(event.currentTarget);\n    console.log(event.currentTarget.textContent);\n    console.log(event.currentTarget.className);\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" onClick={showEventInfo} className=\"show\">\n        Show Event Info\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "32": [
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-card.css\";\n\nfunction CourseCard({ id, title, lessons, price = 0, challenges, isSpecial = false, children }) {\n\n  function cardClicked() {\n    console.log(\"Card Clicked\");\n  }\n\n  function btnClicked(event) {\n    event.stopPropagation();\n    console.log(\"Button Clicked\");\n  }\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`} onClick={cardClicked}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? <span className=\"free\">Free</span> : <span>{price} EGP</span>}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n      <button type=\"button\" className=\"show\" onClick={btnClicked}>\n        Click\n      </button>\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    }
+  ],
+  "34": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/Counter.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\n\nfunction Counter() {\n\n  // console.log(useState(0));\n\n  // Destructuring Array\n  const [count, setCount] = useState(0);\n\n  // console.log(count);\n  // console.log(setCount);\n\n  // function increaseCount() {\n  //   setCount(count + 1);\n  // }\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button type=\"button\" onClick={() => setCount(count + 1)}>Increase</button>\n    </div>\n  )\n}\n\nexport default Counter;"
+    }
+  ],
+  "35": [
+    {
+      "file": "src/components/Counter.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\n\nfunction Counter() {\n  // Destructuring Array\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n  return (\n    <div>\n      {/* { isVisible ? <p>Count: {count}</p> : null } */}\n      { isVisible && <p>Count: {count}</p> }\n      <button type=\"button\" onClick={() => setCount(count + 1)}>Increase</button>\n      <button type=\"button\" onClick={() => setCount(count - 1)}>Decrease</button>\n\n      {/* <button type=\"button\" onClick={() => setVisible(true)}>Show</button>\n      <button type=\"button\" onClick={() => setVisible(false)}>Hide</button> */}\n\n      <button type=\"button\" onClick={() => setVisible(!isVisible)}>\n        { isVisible ? \"Hide\" : \"Show\" }\n      </button>\n    </div>\n  )\n}\n\nexport default Counter;"
+    }
+  ],
+  "36": [
+    {
+      "file": "src/components/Counter.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className=\"counter-value\">Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
+    },
+    {
+      "file": "src/components/counter.css",
+      "lang": "css",
+      "code": ".counter {\n  width: 100%;\n  max-width: 440px;\n  box-sizing: border-box;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  text-align: center;\n}\n\n.counter .counter-value {\n  margin: 0 0 24px;\n  padding: 24px 12px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 36px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  overflow-wrap: anywhere;\n}\n\n.counter .counter-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.counter .counter-actions button {\n  flex: 1 1 100px;\n  padding: 12px 16px;\n  border: 1px solid transparent;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s;\n}\n\n.counter .counter-actions button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n/* Increase */\n.counter .counter-increase {\n  background-color: #2563eb;\n  color: #fff;\n}\n\n.counter .counter-increase:hover {\n  background-color: #1d4ed8;\n}\n\n/* Decrease */\n.counter .counter-decrease {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}\n\n.counter .counter-decrease:hover {\n  background-color: #ffe4e6;\n}\n\n/* Show And Hide */\n.counter .counter-toggle {\n  background-color: #f1f5f9;\n  color: #475569;\n  border-color: #e2e8f0;\n}\n\n.counter .counter-toggle:hover {\n  background-color: #e2e8f0;\n}"
+    },
+    {
+      "file": "src/components/CourseCard.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./course-card.css\";\n\nfunction CourseCard({\n  id,\n  title,\n  lessons,\n  price = 0,\n  challenges,\n  description,\n  isSpecial = false,\n  children,\n}) {\n  const [isVisible, setVisible] = useState(false);\n\n  return (\n    <div className=\"course-card\" id={`card-${id}`}>\n      <h3>{title}</h3>\n      <p className=\"lessons-count\">\n        {lessons === undefined ? \"No Lessons\" : `Lesssons Count: ${lessons}`}\n      </p>\n      <div className=\"info\">\n        {price === 0 ? (\n          <span className=\"free\">Free</span>\n        ) : (\n          <span>{price} EGP</span>\n        )}\n        <span>{challenges === \"Yes\" ? \"Has Challenges\" : \"No Challenges\"}</span>\n      </div>\n      {isSpecial && <span className=\"special\">Special</span>}\n\n      {description && (\n        <button\n          className=\"description-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide Description\" : \"Show Description\"}\n        </button>\n      )}\n\n      {isVisible && <p className=\"course-description\">{description}</p>}\n\n      {children}\n    </div>\n  );\n}\n\nexport default CourseCard;"
+    },
+    {
+      "file": "src/components/course-card.css",
+      "lang": "css",
+      "code": ".course-card {\n  position: relative;\n  min-width: 0;\n  padding: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.course-card:hover {\n  border-color: #93c5fd;\n  box-shadow: 0 12px 32px rgb(15 23 42 / 10%);\n}\n\n.course-card h3 {\n  margin: 0 0 12px;\n  padding-right: 85px;\n  color: #0f172a;\n  font-size: 24px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.course-card .lessons-count {\n  margin: 0 0 20px;\n  color: #64748b;\n  font-size: 14px;\n  line-height: 1.6;\n}\n\n/* Price And Challenges */\n.course-card .info {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding-top: 18px;\n  border-top: 1px solid #e2e8f0;\n}\n\n.course-card .info > span:first-child {\n  color: #2563eb;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.course-card .info > span:last-child {\n  color: #64748b;\n  font-size: 13px;\n}\n\n.course-card .info > .free {\n  padding: 5px 12px;\n  background-color: #dcfce7;\n  color: #15803d;\n  border-radius: 8px;\n  font-size: 13px;\n}\n\n/* Special Badge */\n.course-card .special {\n  position: absolute;\n  top: 24px;\n  right: 20px;\n  padding: 5px 10px;\n  background-color: #fef3c7;\n  color: #92400e;\n  border: 1px solid #fde68a;\n  border-radius: 8px;\n  font-size: 12px;\n  font-weight: 700;\n}\n\n/* Description Button */\n.course-card .description-toggle {\n  display: block;\n  width: 100%;\n  margin-top: 22px;\n  padding: 12px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #bfdbfe;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    color 0.2s,\n    border-color 0.2s;\n}\n\n.course-card .description-toggle:hover {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n.course-card .description-toggle:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n.course-card .description-toggle[aria-expanded=\"true\"] {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n/* Description */\n.course-card .course-description {\n  margin: 16px 0 0;\n  padding: 16px;\n  background-color: #f8fafc;\n  color: #475569;\n  border-left: 3px solid #2563eb;\n  border-radius: 0 10px 10px 0;\n  font-size: 14px;\n  line-height: 1.8;\n  overflow-wrap: anywhere;\n}"
+    },
+    {
+      "file": "src/data/courses.js",
+      "lang": "javascript",
+      "code": "const courses = [\n  {\n    id: 1,\n    title: \"HTML\",\n    lessons: 30,\n    price: 15,\n    isSpecial: true,\n    challenges: \"No\",\n    description: \"HTML Course Description\",\n  },\n  {\n    id: 2,\n    title: \"CSS\",\n    lessons: 50,\n    price: 25,\n    isSpecial: false,\n    challenges: \"Yes\",\n    description: \"CSS Course Description\",\n  },\n  {\n    id: 3,\n    title: \"JS\",\n    lessons: 70,\n    price: 28,\n    isSpecial: false,\n    challenges: \"Yes\",\n    description: \"JS Course Description\",\n  },\n  {\n    id: 4,\n    title: \"React\",\n    lessons: 80,\n    price: 0,\n    isSpecial: true,\n    challenges: \"Yes\",\n    description: \"Reactjs Course Description\",\n  },\n  {\n    id: 5,\n    title: \"Git\",\n    lessons: 20,\n    price: 20,\n    isSpecial: false,\n    challenges: \"No\",\n  },\n  {\n    id: 6,\n    title: \"GitHub\",\n    lessons: 25,\n    price: 25,\n    isSpecial: true,\n    challenges: \"No\",\n  }\n];\n\nexport default courses;"
+    }
+  ],
+  "37": [
+    {
+      "file": "src/components/Counter.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  let countClass = 'zero';\n\n  if (count > 0) {\n    countClass = 'positive';\n  } else if (count < 0) {\n    countClass = 'negative';\n  }\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className={`counter-value ${countClass}`}>Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
+    },
+    {
+      "file": "src/components/counter.css",
+      "lang": "css",
+      "code": ".counter .counter-value.zero {\n  background-color: #eff6ff;\n  color: #2563eb;\n  border-color: #dbeafe;\n}\n\n.counter .counter-value.positive {\n  background-color: #f0fdf4;\n  color: #15803d;\n  border-color: #bbf7d0;\n}\n\n.counter .counter-value.negative {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}"
+    }
+  ],
+  "38": [
+    {
+      "file": "src/components/Counter.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./counter.css\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [isVisible, setVisible] = useState(true);\n\n  let countClass = 'zero';\n\n  if (count > 0) {\n    countClass = 'positive';\n  } else if (count < 0) {\n    countClass = 'negative';\n  }\n\n  return (\n    <div className=\"counter\">\n      {isVisible && <p className={`counter-value ${countClass}`}>Count: {count}</p>}\n      <div className=\"counter-actions\">\n        <button\n          className=\"counter-increase\"\n          type=\"button\"\n          onClick={() => setCount(count + 1)}\n          disabled={count >= 10}>\n          Increase\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(count - 1)}\n          disabled={count === 0}>\n          Decrease\n        </button>\n\n        <button\n          className=\"counter-decrease\"\n          type=\"button\"\n          onClick={() => setCount(0)}\n          disabled={count === 0}>\n          Reset\n        </button>\n        \n        <button\n          className=\"counter-toggle\"\n          type=\"button\"\n          onClick={() => setVisible(!isVisible)}\n          aria-expanded={isVisible}>\n          {isVisible ? \"Hide\" : \"Show\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default Counter;"
+    }
+  ],
+  "39": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={courses} />\n        <div className=\"courses\" id=\"courses\">\n          {courses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/components/NamePreview.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./name-preview.css\";\n\nfunction NamePreview() {\n  const [name, setName] = useState(\"\");\n\n  return (\n    <div className=\"name-preview\">\n      <h3>Name Preview</h3>\n\n      <label htmlFor=\"user-name\">Username</label>\n\n      <input\n        type=\"text\"\n        id=\"user-name\"\n        placeholder=\"Enter Your Name\"\n        value={name}\n        onChange={(event) => setName(event.target.value)}\n      />\n\n      <p className=\"name-preview-message\">Hello, {name}</p>\n\n      <button type=\"button\" onClick={() => setName(\"\")}>\n        Clear\n      </button>\n    </div>\n  );\n}\n\nexport default NamePreview;"
+    },
+    {
+      "file": "src/components/name-preview.css",
+      "lang": "css",
+      "code": ".name-preview {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 440px;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.name-preview h3 {\n  margin: 0 0 24px;\n  color: #0f172a;\n  font-size: 22px;\n}\n\n.name-preview label {\n  display: block;\n  margin-bottom: 10px;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.name-preview input {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 13px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s,\n    background-color 0.2s;\n}\n\n.name-preview input::placeholder {\n  color: #64748b;\n}\n\n.name-preview input:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.name-preview .name-preview-message {\n  margin: 20px 0;\n  padding: 20px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 20px;\n  font-weight: 600;\n  line-height: 1.6;\n  text-align: center;\n  overflow-wrap: anywhere;\n}\n\n.name-preview button {\n  width: 100%;\n  padding: 12px 16px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\n.name-preview button:hover {\n  background-color: #1d4ed8;\n}\n\n.name-preview button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}"
+    }
+  ],
+  "40": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()) // css Include ht ? No \n  );\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={filteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <input\n            className=\"courses-search-input\"\n            type=\"text\"\n            id=\"search\"\n            placeholder=\"Enter Course Title\"\n            value={search}\n            onChange={(event) => setSearch(event.target.value)}\n          />\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {filteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "css",
+      "lang": "css",
+      "code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.courses-search-input {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 14px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n\n.courses-search-input:hover {\n  border-color: #94a3b8;\n}\n\n.courses-search-input:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    }
+  ],
+  "41": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()),\n  );\n\n  const typeFilterdCourses = filteredCourses.filter((course) => {\n\n    if (typeFilter === \"free\") {\n\n      return course.price === 0; // True || False And Function End\n\n    }\n\n    if (typeFilter === \"paid\") {\n\n      return course.price > 0; // True || False And Function End\n\n    }\n\n    return true;\n\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={typeFilterdCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)} />\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {typeFilterdCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "css",
+      "lang": "css",
+      "code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 200px;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: 1fr;\n  }\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    }
+  ],
+  "42": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const filteredCourses = courses.filter((course) =>\n    course.title.toLowerCase().includes(search.toLowerCase()),\n  );\n\n  const typeFilterdCourses = filteredCourses.filter((course) => {\n    if (typeFilter === \"free\") {\n      return course.price === 0; // True || False And Function End\n    }\n\n    if (typeFilter === \"paid\") {\n      return course.price > 0; // True || False And Function End\n    }\n\n    return true;\n  });\n\n  const displayedCourses = typeFilterdCourses.filter((course) => {\n    if (specialOnly) {\n      return course.isSpecial;\n    }\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={displayedCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}/>\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)} />\n              Special Courses Only\n            </label>\n\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {displayedCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/App.css",
+      "lang": "css",
+      "code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 200px auto;\n  align-items: stretch;\n  gap: 12px;\n}\n\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n@media (max-width: 900px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr) 200px;\n  }\n\n  .courses-special-filter {\n    grid-column: 1 / -1;\n  }\n}\n\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .courses-special-filter {\n    white-space: normal;\n  }\n}\n\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    },
+    {
+      "file": "src/components/CoursesStats.jsx",
+      "lang": "jsx",
+      "code": "import \"./course-stats.css\";\n\nfunction Stats({ courses }) {\n\n  const totalCourses = courses.length;\n\n  const freeCourses = courses.filter((course) => {\n    return (course.price ?? 0) === 0;\n  }).length;\n\n  const paidCourses = courses.filter((course) => {\n    return course.price > 0;\n  }).length;\n\n  const specialCourses = courses.filter((course) => {\n    return course.isSpecial === true;\n  }).length;\n\n  return (\n    <div className=\"course-stats\">\n      <div className=\"course-stats-item\">\n        <span>{totalCourses}</span>\n        <p>Total Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{paidCourses}</span>\n        <p>Paid Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{freeCourses}</span>\n        <p>Free Courses</p>\n      </div>\n      <div className=\"course-stats-item\">\n        <span>{specialCourses}</span>\n        <p>Special Courses</p>\n      </div>\n    </div>\n  );\n}\n\nexport default Stats;"
+    }
+  ],
+  "43": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n\n    if (!course.title.toLowerCase().includes(search.toLowerCase())) return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}/>\n\n            <select\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)} />\n              Special Courses Only\n            </label>\n\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    }
+  ],
+  "44": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  // function resetFilters() {\n  //   setSearch(\"\");\n  //   setTypeFilter(\"all\");\n  //   setSpecialOnly(false);\n  // }\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n\n        <div className=\"courses-search\">\n          <label className=\"courses-search-label\" htmlFor=\"search\">\n            Search Courses\n          </label>\n\n          <div className=\"courses-search-controls\">\n            <input\n              className=\"courses-search-input\"\n              type=\"text\"\n              id=\"search\"\n              placeholder=\"Enter Course Title\"\n              value={search}\n              onChange={(event) => setSearch(event.target.value)}\n            />\n\n            <select\n              id=\"type-filter\"\n              className=\"courses-search-select\"\n              aria-label=\"Filter Courses By Price\"\n              value={typeFilter}\n              onChange={(event) => setTypeFilter(event.target.value)}>\n              <option value=\"all\">All Courses</option>\n              <option value=\"free\">Free Courses</option>\n              <option value=\"paid\">Paid Courses</option>\n            </select>\n\n            <label className=\"courses-special-filter\">\n              <input\n                type=\"checkbox\"\n                checked={specialOnly}\n                onChange={(event) => setSpecialOnly(event.target.checked)}\n              />\n              Special Courses Only\n            </label>\n\n            <button\n              className=\"courses-reset\"\n              type=\"button\"\n              onClick={() => {\n                setSearch(\"\");\n                setTypeFilter(\"all\");\n                setSpecialOnly(false);\n              }}\n              disabled={search === \"\" && typeFilter === \"all\" && !specialOnly}>\n              Reset\n            </button>\n          </div>\n        </div>\n\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "css",
+      "lang": "css",
+      "code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 180px auto auto;\n  align-items: stretch;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n@media (max-width: 900px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr) 200px;\n  }\n  .courses-special-filter {\n    grid-column: 1 / -1;\n  }\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .courses-special-filter {\n    white-space: normal;\n  }\n}\n.courses-reset {\n  padding: 10px 18px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.courses-reset:hover:not(:disabled) {\n  background-color: #1d4ed8;\n}\n.courses-reset:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n.courses-reset:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    }
+  ],
+  "45": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/App.css",
+      "lang": "css",
+      "code": ".courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}"
+    },
+    {
+      "file": "src/components/CoursesFilter.jsx",
+      "lang": "jsx",
+      "code": "import \"./courses-filter.css\";\n\nfunction CoursesFilter({\n  search,\n  setSearch,\n  typeFilter,\n  setTypeFilter,\n  specialOnly,\n  setSpecialOnly\n}) {\n  // console.log(props);\n  return (\n    <div className=\"courses-search\">\n      <label className=\"courses-search-label\" htmlFor=\"search\">\n        Search Courses\n      </label>\n\n      <div className=\"courses-search-controls\">\n        <input\n          className=\"courses-search-input\"\n          type=\"text\"\n          id=\"search\"\n          placeholder=\"Enter Course Title\"\n          value={search}\n          onChange={(event) => setSearch(event.target.value)}/>\n\n        <select\n          id=\"type-filter\"\n          className=\"courses-search-select\"\n          aria-label=\"Filter Courses By Price\"\n          value={typeFilter}\n          onChange={(event) => setTypeFilter(event.target.value)}>\n          <option value=\"all\">All Courses</option>\n          <option value=\"free\">Free Courses</option>\n          <option value=\"paid\">Paid Courses</option>\n        </select>\n\n        <label className=\"courses-special-filter\">\n          <input\n            type=\"checkbox\"\n            checked={specialOnly}\n            onChange={(event) => setSpecialOnly(event.target.checked)}/>\n          Special Courses Only\n        </label>\n\n        <button\n          className=\"courses-reset\"\n          type=\"button\"\n          onClick={() => {\n            setSearch(\"\");\n            setTypeFilter(\"all\");\n            setSpecialOnly(false);\n          }}\n          disabled={search === \"\" && typeFilter === \"all\" && !specialOnly}>\n          Reset\n        </button>\n      </div>\n    </div>\n  )\n}\n\nexport default CoursesFilter;"
+    },
+    {
+      "file": "src/components/courses-filter.css",
+      "lang": "css",
+      "code": ".courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 180px auto auto;\n  align-items: stretch;\n  gap: 12px;\n}\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n@media (max-width: 1000px) {\n  .courses-search-controls {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .courses-special-filter {\n    grid-column: auto;\n    white-space: normal;\n  }\n}\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n.courses-reset {\n  padding: 10px 18px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n.courses-reset:hover:not(:disabled) {\n  background-color: #1d4ed8;\n}\n.courses-reset:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n.courses-reset:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}"
+    }
+  ],
+  "46": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\nimport { Routes, Route } from \"react-router\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        <Routes>\n          <Route path=\"/\" element={<h2>Home Page</h2>} />\n          <Route path=\"/test\" element={<h2>Test Page</h2>} />\n        </Routes>\n\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/main.jsx",
+      "lang": "jsx",
+      "code": "import { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { BrowserRouter } from 'react-router'\nimport './index.css'\nimport App from './App.jsx'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <BrowserRouter>\n      <App />\n    </BrowserRouter>\n  </StrictMode>,\n)"
+    }
+  ],
+  "47": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport \"./App.css\";\nimport CourseCard from \"./components/CourseCard\";\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\nimport courses from \"./data/courses\";\nimport Stats from \"./components/CoursesStats\";\nimport Counter from \"./components/Counter\";\nimport NamePreview from \"./components/NamePreview\";\nimport CoursesFilter from \"./components/CoursesFilter\";\nimport { Routes, Route } from \"react-router\";\n\n// Import Pages\nimport Courses from \"./pages/Courses\";\nimport About from \"./pages/About\";\nimport Register from \"./pages/Register\";\n\nfunction App() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Header />\n      <main>\n\n        <Routes>\n          <Route path=\"/about\" element={<About />} />\n          <Route path=\"/courses\" element={<Courses />} />\n          <Route path=\"/register\" element={<Register />} />\n        </Routes>\n\n        <Stats courses={allFilteredCourses} />\n        <CoursesFilter\n          search={search}\n          setSearch={setSearch}\n          typeFilter={typeFilter}\n          setTypeFilter={setTypeFilter}\n          specialOnly={specialOnly}\n          setSpecialOnly={setSpecialOnly}\n        />\n        <div className=\"courses\" id=\"courses\">\n          {allFilteredCourses.map((course) => {\n            return <CourseCard key={course.id} {...course} />;\n          })}\n        </div>\n        <Counter />\n        <NamePreview />\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/pages/About.jsx",
+      "lang": "jsx",
+      "code": "function About() {\n  return <h2>About Page</h2>;\n}\n\nexport default About;"
+    },
+    {
+      "file": "src/pages/Register.jsx",
+      "lang": "jsx",
+      "code": "function Register() {\n  return <h2>Register Page</h2>;\n}\n\nexport default Register;"
+    },
+    {
+      "file": "src/pages/Courses.jsx",
+      "lang": "jsx",
+      "code": "function Courses() {\n  return <h2>Courses Page</h2>;\n}\n\nexport default Courses;"
+    },
+    {
+      "file": "src/components/layout/Navbar.jsx",
+      "lang": "jsx",
+      "code": "import { Link } from \"react-router\";\nfunction Navbar() {\n  return (\n    <nav className=\"site-nav\">\n      <Link to=\"/about\">About</Link>\n      <Link to=\"/courses\">Courses</Link>\n      <Link to=\"/register\">Register</Link>\n    </nav>\n  );\n}\nexport default Navbar;"
+    }
+  ],
+  "48": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "import \"./App.css\";\n\n// Import Layout\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\n// Import Pages\nimport { Routes, Route } from \"react-router\";\nimport Courses from \"./pages/Courses\";\nimport About from \"./pages/About\";\nimport Register from \"./pages/Register\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Routes>\n          <Route path=\"/\" element={<h1>Home Page</h1>} />\n          <Route path=\"/about\" element={<About />} />\n          <Route path=\"/courses\" element={<Courses />} />\n          <Route path=\"/register\" element={<Register />} />\n        </Routes>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/pages/Courses.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport CourseCard from \"../components/CourseCard\";\nimport courses from \"../data/courses\"\nimport Stats from \"../components/CoursesStats\";\nimport Counter from \"../components/Counter\";\nimport NamePreview from \"../components/NamePreview\";\nimport CoursesFilter from \"../components/CoursesFilter\";\n\nfunction Courses() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Stats courses={allFilteredCourses} />\n      <CoursesFilter\n        search={search}\n        setSearch={setSearch}\n        typeFilter={typeFilter}\n        setTypeFilter={setTypeFilter}\n        specialOnly={specialOnly}\n        setSpecialOnly={setSpecialOnly}\n      />\n      <div className=\"courses\" id=\"courses\">\n        {allFilteredCourses.map((course) => {\n          return <CourseCard key={course.id} {...course} />;\n        })}\n      </div>\n      <Counter />\n      <NamePreview />\n    </>\n  );\n}\nexport default Courses;"
+    }
+  ],
+  "49": [
+    {
+      "file": "src/pages/Courses.jsx",
+      "lang": "jsx",
+      "code": "import { useState } from \"react\";\nimport CourseCard from \"../components/CourseCard\";\nimport courses from \"../data/courses\"\nimport Stats from \"../components/CoursesStats\";\nimport Counter from \"../components/Counter\";\nimport NamePreview from \"../components/NamePreview\";\nimport CoursesFilter from \"../components/CoursesFilter\";\nimport \"./courses.css\";\n\nfunction Courses() {\n  const [search, setSearch] = useState(\"\");\n\n  const [typeFilter, setTypeFilter] = useState(\"all\");\n\n  const [specialOnly, setSpecialOnly] = useState(false);\n\n  const allFilteredCourses = courses.filter((course) => {\n    if (!course.title.toLowerCase().includes(search.toLowerCase()))\n      return false;\n\n    if (typeFilter === \"free\" && course.price !== 0) return false;\n\n    if (typeFilter === \"paid\" && course.price === 0) return false;\n\n    if (specialOnly && !course.isSpecial) return false;\n\n    return true;\n  });\n\n  return (\n    <>\n      <Stats courses={allFilteredCourses} />\n      <CoursesFilter\n        search={search}\n        setSearch={setSearch}\n        typeFilter={typeFilter}\n        setTypeFilter={setTypeFilter}\n        specialOnly={specialOnly}\n        setSpecialOnly={setSpecialOnly}\n      />\n      <div className=\"courses\" id=\"courses\">\n        {allFilteredCourses.map((course) => {\n          return <CourseCard key={course.id} {...course} />;\n        })}\n      </div>\n      <Counter />\n      <NamePreview />\n    </>\n  );\n}\nexport default Courses;"
+    },
+    {
+      "file": "src/pages/courses.css",
+      "lang": "css",
+      "code": ".course-stats {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 20px;\n  margin-bottom: 30px;\n}\n\n.course-stats-item {\n  padding: 24px;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  background-color: #fff;\n  text-align: center;\n}\n\n.course-stats-item span {\n  display: block;\n  margin-bottom: 8px;\n  color: #2563eb;\n  font-size: 36px;\n  font-weight: bold;\n}\n\n.course-stats-item p {\n  margin: 0;\n  color: #475569;\n  font-size: 16px;\n}\n\n.courses-search {\n  padding: 24px;\n  margin-bottom: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.courses-search-label {\n  display: block;\n  margin-bottom: 12px;\n  color: #0f172a;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.courses-search-controls {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 180px auto auto;\n  align-items: stretch;\n  gap: 12px;\n}\n\n.courses-search-input,\n.courses-search-select,\n.courses-special-filter {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 50px;\n  padding: 12px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.courses-search-select,\n.courses-special-filter {\n  cursor: pointer;\n}\n\n.courses-search-input::placeholder {\n  color: #64748b;\n}\n\n.courses-search-input:hover,\n.courses-search-select:hover,\n.courses-special-filter:hover {\n  border-color: #94a3b8;\n}\n\n.courses-search-input:focus,\n.courses-search-select:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.courses-special-filter {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.courses-special-filter input {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #2563eb;\n  cursor: pointer;\n}\n\n.courses-special-filter input:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n@media (max-width: 1000px) {\n  .courses-search-controls {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .courses-special-filter {\n    grid-column: auto;\n    white-space: normal;\n  }\n}\n\n@media (max-width: 600px) {\n  .courses-search-controls {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n.courses-reset {\n  padding: 10px 18px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.courses-reset:hover:not(:disabled) {\n  background-color: #1d4ed8;\n}\n\n.courses-reset:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n.courses-reset:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}\n.courses {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 24px;\n}\n.course-card {\n  position: relative;\n  min-width: 0;\n  padding: 24px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s;\n}\n\n.course-card:hover {\n  border-color: #93c5fd;\n  box-shadow: 0 12px 32px rgb(15 23 42 / 10%);\n}\n\n.course-card h3 {\n  margin: 0 0 12px;\n  padding-right: 85px;\n  color: #0f172a;\n  font-size: 24px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.course-card .lessons-count {\n  margin: 0 0 20px;\n  color: #64748b;\n  font-size: 14px;\n  line-height: 1.6;\n}\n\n/* Price And Challenges */\n.course-card .info {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding-top: 18px;\n  border-top: 1px solid #e2e8f0;\n}\n\n.course-card .info > span:first-child {\n  color: #2563eb;\n  font-size: 18px;\n  font-weight: 700;\n}\n\n.course-card .info > span:last-child {\n  color: #64748b;\n  font-size: 13px;\n}\n\n.course-card .info > .free {\n  padding: 5px 12px;\n  background-color: #dcfce7;\n  color: #15803d;\n  border-radius: 8px;\n  font-size: 13px;\n}\n\n/* Special Badge */\n.course-card .special {\n  position: absolute;\n  top: 24px;\n  right: 20px;\n  padding: 5px 10px;\n  background-color: #fef3c7;\n  color: #92400e;\n  border: 1px solid #fde68a;\n  border-radius: 8px;\n  font-size: 12px;\n  font-weight: 700;\n}\n\n/* Description Button */\n.course-card .description-toggle {\n  display: block;\n  width: 100%;\n  margin-top: 22px;\n  padding: 12px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #bfdbfe;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    color 0.2s,\n    border-color 0.2s;\n}\n\n.course-card .description-toggle:hover {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n.course-card .description-toggle:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n.course-card .description-toggle[aria-expanded=\"true\"] {\n  background-color: #2563eb;\n  color: #fff;\n  border-color: #2563eb;\n}\n\n/* Description */\n.course-card .course-description {\n  margin: 16px 0 0;\n  padding: 16px;\n  background-color: #f8fafc;\n  color: #475569;\n  border-left: 3px solid #2563eb;\n  border-radius: 0 10px 10px 0;\n  font-size: 14px;\n  line-height: 1.8;\n  overflow-wrap: anywhere;\n}\n.counter {\n  width: 100%;\n  max-width: 440px;\n  box-sizing: border-box;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n  text-align: center;\n}\n\n.counter .counter-value {\n  margin: 0 0 24px;\n  padding: 24px 12px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 36px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  overflow-wrap: anywhere;\n}\n\n.counter .counter-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.counter .counter-actions button {\n  flex: 1 1 100px;\n  padding: 12px 16px;\n  border: 1px solid transparent;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition:\n    background-color 0.2s,\n    border-color 0.2s;\n}\n\n.counter .counter-actions button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}\n\n/* Increase */\n.counter .counter-increase {\n  background-color: #2563eb;\n  color: #fff;\n}\n\n.counter .counter-increase:hover {\n  background-color: #1d4ed8;\n}\n\n/* Decrease */\n.counter .counter-decrease {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}\n\n.counter .counter-decrease:hover {\n  background-color: #ffe4e6;\n}\n\n/* Show And Hide */\n.counter .counter-toggle {\n  background-color: #f1f5f9;\n  color: #475569;\n  border-color: #e2e8f0;\n}\n\n.counter .counter-toggle:hover {\n  background-color: #e2e8f0;\n}\n\n.counter .counter-value.positive {\n  background-color: #f0fdf4;\n  color: #15803d;\n  border-color: #bbf7d0;\n}\n\n.counter .counter-value.negative {\n  background-color: #fff1f2;\n  color: #be123c;\n  border-color: #fecdd3;\n}\n\n.counter .counter-value.zero {\n  background-color: #eff6ff;\n  color: #2563eb;\n  border-color: #dbeafe;\n}\n\n.counter .counter-reset {\n  background-color: #ede9fe;\n  color: #6d28d9;\n  border-color: #ddd6fe;\n}\n\n.counter .counter-reset:hover {\n  background-color: #ddd6fe;\n}\n\n.counter .counter-actions button:disabled {\n  background-color: #f1f5f9;\n  color: #94a3b8;\n  border-color: #e2e8f0;\n  cursor: not-allowed;\n}\n.name-preview {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 440px;\n  margin: 30px auto;\n  padding: 28px;\n  background-color: #fff;\n  border: 1px solid #e2e8f0;\n  border-top: 4px solid #2563eb;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(15 23 42 / 5%);\n}\n\n.name-preview h3 {\n  margin: 0 0 24px;\n  color: #0f172a;\n  font-size: 22px;\n}\n\n.name-preview label {\n  display: block;\n  margin-bottom: 10px;\n  color: #475569;\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.name-preview input {\n  box-sizing: border-box;\n  width: 100%;\n  padding: 13px 16px;\n  background-color: #f8fafc;\n  color: #0f172a;\n  border: 1px solid #cbd5e1;\n  border-radius: 10px;\n  font: inherit;\n  transition:\n    border-color 0.2s,\n    box-shadow 0.2s,\n    background-color 0.2s;\n}\n\n.name-preview input::placeholder {\n  color: #64748b;\n}\n\n.name-preview input:focus {\n  outline: none;\n  background-color: #fff;\n  border-color: #2563eb;\n  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);\n}\n\n.name-preview .name-preview-message {\n  margin: 20px 0;\n  padding: 20px 16px;\n  background-color: #eff6ff;\n  color: #2563eb;\n  border: 1px solid #dbeafe;\n  border-radius: 12px;\n  font-size: 20px;\n  font-weight: 600;\n  line-height: 1.6;\n  text-align: center;\n  overflow-wrap: anywhere;\n}\n\n.name-preview button {\n  width: 100%;\n  padding: 12px 16px;\n  background-color: #2563eb;\n  color: #fff;\n  border: 1px solid #2563eb;\n  border-radius: 10px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\n.name-preview button:hover {\n  background-color: #1d4ed8;\n}\n\n.name-preview button:focus-visible {\n  outline: 3px solid #93c5fd;\n  outline-offset: 3px;\n}"
+    }
+  ],
+  "50": [
+    {
+      "file": "src/App.jsx",
+      "lang": "jsx",
+      "code": "// Import Layout\nimport Header from \"./components/layout/Header\";\nimport Footer from \"./components/layout/Footer\";\n\n// Import Pages\nimport { Routes, Route } from \"react-router\";\nimport Courses from \"./pages/Courses\";\nimport About from \"./pages/About\";\nimport Register from \"./pages/Register\";\nimport Home from \"./pages/Home\";\n\nfunction App() {\n  return (\n    <>\n      <Header />\n      <main>\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n          <Route path=\"/courses\" element={<Courses />} />\n          <Route path=\"/register\" element={<Register />} />\n        </Routes>\n      </main>\n      <Footer />\n    </>\n  );\n}\n\nexport default App;"
+    },
+    {
+      "file": "src/pages/Home.jsx",
+      "lang": "jsx",
+      "code": "function Home() {\n  return <h2>Home Page</h2>;\n}\n\nexport default Home;"
+    },
+    {
+      "file": "src/components/layout/Navbar.jsx",
+      "lang": "jsx",
+      "code": "import { NavLink } from \"react-router\";\nfunction Navbar() {\n  return (\n    <nav className=\"site-nav\">\n      <NavLink to=\"/\">Home</NavLink>\n      <NavLink to=\"/about\">About</NavLink>\n      <NavLink to=\"/courses\">Courses</NavLink>\n      <NavLink to=\"/register\">Register</NavLink>\n    </nav>\n  );\n}\nexport default Navbar;"
+    },
+    {
+      "file": "src/index.css",
+      "lang": "css",
+      "code": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\nbody {\n  margin: 0;\n  font-family: Arial, Helvetica, sans-serif;\n}\nmain {\n  width: 100%;\n  max-width: 1200px;\n  margin-inline: auto;\n  padding: 40px 24px;\n  flex: 1;\n}\n.site-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 24px;\n  padding: 24px max(24px, calc((100% - 1152px) / 2));\n  background-color: #0f172a;\n  border-bottom: 3px solid #2563eb;\n}\n.site-logo {\n  color: #f8fafc;\n  font-size: 24px;\n  font-weight: bold;\n  letter-spacing: -1px;\n  text-decoration: none;\n}\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.site-nav a {\n  padding: 10px 16px;\n  color: #cbd5e1;\n  border-radius: 8px;\n  transition:\n    background-color 0.2s,\n    color 0.2s;\n  text-decoration: none;\n}\n.site-nav a:hover {\n  color: white;\n  background-color: #1e3a5f;\n}\n.site-nav a.active {\n  background-color: #2563eb;\n  color: white;\n}\n@media (max-width: 600px) {\n  .site-header {\n    flex-direction: column;\n    text-align: center;\n  }\n  .site-nav {\n    justify-content: center;\n  }\n}\n.site-footer {\n  padding: 32px 24px;\n  color: #cbd5e1;\n  background-color: #0f172a;\n  text-align: center;\n}\n.site-footer strong {\n  color: #f8fafc;\n  font-size: 20px;\n}\n.site-footer p {\n  margin: 12px 0 20px;\n  color: #94a3b8;\n  font-size: 14px;\n  letter-spacing: 1px;\n}\n.site-footer small {\n  color: #94a3b8;\n}"
+    }
+  ]
 }
