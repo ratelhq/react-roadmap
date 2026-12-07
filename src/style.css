@@ -223,13 +223,19 @@ h1 .sq{flex:none;width:9px;height:9px;background:var(--olive);border-radius:2px;
 .side .rail a .pt{width:26px;height:3px;border-radius:99px;background:var(--line-soft);overflow:hidden}
 .side .rail a .pt i{display:block;height:100%;background:var(--olive);border-radius:99px}
 .side .rail a.on .pt i{background:var(--blue)}
-.side-card{margin-top:auto;background:var(--olive-soft);border-radius:14px;padding:13px 14px}
-.side-card .sc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
-.side-card .sc-top span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive-ink)}
-.side-card .sc-top b{font-size:17px;font-weight:700;color:var(--olive-ink)}
-.side-card .pbar{margin:0 0 7px;background:var(--paper)}
-.side-card .pbar i{background:var(--olive-deep)}
-.side-card small{font-size:11.5px;color:var(--olive-ink);opacity:.85}
+.side-card{margin-top:auto;border-top:1px solid var(--line);padding:14px 4px 4px}
+.side-card .sc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.side-card .sc-top span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side-card .sc-top b{font-size:11px;font-weight:600;color:var(--faint)}
+.side-card .sc-num{display:flex;align-items:baseline;gap:6px;margin-bottom:10px;font-family:"Patrick Hand",sans-serif;line-height:1}
+.side-card .sc-num em{font-style:normal;font-size:40px;color:var(--ink)}
+.side-card .sc-num i{font-style:normal;font-size:18px;color:var(--faint)}
+.side-card .tally{display:flex;gap:6px;align-items:flex-end;margin-bottom:10px}
+.side-card .tally .tg{display:flex;gap:2px;align-items:flex-end;min-width:0}
+.side-card .tally u{display:block;flex:1;min-width:0;height:14px;background:var(--line);border-radius:1px;text-decoration:none;transition:background .3s,height .3s}
+.side-card .tally u:nth-child(3n+2){height:12px}
+.side-card .tally u.on{background:var(--ink);height:18px}
+.side-card small{font-size:11.5px;color:var(--faint)}
 
 /* ---------- v5.1 sidebar fixes ---------- */
 .side{position:sticky;top:12px;align-self:start;height:calc(100vh - 24px);overflow-y:auto}

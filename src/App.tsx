@@ -503,8 +503,20 @@ export default function App() {
               <span>{t('courseProgress')}</span>
               <b className="ltr">{pct}%</b>
             </div>
-            <div className="pbar">
-              <i style={{ width: `${pct}%` }} />
+            <div className="sc-num ltr">
+              <em>{totalDone}</em>
+              <i>/ {total}</i>
+            </div>
+            <div className="tally ltr" aria-hidden="true">
+              {sections.map((sec, si) => (
+                <span className="tg" key={si} style={{ flex: sec.episodeRange[1] - sec.episodeRange[0] + 1 }}>
+                  {episodes
+                    .filter((e) => e.episode >= sec.episodeRange[0] && e.episode <= sec.episodeRange[1])
+                    .map((e) => (
+                      <u key={e.episode} className={done.has(e.episode) ? 'on' : ''} />
+                    ))}
+                </span>
+              ))}
             </div>
             <small>{t('lessonsOf', { done: totalDone, total })}</small>
           </div>
