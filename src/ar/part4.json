@@ -687,5 +687,169 @@
       "أضفنا قاعدة .site-nav a.active ليظهر الرابط الحالي أزرق بنص أبيض",
       "نقلنا تنسيقات header وfooter وbody وmain إلى index.css وراجعنا الصفحات الأربع"
     ]
+  },
+  "51": {
+    "title": "إنشاء صفحة Not Found",
+    "summary": "نضيف صفحة 404 للروابط اللي مفيش لها route. ننشئ صفحة NotFound ونربطها بـ route بعلامة النجمة (path=\"*\") في آخر الـ Routes، وفيها لينك يرجع للصفحة الرئيسية.",
+    "topics": [
+      {
+        "title": "المشكلة",
+        "detail": "لو حد كتب مسار مش موجود، مثلاً /zero، مفيش حاجة مفيدة بتظهر. المفروض تظهر صفحة Not Found تقول إن الصفحة دي مش موجودة."
+      },
+      {
+        "title": "صفحة NotFound",
+        "detail": "صفحة جديدة pages/NotFound.jsx بنفس طريقة أي function component مع export default. ترجع div بالـ class اسمه not-found فيه h1 بنص 404 وh2 بنص Page Not Found وفقرة قصيرة وLink من React Router يرجع للصفحة الرئيسية (ممكن كمان يروح للكورسات)."
+      },
+      {
+        "title": "استيرادها بنفس الترتيب",
+        "detail": "في App.jsx نستورد الصفحة بعد الباقي وبنفس ترتيب الموقع: Home ثم About ثم Courses ثم Register ثم NotFound."
+      },
+      {
+        "title": "الـ route بعلامة النجمة",
+        "detail": "المسار wildcard أي path=\"*\". معناه أي لينك غير اللي اتعرفت قبل كده يروح لصفحة NotFound. علشان كده بنكتبه في آخر الـ routes بعد الـ routes الحقيقية."
+      },
+      {
+        "title": "التجربة",
+        "detail": "كل الروابط الحقيقية لسه شغالة. تغيير لينك register إلى /zero يفتح صفحة 404 واللينك اللي فيها يرجع للصفحة الرئيسية. تنسيقات الـ 404 كانت جاهزة في الـ CSS علشان الصفحة تبان."
+      }
+    ],
+    "instructorExamples": [
+      "pages/NotFound.jsx: <div className=\"not-found\"><h1>404</h1><h2>Page Not Found</h2> ... <Link to=\"/\">Go To Home Page</Link></div>.",
+      "App.jsx: <Route path=\"*\" element={<NotFound />} /> بعد route الـ Register."
+    ],
+    "projectSteps": [
+      "أنشأنا pages/NotFound.jsx بعنوان 404 ورسالة وLink للصفحة الرئيسية",
+      "استوردنا NotFound في App.jsx بعد Register وحافظنا على ترتيب الصفحات",
+      "أضفنا <Route path=\"*\" element={<NotFound />} /> كآخر route",
+      "جربنا رابط غلط مثل /zero واللينك اللي يرجع للرئيسية"
+    ]
+  },
+  "52": {
+    "title": "إنشاء أكثر من Layout باستخدام Outlet",
+    "summary": "نتعلم الـ layout routes مع Outlet. مكوّن MasterLayout (فيه Header وmain وFooter) يغلّف الصفحات اللي محتاجة الشكل الكامل، ومكوّن SimpleLayout (Header وmain من غير Footer) يغلّف صفحة Register وصفحة الـ 404. وApp.jsx مش بيكرر الـ Header والـ Footer.",
+    "topics": [
+      {
+        "title": "يعني إيه Layout",
+        "detail": "الـ layout هو هيكل الموقع: header وfooter وsidebar وnavigation ومحتوى. وممكن يتغير من صفحة لصفحة. صفحة 404 أو صفحة تسجيل الدخول ممكن ماتحتاجش الـ header والـ footer، وصفحة الدخول ممكن تبقى فورم في نص الشاشة بس. ده layout تاني مختلف عن الرئيسي."
+      },
+      {
+        "title": "مكوّن MasterLayout",
+        "detail": "ملف مكوّن عادي components/layout/MasterLayout.jsx. يرجع Header فوق وعنصر main وFooter تحت. وجوه main نعرض Outlet المستوردة من react-router."
+      },
+      {
+        "title": "الـ Outlet",
+        "detail": "الـ Outlet زي slot: محتوى الصفحة المطابقة بيتعرض مكان الـ Outlet. الـ layout بيدّي الـ header والـ main والـ footer ومحتوى الصفحة يظهر جواه."
+      },
+      {
+        "title": "استخدام الـ layout في الـ Routes",
+        "detail": "Route فيه element={<MasterLayout />} من غير path بيغلّف باقي الـ routes جواه. الـ routes مبقتش بتتعرض مباشرة تحت main في App، فبنشيل Header وmain وFooter من App.jsx. لو فضلوا هتظهر الصفحة بـ header مرتين."
+      },
+      {
+        "title": "layout تاني",
+        "detail": "SimpleLayout بنفس الفكرة بـ Header وmain بس. بيغلّف /register وroute النجمة. وMasterLayout يغلّف Home وAbout وCourses. المدرّس شال الـ header لحظة علشان يوري الفرق وبعدين رجّعه علشان الزائر يقدر يتنقل."
+      },
+      {
+        "title": "الـ layouts مكوّنات",
+        "detail": "نقل الأجزاء المشتركة من App إلى مكوّنات layout بيخلي App.jsx قصير ومنظم. نفس فكرة المكوّنات: كل ما تتعلم حاجة جديدة المشروع بيبقى أنضف."
+      }
+    ],
+    "instructorExamples": [
+      "MasterLayout.jsx: <><Header /><main><Outlet /></main><Footer /></>.",
+      "SimpleLayout.jsx: <><Header /><main><Outlet /></main></>.",
+      "App.jsx: <Route element={<MasterLayout />}> فيه /, /about, /courses، و<Route element={<SimpleLayout />}> فيه /register وpath=\"*\"."
+    ],
+    "projectSteps": [
+      "أنشأنا components/layout/MasterLayout.jsx بـ Header وmain فيه Outlet وFooter",
+      "شلنا الـ Header وmain والـ Footer من App.jsx وشلنا استيراد Header وFooter",
+      "غلّفنا Home وAbout وCourses بـ Route فيه element={<MasterLayout />}",
+      "أنشأنا SimpleLayout.jsx بـ Header وmain فيه Outlet (من غير Footer)",
+      "غلّفنا Register وroute صفحة NotFound بـ Route فيه element={<SimpleLayout />}",
+      "تأكدنا إن Register وصفحة 404 من غير footer وإن كل صفحة ليها header واحد"
+    ]
+  },
+  "53": {
+    "title": "الـ Dynamic Routes ومعاملات الـ URL",
+    "summary": "نشرح الـ dynamic routes. مسار فيه :id (/courses/:id) يطابق كل كورس، و useParams من React Router ترجع object فيه الـ id من الـ URL. كل كارت كورس ياخد لينك View Course لرابطه الخاص، وصفحة CourseDetails جديدة تطبع الـ id.",
+    "topics": [
+      {
+        "title": "Static و dynamic routes",
+        "detail": "الـ routes اللي فاتت static: /courses دايماً صفحة الكورسات و/about صفحة About. الـ dynamic route بيتغير بقيمة في الرابط. نفس الفكرة في PHP: product.php?id=100 يعرض المنتج 100 وتغيير 100 إلى 120 يعرض المنتج 120. الصفحة واحدة والبيانات بتتغير مع الـ URL."
+      },
+      {
+        "title": "لينك View Course",
+        "detail": "في كارت الكورس بنشيل زر الـ description والـ useState والفقرة. ونضيف Link من React Router بنص View Course وهدفه /courses/ وبعده id الكورس بـ template string. الـ id كان موجود في الكارت لنفس الغرض."
+      },
+      {
+        "title": "الـ dynamic route",
+        "detail": "في App.jsx ننسخ route الكورسات ونكتبه /courses/:id. الجزء بعد النقطتين اسم parameter وبيتغير من كورس لكورس."
+      },
+      {
+        "title": "صفحة CourseDetails",
+        "detail": "صفحة جديدة pages/CourseDetails.jsx بنستوردها في App.jsx ونربطها بـ /courses/:id جوه routes الـ MasterLayout. في الأول بتطبع نص تجريبي."
+      },
+      {
+        "title": "useParams",
+        "detail": "ترجع useParams object فيه الـ dynamic parameters للـ URL الحالي. المفتاح هو الاسم المكتوب في الـ route أي id والقيمة من اللينك مثلاً 6. المدرّس بيطبعها في الـ console علشان يثبت إنها object."
+      },
+      {
+        "title": "استخدام الـ id",
+        "detail": "بما إنها object بنعمل لها destructuring: const { id } = useParams(). الصفحة بتعرض دلوقتي This Course Id Is: 6. بالـ id ده الدرس الجاي بيلاقي الكورس ويعرض تفاصيله، نفس خطوات مثال PHP."
+      }
+    ],
+    "instructorExamples": [
+      "App.jsx: <Route path=\"/courses/:id\" element={<CourseDetails />} /> جوه route الـ MasterLayout.",
+      "Card.jsx: <Link to={`/courses/${id}`}>View Course</Link>.",
+      "CourseDetails.jsx: const { id } = useParams(); return <h1>This Course Id Is: {id}</h1>."
+    ],
+    "projectSteps": [
+      "شلنا زر الـ description والفقرة والـ useState من كارت الكورس",
+      "أضفنا Link بنص View Course إلى /courses/ ومعاه id الكارت",
+      "أضفنا route المسار /courses/:id في App.jsx جوه routes الـ MasterLayout",
+      "أنشأنا pages/CourseDetails.jsx واستوردناها في App.jsx",
+      "نادينا useParams وطبعناها في الـ console علشان نتأكد إنها object ثم طبعنا الـ id",
+      "دسنا على كارت وتأكدنا إن الـ URL والـ id المطبوع متطابقين (مثلاً /courses/6)"
+    ]
+  },
+  "54": {
+    "title": "عرض تفاصيل الكورس بالـ ID",
+    "summary": "نلاقي الكورس اللي بيطابق الـ id في الـ URL ونعرض بياناته. نستورد مصفوفة الكورسات في CourseDetails، و find ترجع الكورس اللي id بتاعه يساوي Number(id)، ونعمل destructuring للـ title والـ description ونطبعهم. باقي الصفحة تدريب.",
+    "topics": [
+      {
+        "title": "الهدف",
+        "detail": "نستورد كل الكورسات ونلاقي الكورس اللي الـ id بتاعه يساوي id الصفحة اللي اتفتحت ونعرض بياناته. وفي آخر الدرس أفكار تدريب."
+      },
+      {
+        "title": "الـ id نوعه string",
+        "detail": "الـ id اللي بترجعه useParams نوعه string، فنوعه مهم وقت المقارنة. وأرقام الكورسات في البيانات numbers."
+      },
+      {
+        "title": "استيراد البيانات",
+        "detail": "import courses من ملف البيانات. المسار بيبدأ من فولدر pages فلازم نطلع خطوة (../data/courses). وconsole.log لأول عنصر يوري كائن كورس HTML."
+      },
+      {
+        "title": "إيجاد الكورس",
+        "detail": "courses.find بتمشي على الكورسات وترجع الكورس اللي course.id بتاعه يساوي Number(id). و Number بتحوّل الـ id من string لرقم. بتجرب كورس HTML ثم اللي بعده لحد ما توصل للمطابق مثلاً كورس GitHub اللي id بتاعه 6."
+      },
+      {
+        "title": "عرض البيانات",
+        "detail": "نطبع كائن الكورس للتأكد إنه الصح، وبعدين destructuring: const { title, description } = course. الصفحة ترجع div بالـ class اسمه course-details فيه h1 بالـ title وفقرة بالـ description."
+      },
+      {
+        "title": "تدريب",
+        "detail": "المدرّس بيوقف الدرس هنا لأن الباقي مفيهوش مفهوم جديد. ده تدريب على الـ destructuring: اطبع خصائص أكتر وزوّد بيانات (حقول أو كورسات) وابني هيكل الصفحة. نسخته هو، بـ CSS وحقول بيانات زيادة، منشورة مع كود الدرس."
+      }
+    ],
+    "instructorExamples": [
+      "CourseDetails.jsx: const course = courses.find((course) => course.id === Number(id)); const { title, description } = course;",
+      "Return: <div className=\"course-details\"><h1>{title}</h1><p>{description}</p></div>.",
+      "النسخة المحدثة بعد الدرس: course-details.css وحقول زيادة في data/courses.js (level وrequirements وdescription)."
+    ],
+    "projectSteps": [
+      "استوردنا مصفوفة الكورسات في CourseDetails.jsx بـ ../data/courses",
+      "قرأنا الـ id بـ useParams وتأكدنا إن نوعه string",
+      "استخدمنا courses.find مع Number(id) علشان نجيب الكورس المطابق",
+      "طبعنا الكورس وعملنا destructuring للـ title والـ description وعرضناهم في div اسمه course-details",
+      "فتحنا كذا كارت وتأكدنا إن كل صفحة بتعرض كورسها"
+    ]
   }
 }

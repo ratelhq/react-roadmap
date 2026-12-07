@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 50,
-    "totalDurationSeconds": 20989,
+    "episodeCount": 54,
+    "totalDurationSeconds": 22476,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -56,7 +56,7 @@
       "name": "Routing",
       "episodeRange": [
         46,
-        50
+        54
       ]
     }
   ],
@@ -2039,6 +2039,194 @@
         "Switched the navbar links from Link to NavLink for /, /about, /courses and /register",
         "Added the .site-nav a.active rule so the current link is blue with white text",
         "Moved the header, footer, body and main styles into index.css and checked all four pages"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 51,
+      "title": "Create Not Found Page",
+      "section": "Routing",
+      "videoId": "hcuNhzI3w7E",
+      "url": "https://www.youtube.com/watch?v=hcuNhzI3w7E",
+      "duration": "3:08",
+      "summary": "Adds a 404 page for URLs that match no route. A NotFound page is created and connected with a wildcard route (path=\"*\") placed last in the Routes, with a link back to the home page.",
+      "topics": [
+        {
+          "title": "The problem",
+          "detail": "If someone types a path that does not exist, for example /zero, nothing useful shows. The expected behaviour is a Not Found page that tells the visitor the page does not exist."
+        },
+        {
+          "title": "The NotFound page",
+          "detail": "A new page, pages/NotFound.jsx, written like any other function component with export default. It returns a div with the class not-found, an h1 with 404, an h2 with Page Not Found, a short paragraph, and a Link from React Router that goes back to the home page (it could also go to Courses)."
+        },
+        {
+          "title": "Importing it in the same order",
+          "detail": "In App.jsx the page is imported after the others and follows the same order as the site: Home, About, Courses, Register, then NotFound."
+        },
+        {
+          "title": "The wildcard route",
+          "detail": "The route path is a wildcard, path=\"*\". It means any link other than the ones already defined goes to the NotFound page. Because of that it is written last, after the real routes."
+        },
+        {
+          "title": "Testing",
+          "detail": "All real links still work. Changing the register link to /zero opens the 404 page, and its link takes the visitor to the home page. The 404 styles were already prepared in the CSS so the page is visible."
+        }
+      ],
+      "instructorExamples": [
+        "pages/NotFound.jsx: <div className=\"not-found\"><h1>404</h1><h2>Page Not Found</h2> ... <Link to=\"/\">Go To Home Page</Link></div>.",
+        "App.jsx: <Route path=\"*\" element={<NotFound />} /> after the Register route."
+      ],
+      "projectSteps": [
+        "Created pages/NotFound.jsx with the 404 heading, a message and a Link to the home page",
+        "Imported NotFound in App.jsx after Register and kept the same page order",
+        "Added <Route path=\"*\" element={<NotFound />} /> as the last route",
+        "Tested a wrong URL such as /zero and the link back to Home"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 52,
+      "title": "Create Multiple Layouts With Outlet",
+      "section": "Routing",
+      "videoId": "oegzMtaMz8w",
+      "url": "https://www.youtube.com/watch?v=oegzMtaMz8w",
+      "duration": "8:12",
+      "summary": "Introduces layout routes with Outlet. A MasterLayout component (Header, main, Footer) wraps the pages that need the full layout, and a SimpleLayout (Header and main, no Footer) wraps the Register page and the 404 page. App.jsx no longer repeats the Header and Footer.",
+      "topics": [
+        {
+          "title": "What a layout is",
+          "detail": "The layout is the structure of the site: header, footer, sidebar, navigation and content. It can change from page to page. A 404 page or a login page may not need the header and footer, and a login page may be just a form in the middle of the screen. That is a second layout, different from the main one."
+        },
+        {
+          "title": "MasterLayout component",
+          "detail": "A normal component file, components/layout/MasterLayout.jsx. It returns Header on top, a main element, and Footer at the bottom. Inside main it renders Outlet, imported from react-router."
+        },
+        {
+          "title": "Outlet",
+          "detail": "Outlet works like a slot: the content of the matched page is rendered where the Outlet is. The layout supplies the header, main and footer, and the page content appears inside it."
+        },
+        {
+          "title": "Using the layout in the Routes",
+          "detail": "A Route with element={<MasterLayout />} and no path wraps the other routes inside it. The routes are no longer rendered directly under main in App, so Header, main and Footer are removed from App.jsx. If they stayed, the page would show two headers."
+        },
+        {
+          "title": "A second layout",
+          "detail": "SimpleLayout has the same idea with Header and main only. It wraps /register and the wildcard route. MasterLayout wraps Home, About and Courses. The instructor briefly removes the header to show the difference, then puts it back so the visitor can still navigate."
+        },
+        {
+          "title": "Layouts are components",
+          "detail": "Moving the shared parts out of App into layout components keeps App.jsx short and organized. It is the same component idea as before: the more you learn, the cleaner the project gets."
+        }
+      ],
+      "instructorExamples": [
+        "MasterLayout.jsx: <><Header /><main><Outlet /></main><Footer /></>.",
+        "SimpleLayout.jsx: <><Header /><main><Outlet /></main></>.",
+        "App.jsx: <Route element={<MasterLayout />}> with /, /about, /courses, and <Route element={<SimpleLayout />}> with /register and path=\"*\"."
+      ],
+      "projectSteps": [
+        "Created components/layout/MasterLayout.jsx with Header, main with Outlet, and Footer",
+        "Removed the Header, main and Footer from App.jsx and the Header and Footer imports",
+        "Wrapped Home, About and Courses in a Route with element={<MasterLayout />}",
+        "Created SimpleLayout.jsx with Header and main with Outlet (no Footer)",
+        "Wrapped Register and the NotFound wildcard route in a Route with element={<SimpleLayout />}",
+        "Checked that Register and the 404 page have no footer and every page has one header"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 53,
+      "title": "Dynamic Routes And URL Params",
+      "section": "Routing",
+      "videoId": "-ftWdzsY4C4",
+      "url": "https://www.youtube.com/watch?v=-ftWdzsY4C4",
+      "duration": "7:42",
+      "summary": "Explains dynamic routes. A route path with :id (/courses/:id) matches every course, and useParams from React Router returns an object with the id from the URL. Each course card gets a View Course link to its own URL, and a new CourseDetails page prints the id.",
+      "topics": [
+        {
+          "title": "Static and dynamic routes",
+          "detail": "The routes so far are static: /courses always shows the Courses page and /about the About page. A dynamic route changes with a value in the link. The same idea exists in PHP: product.php?id=100 shows product 100, and changing 100 to 120 shows product 120. The page is one, the data changes with the URL."
+        },
+        {
+          "title": "The View Course link",
+          "detail": "In the course card the description button, its useState and the description paragraph are removed. A Link from React Router is added with the text View Course and the target /courses/ followed by the course id, written with a template string. The card id was already in the card for this purpose."
+        },
+        {
+          "title": "The dynamic route",
+          "detail": "In App.jsx a copy of the courses route is written as /courses/:id. The part after the colon is a parameter name, and it changes from course to course."
+        },
+        {
+          "title": "The CourseDetails page",
+          "detail": "A new page pages/CourseDetails.jsx, imported in App.jsx and connected to /courses/:id inside the MasterLayout routes. At first it prints a test text."
+        },
+        {
+          "title": "useParams",
+          "detail": "useParams returns an object with the dynamic parameters of the current URL. The key is the name written in the route, id, and the value comes from the link, for example 6. The instructor logs it to the console to prove it is an object."
+        },
+        {
+          "title": "Using the id",
+          "detail": "Since it is an object, it is destructured: const { id } = useParams(). The page now shows This Course Id Is: 6. With this id the next lesson finds the course and shows its details, the same flow as the PHP example."
+        }
+      ],
+      "instructorExamples": [
+        "App.jsx: <Route path=\"/courses/:id\" element={<CourseDetails />} /> inside the MasterLayout route.",
+        "Card.jsx: <Link to={`/courses/${id}`}>View Course</Link>.",
+        "CourseDetails.jsx: const { id } = useParams(); return <h1>This Course Id Is: {id}</h1>."
+      ],
+      "projectSteps": [
+        "Removed the description button, paragraph and useState from the course card",
+        "Added a Link with the text View Course to /courses/ plus the card id",
+        "Added the route /courses/:id in App.jsx inside the MasterLayout routes",
+        "Created pages/CourseDetails.jsx and imported it in App.jsx",
+        "Called useParams, logged it to confirm it is an object, and printed the id",
+        "Clicked a card and checked that the URL and the printed id match (for example /courses/6)"
+      ],
+      "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 54,
+      "title": "Display Course Details By ID",
+      "section": "Routing",
+      "videoId": "G9DVQsgqXmc",
+      "url": "https://www.youtube.com/watch?v=G9DVQsgqXmc",
+      "duration": "5:45",
+      "summary": "Finds the course that matches the id in the URL and shows its data. The courses array is imported into CourseDetails, find returns the course whose id equals Number(id), and the title and description are destructured and printed. The rest of the page is left as practice.",
+      "topics": [
+        {
+          "title": "The goal",
+          "detail": "Import all the courses, find the one whose id equals the id of the page that was opened, and display its data. There are practice ideas for the learner at the end."
+        },
+        {
+          "title": "The id is a string",
+          "detail": "The id from useParams is a string, so its type matters when comparing. Course ids in the data are numbers."
+        },
+        {
+          "title": "Importing the data",
+          "detail": "import courses from the data file. The path starts from the pages folder, so one step up is needed (../data/courses). A console.log of the first item shows the HTML course object."
+        },
+        {
+          "title": "Finding the course",
+          "detail": "courses.find walks over the courses and returns the course whose course.id equals Number(id). Number converts the string id to a number. It tries the HTML course, then the next ones, until it reaches the match, for example the GitHub course with id 6."
+        },
+        {
+          "title": "Showing the data",
+          "detail": "The course object is logged to check it is the right one, then destructured: const { title, description } = course. The page returns a div with the class course-details, an h1 with the title and a paragraph with the description."
+        },
+        {
+          "title": "Practice",
+          "detail": "The instructor stops the lesson here because the rest has no new concept. It is practice for destructuring: print more properties, add more data (more fields or more courses) and build the page structure. His own version, with CSS and extra data fields, is published with the lesson code."
+        }
+      ],
+      "instructorExamples": [
+        "CourseDetails.jsx: const course = courses.find((course) => course.id === Number(id)); const { title, description } = course;",
+        "Return: <div className=\"course-details\"><h1>{title}</h1><p>{description}</p></div>.",
+        "Updated version after the lesson: course-details.css and extra fields in data/courses.js (level, requirements, description)."
+      ],
+      "projectSteps": [
+        "Imported the courses array into CourseDetails.jsx with ../data/courses",
+        "Read the id with useParams and checked its type is a string",
+        "Used courses.find with Number(id) to get the matching course",
+        "Logged the course, destructured title and description, and rendered them in a course-details div",
+        "Opened several course cards and checked each page shows its own course"
       ],
       "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
     }

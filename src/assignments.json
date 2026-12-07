@@ -851,5 +851,123 @@
       }
     ],
     "from": 40
+  },
+  {
+    "slug": "routing-pages-and-layouts",
+    "from": 46,
+    "to": 52,
+    "section": 6,
+    "tasks": [
+      {
+        "ar": [
+          "كمل على تطبيق الكورسات من آخر تكليف في قسم الفلاتر ونفذ تكليفات القسم ده بالترتيب",
+          "استخدم نفس src/data/courses.js من غير تغيير البيانات وكل صفحة تحتاجها تستورد من الملف نفسه",
+          "خلي الصفحة الرئيسية تعرض اختيارين Explore Courses و Open Study Plan بدل ما تعرض قائمة الكورسات",
+          "انقل الفلاتر الأربعة والنتائج والإحصائيات و CourseWelcome لصفحة /courses وخلي كل الوظائف السابقة شغالة بما فيها Practice Plan و Reset Filters",
+          "اعمل صفحة /study-plan فيها ثلاث خطوات للمذاكرة ورابط يرجع لصفحة الكورسات من غير إضافة عداد",
+          "خلي التنقل من الروابط وشعار الموقع من غير إعادة تحميل الصفحة ومتكررش Header أو Footer داخل الصفحات",
+          "جرب التنقل وزر الرجوع في المتصفح واتأكد إن الكروت والفلاتر مش ظاهرين في الرئيسية أو خطة المذاكرة"
+        ],
+        "en": [
+          "Continue on the courses app from the last assignment in the filters section, and do this section's assignments in order",
+          "Use the same src/data/courses.js without changing the data, and every page that needs it imports from the same file",
+          "Make the home page show two choices, Explore Courses and Open Study Plan, instead of the courses list",
+          "Move the four filters, the results, the stats and CourseWelcome to the /courses page, and keep all earlier features working, including Practice Plan and Reset Filters",
+          "Create a /study-plan page with three study steps and a link back to the courses page, without adding a counter",
+          "Make navigation work from the links and the site logo without reloading the page, and do not repeat Header or Footer inside the pages",
+          "Test navigation and the browser back button, and make sure the cards and filters do not show on the home page or the study plan page"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "اعمل صفحة /courses/free تعرض الكورسات المجانية فقط وصفحة /courses/practice تعرض الكورسات اللي قيمة challenges عندها Yes",
+          "خلي منطق عرض العنوان والإحصائيات والكروت ورسالة عدم وجود نتائج في CourseCollection واحد تستخدمه الصفحتين",
+          "استورد البيانات من نفس الملف في الصفحتين ومتعملش نسخة جديدة من البيانات ومتغيرش فلاتر صفحة /courses",
+          "ضيف رابط للصفحتين في القائمة وخلي إحصائيات كل صفحة محسوبة من الكورسات اللي بتعرضها فقط",
+          "مع البيانات الحالية صفحة المجاني تعرض HTML و React وصفحة التكليفات تعرض CSS و JavaScript و React",
+          "الحل لازم يتعامل مع نتيجة فاضية ويعرض No Courses Found بدل مكان الكروت من غير خطأ"
+        ],
+        "en": [
+          "Create a /courses/free page that shows only the free courses, and a /courses/practice page that shows the courses whose challenges value is Yes",
+          "Keep the logic that shows the title, the stats, the cards and the no results message in one CourseCollection that both pages use",
+          "Import the data from the same file in both pages, do not make a new copy of the data, and do not change the filters of the /courses page",
+          "Add a link to both pages in the menu, and make each page's stats calculated only from the courses it shows",
+          "With the current data the free page shows HTML and React, and the practice page shows CSS, JavaScript and React",
+          "The solution must handle an empty result and show No Courses Found instead of the cards, without an error"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "خلي المستخدم يعرف الصفحة اللي واقف فيها من لون رابطها في القائمة من غير استخدام State لحفظ اسم الصفحة",
+          "في /courses/free الرابط النشط يكون Free Courses فقط و All Courses ميبقاش نشط معاه",
+          "في /courses/practice الرابط النشط يكون Practice Courses فقط وفي الرئيسية يكون Home",
+          "جرب التنقل بالماوس وبزر الرجوع وأوصل للروابط بزرار Tab واتأكد إن العنصر اللي واقف عليه واضح",
+          "ضيف تنسيق الرابط النشط والفوكس في ملف header.css الحالي من غير مسح باقي تنسيقاته"
+        ],
+        "en": [
+          "Let the user know which page they are on from the color of its link in the menu, without using State to save the page name",
+          "On /courses/free only the Free Courses link is active, and All Courses is not active with it",
+          "On /courses/practice only Practice Courses is active, and on the home page it is Home",
+          "Navigate with the mouse and the back button, and reach the links with the Tab key, and make sure the focused element is clear",
+          "Add the active link and focus styles in the existing header.css without deleting its other styles"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ميز شكل صفحتي المجاني والتكليفات ببوكس له بوردر وعنوان أزرق من غير ما يتغير شكل صفحة كل الكورسات أو خطة المذاكرة",
+          "خلي كروت الصفحتين اتنين في الصف وعلى الشاشات بعرض 600px أو أقل خليهم كارت واحد",
+          "حط التنسيقات في ملف مستقل يستورده CourseCollection وخلي كل Selector خاص بالبوكس ده",
+          "متستخدمش تنسيق عام زي h1 أو section لوحده ومتستخدمش Inline Styles",
+          "تنقل للصفحتين وبعدها ارجع لباقي الصفحات واتأكد إن تنسيقاتها الأصلية متغيرتش"
+        ],
+        "en": [
+          "Give the free and practice pages a different look with a box that has a border and a blue title, without changing the look of the all courses page or the study plan page",
+          "Show the cards of the two pages two per row, and one card per row on screens 600px wide or less",
+          "Put the styles in a separate file imported by CourseCollection, and make every selector specific to this box",
+          "Do not use a general style such as h1 or section alone, and do not use inline styles",
+          "Navigate to the two pages, then go back to the other pages and check that their original styles did not change"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "لو المستخدم فتح مسار مش موجود اعرض صفحة Page Not Found بدل صفحة فاضية",
+          "حط فيها اختيارين يرجعوا للرئيسية أو لكل الكورسات من غير إعادة تحميل الصفحة",
+          "جرب /missing و /courses/unknown واتأكد إن الاتنين بيعرضوا نفس صفحة الخطأ",
+          "المسارات الصحيحة لازم تفضل تعرض محتواها ومتستخدمش window.location أو if على المسار علشان تختار الصفحة"
+        ],
+        "en": [
+          "If the user opens a path that does not exist, show a Page Not Found page instead of an empty page",
+          "Put two options in it that go back to the home page or to all courses without reloading the page",
+          "Try /missing and /courses/unknown and check that both show the same error page",
+          "Valid paths must keep showing their content, and do not use window.location or an if on the path to choose the page"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "خلي الرئيسية وصفحات الكورسات تستخدم نفس Layout فيه الهيدر الكامل والفوتر",
+          "خلي صفحة خطة المذاكرة وصفحة الخطأ تستخدم Layout تاني بسيط فيه شعار ورابط Browse Courses فقط من غير القائمة الرئيسية ومن غير فوتر",
+          "استخدم Outlet لعرض محتوى الصفحة داخل كل Layout ومتكررش الهيدر والفوتر جوة ملفات الصفحات",
+          "خلي App مسؤول عن تعريف المسارات وتوزيعها على ال Layouts ومتضيفش BrowserRouter جديد جواه",
+          "خلي تنسيقات الشكل البسيط في ملف خاص بيه ومتأثرش على شكل صفحات الكورسات",
+          "جرب كل المسارات وزر الرجوع واتأكد إن كل صفحة ليها هيدر واحد فقط وإن الفوتر بيظهر في الصفحات المطلوبة فقط",
+          "ارجع لصفحة كل الكورسات وجرب Practice Plan و Reset Filters ظهور الفلاتر بحالتها الأولى بعد مغادرة الصفحة والرجوع لها مقبول هنا لأن مش مطلوب حفظ الحالة بين الصفحات"
+        ],
+        "en": [
+          "Make the home page and the courses pages use the same Layout with the full header and the footer",
+          "Make the study plan page and the error page use a second, simple Layout with only a logo and a Browse Courses link, without the main menu and without a footer",
+          "Use Outlet to show the page content inside each Layout, and do not repeat the header and footer inside the page files",
+          "Keep App responsible for defining the routes and distributing them to the Layouts, and do not add a new BrowserRouter inside it",
+          "Put the styles of the simple look in its own file, and do not affect the look of the courses pages",
+          "Try every path and the back button, and check that each page has only one header and that the footer shows only on the required pages",
+          "Go back to the all courses page and try Practice Plan and Reset Filters. The filters showing in their initial state after leaving the page and coming back is acceptable here, because saving the state between pages is not required"
+        ],
+        "code": []
+      }
+    ]
   }
 ]

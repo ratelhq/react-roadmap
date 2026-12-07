@@ -34,7 +34,7 @@ const SECTION_INTRO: string[] = [
   'Showing the right thing at the right time: conditions, lists with map, keys, filtering and stats.',
   'Handling clicks and other events, passing arguments, the event object and propagation.',
   'Making components remember: useState, counters, toggles, styles from state and live filters.',
-  'Moving between pages: why routing, installing React Router, and your first routes, creating pages and linking them with Link, moving the courses into their own page, organizing CSS, and highlighting the active link with NavLink.',
+  'Moving between pages: why routing, installing React Router, and your first routes, creating pages and linking them with Link, moving the courses into their own page, organizing CSS, highlighting the active link with NavLink, a Not Found page, multiple layouts with Outlet, and dynamic routes with the course details page.',
 ]
 
 type CodeBlk = { file: string; lang: string; code: string }

@@ -48,5 +48,9 @@
   "create-pages-and-connect-them-to-routes",
   "move-courses-to-courses-page",
   "organize-page-and-component-styles",
-  "highlight-active-navigation-link"
+  "highlight-active-navigation-link",
+  "create-not-found-page",
+  "create-multiple-layouts-with-outlet",
+  "dynamic-routes-and-url-params",
+  "display-course-details-by-id"
 ]
