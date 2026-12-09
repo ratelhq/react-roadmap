@@ -447,7 +447,7 @@ export default function App() {
             <div className="dpage" style={{ marginBottom: 2 }}>
               {t('answerLabel')}
             </div>
-            <div className="chq" dir="ltr" dangerouslySetInnerHTML={{ __html: c.answer }} />
+            {c.answer.trim() ? <div className="chq" dir="ltr" dangerouslySetInnerHTML={{ __html: c.answer }} /> : null}
             {c.answerFiles.map((b, i) => codeBox(b, null, k + ':a' + i))}
           </div>
         )}

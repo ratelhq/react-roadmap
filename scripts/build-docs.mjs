@@ -73,7 +73,7 @@ function inline(s) {
   let t = esc(s)
   t = t.replace(/`([^`]+)`/g, (_, c) => '<code>' + c + '</code>')
   t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-  t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+  t = t.replace(/\*\*((?:[^*]|\*(?!\*))+)\*\*/g, '<b>$1</b>')
   t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<i>$2</i>')
   return t
 }
