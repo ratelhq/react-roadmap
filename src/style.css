@@ -698,19 +698,20 @@ html[dir="rtl"] .src-link{direction:rtl}
 .chq p:last-child{margin-bottom:0}
 .chq ul,.chq ol{margin:0 0 9px 18px}
 .chq li{margin:3px 0}
-.chq code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--line-soft);
-  color:var(--ink);padding:1px 5px;border-radius:5px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.chq code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em;background:none;
+  border:0;padding:0;color:inherit;direction:ltr;unicode-bidi:isolate;display:inline}
 .chq a{color:var(--blue-ink)}
 .chq b{color:var(--ink)}
 .chq h4{font-size:13.5px;color:var(--ink);margin:12px 0 6px}
 .chq table{border-collapse:collapse;margin:0 0 9px;font-size:12.5px}
 .chq th,.chq td{border:1px solid var(--line);padding:4px 8px;text-align:start}
 .task .chq{margin:2px 0 10px}
-.chint{display:flex;gap:9px;margin:10px 0 0;padding:9px 12px;border-radius:9px;background:var(--line-soft);
-  font-size:12.5px;color:var(--muted)}
+.chint{display:flex;gap:9px;margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--code-bg);
+  border:1px solid var(--code-line);font-size:12.5px;color:var(--muted)}
 .chint .chl{font-weight:700;color:var(--ink);flex:none}
 .chint .chh p{margin:0}
-.chint .chh code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--ink)}
+.chint .chh code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em;background:none;
+  border:0;padding:0;color:inherit}
 .ans-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:34px;padding:0 16px;border-radius:99px;
   border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;
   cursor:pointer;transition:border-color .15s,background .2s}
@@ -722,7 +723,8 @@ html[dir="rtl"] .src-link{direction:rtl}
 html[lang="ar"] .task-h .tt.ch-t{font-size:17px}
 
 /* the official chapters the playlist has not reached */
-.xp{margin-top:34px;border:2px dashed var(--line);border-radius:14px;padding:16px 18px 18px}
+.xp{position:relative;z-index:1;margin-top:34px;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px 18px;background:var(--paper)}
 .xp-h{display:flex;align-items:baseline;gap:10px;cursor:pointer;flex-wrap:wrap}
 .xp-t{font-family:"Patrick Hand","Cairo Variable","Cairo",sans-serif;font-size:22px;line-height:1.2;color:var(--ink)}
 html[lang="ar"] .xp-t{font-size:17px;font-weight:700}
@@ -743,8 +745,7 @@ html[dir="rtl"] .xp-n{margin-left:0;margin-right:7px}
 
 /* challenge cards keep a real card on phones: the plain list is too thin for practice work */
 @media (max-width:720px){
-  .task.ch-task{border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 16px;background:var(--paper);
-    box-shadow:0 1px 2px rgba(38,40,45,.05)}
+  .task.ch-task{border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;background:var(--paper)}
   .task.ch-task .task-h{margin-bottom:12px}
   .task.ch-task .task-h::after{display:none}
   .task.ch-task .task-h .tt.ch-t{font-size:19px}
