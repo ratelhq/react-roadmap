@@ -45,6 +45,9 @@ const LESSON_CODE = lessonCode as unknown as Record<string, CodeBlk[]>
 const ASSIGN = assignmentData as unknown as AGroup[]
 const EZ = 'https://elzero.org/courses/reactjs/'
 const DOCS_HOME = 'https://react.dev/learn'
+// review build: which hint treatment to render (?hint=a|b|c)
+const HINT_Q = (new URLSearchParams(location.search).get('hint') || 'a').toLowerCase()
+const HINT_V = HINT_Q === 'b' || HINT_Q === 'c' ? HINT_Q : 'a'
 
 type DocChallenge = {
   n: number
@@ -437,7 +440,26 @@ export default function App() {
         </div>
         {codeOpen && <div className="ans-body qcode">{c.files.map((b, i) => codeBox(b, null, k + ':q' + i))}</div>}
         {c.hint ? (
-          <div className="chint">
+          <div className={'chint ' + HINT_V}>
+            {HINT_V === 'b' ? (
+              <svg className="chmark chbub" viewBox="0 0 30 26" aria-hidden="true">
+                <path className="bub" d="M4.8 2.6h20.4c1.1 0 1.9.8 1.9 1.9v10c0 1.1-.8 1.9-1.9 1.9h-13l-5.6 4.2 1-4.2H4.8c-1.1 0-1.9-.8-1.9-1.9v-10c0-1.1.8-1.9 1.9-1.9Z" />
+                <text className="qm" x="15" y="14.2" textAnchor="middle">
+                  ?
+                </text>
+              </svg>
+            ) : HINT_V === 'c' ? (
+              <svg className="chmark charrow" viewBox="0 0 32 24" aria-hidden="true">
+                <path d="M29.2 3.6C20.6 4.2 12.4 8.4 9.4 15.4" />
+                <path d="M14.2 13.8 9.4 15.4 9.6 10.4" />
+              </svg>
+            ) : (
+              <svg className="chmark chbulb" viewBox="0 0 18 20" aria-hidden="true">
+                <path d="M9 2.5c2.9-.3 5.2 1.7 5.1 4.4-.1 1.8-1 2.8-1.7 3.8-.6.7-.8 1.5-.8 2.3H7.4c0-.8-.2-1.6-.8-2.3-.7-1-1.6-2-1.7-3.8-.1-2.7 2.2-4.7 5.1-4.4Z" />
+                <path className="fil" d="M7.1 11.3 9 9.4l1.9 1.9" />
+                <path d="M7.2 16.3h3.6M7.8 18.3h2.4" />
+              </svg>
+            )}
             <span className="chl">{t('hintLabel')}</span>
             <div className="chh" dir="ltr" dangerouslySetInnerHTML={{ __html: c.hint }} />
           </div>
