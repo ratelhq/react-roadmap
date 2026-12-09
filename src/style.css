@@ -680,3 +680,86 @@ html[dir="rtl"] .src-link{direction:rtl}
 [dir="rtl"] .pl-btn svg{transform:scaleX(-1)}
 
 .waw{font-family:"Noto Sans Arabic","Cairo Variable","Cairo",sans-serif;font-weight:400;font-size:.95em}
+
+/* ---------- v10: official docs links + official practice ---------- */
+.docs{display:flex;flex-direction:column;gap:2px}
+.dlink{display:flex;flex-direction:column;gap:2px;padding:9px 2px;border-bottom:1px solid var(--line-soft);
+  text-decoration:none;color:inherit}
+.dlink:first-child{border-top:1px solid var(--line-soft)}
+.dlink .dt{font-size:13.5px;font-weight:700;color:var(--ink)}
+.dlink .dm{font-size:11.5px;color:var(--faint)}
+.dlink:hover .dt{color:var(--blue-ink)}
+.dnote{font-size:13px;color:var(--muted);margin:4px 0 0}
+.chgroup{display:flex;flex-direction:column;gap:24px}
+.chlist{display:flex;flex-direction:column;gap:26px}
+.dpage{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.chq{font-size:13.5px;color:var(--muted);line-height:1.75}
+.chq p{margin:0 0 9px}
+.chq p:last-child{margin-bottom:0}
+.chq ul,.chq ol{margin:0 0 9px 18px}
+.chq li{margin:3px 0}
+.chq code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--line-soft);
+  color:var(--ink);padding:1px 5px;border-radius:5px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.chq a{color:var(--blue-ink)}
+.chq b{color:var(--ink)}
+.chq h4{font-size:13.5px;color:var(--ink);margin:12px 0 6px}
+.chq table{border-collapse:collapse;margin:0 0 9px;font-size:12.5px}
+.chq th,.chq td{border:1px solid var(--line);padding:4px 8px;text-align:start}
+.task .chq{margin:2px 0 10px}
+.chint{display:flex;gap:9px;margin:10px 0 0;padding:9px 12px;border-radius:9px;background:var(--line-soft);
+  font-size:12.5px;color:var(--muted)}
+.chint .chl{font-weight:700;color:var(--ink);flex:none}
+.chint .chh p{margin:0}
+.chint .chh code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--ink)}
+.ans-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:34px;padding:0 16px;border-radius:99px;
+  border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:border-color .15s,background .2s}
+.ans-btn:hover{border-color:var(--faint)}
+.ans-btn.on{background:var(--line-soft);border-color:transparent}
+.ans-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.ans-body .code{margin:0}
+.task-h .tt.ch-t{font-size:20px;line-height:1.2}
+html[lang="ar"] .task-h .tt.ch-t{font-size:17px}
+
+/* the official chapters the playlist has not reached */
+.xp{margin-top:34px;border:2px dashed var(--line);border-radius:14px;padding:16px 18px 18px}
+.xp-h{display:flex;align-items:baseline;gap:10px;cursor:pointer;flex-wrap:wrap}
+.xp-t{font-family:"Patrick Hand","Cairo Variable","Cairo",sans-serif;font-size:22px;line-height:1.2;color:var(--ink)}
+html[lang="ar"] .xp-t{font-size:17px;font-weight:700}
+.xp-c{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.xp-h .pm{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:flex;
+  align-items:center;justify-content:center;font-size:14px;color:var(--muted);flex:none}
+html[dir="rtl"] .xp-h .pm{margin-left:0;margin-right:auto}
+.xp-sub{font-size:12.5px;color:var(--muted);margin:7px 0 0}
+.xp-b{margin-top:14px}
+.xp-b .acc:first-child{border-top:0}
+.xp-n{font-style:normal;font-size:11px;color:var(--faint);margin-left:7px}
+html[dir="rtl"] .xp-n{margin-left:0;margin-right:7px}
+@media (max-width:720px){
+  .xp{padding:14px 14px 16px;border-radius:12px;margin-top:26px}
+  .xp-t{font-size:19px}
+  .chlist{gap:22px}
+}
+
+/* challenge cards keep a real card on phones: the plain list is too thin for practice work */
+@media (max-width:720px){
+  .task.ch-task{border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 16px;background:var(--paper);
+    box-shadow:0 1px 2px rgba(38,40,45,.05)}
+  .task.ch-task .task-h{margin-bottom:12px}
+  .task.ch-task .task-h::after{display:none}
+  .task.ch-task .task-h .tt.ch-t{font-size:19px}
+  .task.ch-task .chq{font-size:13.5px}
+  .chint{margin-top:12px}
+  .ans-btn{height:38px;padding:0 18px;font-size:13px}
+  .ans-body{gap:12px}
+  .dlink{padding:11px 2px}
+  .dlink .dt{font-size:14px}
+}
+.ch-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ch-acts .ans-btn{margin-top:0}
+.ans-body.qcode{margin-top:12px;padding-top:0;border-top:0}
+.chpre{margin:0 0 10px;padding:10px 13px;border-radius:10px;background:var(--code-bg);border:1px solid var(--code-line);
+  overflow-x:auto;direction:ltr;text-align:left}
+.chpre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;
+  color:var(--code-ink);white-space:pre;background:none;padding:0;display:block}
+.chq .chpre{margin:10px 0 10px}

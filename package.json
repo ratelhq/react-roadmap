@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs": "node scripts/build-docs.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cairo": "^5.3.0",
