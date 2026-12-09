@@ -45,9 +45,6 @@ const LESSON_CODE = lessonCode as unknown as Record<string, CodeBlk[]>
 const ASSIGN = assignmentData as unknown as AGroup[]
 const EZ = 'https://elzero.org/courses/reactjs/'
 const DOCS_HOME = 'https://react.dev/learn'
-// review build: which hint treatment to render (?hint=a|b|c)
-const HINT_Q = (new URLSearchParams(location.search).get('hint') || 'a').toLowerCase()
-const HINT_V = HINT_Q === 'b' || HINT_Q === 'c' ? HINT_Q : 'a'
 
 type DocChallenge = {
   n: number
@@ -440,29 +437,16 @@ export default function App() {
         </div>
         {codeOpen && <div className="ans-body qcode">{c.files.map((b, i) => codeBox(b, null, k + ':q' + i))}</div>}
         {c.hint ? (
-          <div className={'chint ' + HINT_V}>
-            {HINT_V === 'b' ? (
-              <span className="chchip">{t('hintLabel')}</span>
-            ) : (
-              <span className="chl">
-                {HINT_V === 'c' ? (
-                  <svg className="chmark chbulb" viewBox="0 0 17 23" aria-hidden="true">
-                    <circle cx="8.5" cy="8" r="6.2" />
-                    <path d="M6.35 13.9v2.3M10.65 13.9v2.3" />
-                    <path d="M6.1 17.6h4.8M6.45 20h4.1" />
-                    <path d="M6.5 9.7a2 2 0 0 1 4 0" />
-                  </svg>
-                ) : (
-                  <svg className="chmark chface" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle className="disc" cx="12" cy="12" r="12" />
-                    <circle className="dot" cx="8.7" cy="10.1" r="0.7" />
-                    <circle className="dot" cx="15.3" cy="10.1" r="0.7" />
-                    <path className="smile" d="M8.3 13.5a4.2 4.2 0 0 0 7.4 0" />
-                  </svg>
-                )}
-                {t('hintLabel')}
-              </span>
-            )}
+          <div className="chint">
+            <span className="chl">
+              <svg className="chmark chbulb" viewBox="0 0 17 23" aria-hidden="true">
+                <circle cx="8.5" cy="8" r="6.2" />
+                <path d="M6.35 13.9v2.3M10.65 13.9v2.3" />
+                <path d="M6.1 17.6h4.8M6.45 20h4.1" />
+                <path d="M6.5 9.7a2 2 0 0 1 4 0" />
+              </svg>
+              {t('hintLabel')}
+            </span>
             <div className="chh" dir="ltr" dangerouslySetInnerHTML={{ __html: c.hint }} />
           </div>
         ) : null}
