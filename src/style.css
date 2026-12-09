@@ -717,7 +717,7 @@ html[dir="rtl"] .src-link{direction:rtl}
   cursor:pointer;transition:border-color .15s,background .2s}
 .ans-btn:hover{border-color:var(--faint)}
 .ans-btn.on{background:var(--line-soft);border-color:transparent}
-.ans-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.ans-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px}
 .ans-body .code{margin:0}
 .task-h .tt.ch-t{font-size:20px;line-height:1.2}
 html[lang="ar"] .task-h .tt.ch-t{font-size:17px}
