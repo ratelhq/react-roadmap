@@ -9,6 +9,16 @@ import { useTranslation } from 'react-i18next'
 import { applyLang, type Lang } from './i18n'
 import { Bidi } from './Bidi'
 
+// Animated show/hide: the panel stays mounted so it can collapse, and the grid row
+// goes 0fr -> 1fr so the height animates without measuring anything in JS.
+function Reveal({ open, children }: { open: boolean; children: React.ReactNode }) {
+  return (
+    <div className={'reveal' + (open ? ' open' : '')}>
+      <div className="reveal-in">{children}</div>
+    </div>
+  )
+}
+
 type Topic = { title: string; detail: string }
 type Episode = {
   episode: number
@@ -435,7 +445,9 @@ export default function App() {
             {open ? t('hideAnswer') : t('showAnswer')}
           </button>
         </div>
-        {codeOpen && <div className="ans-body qcode">{c.files.map((b, i) => codeBox(b, null, k + ':q' + i))}</div>}
+        <Reveal open={codeOpen}>
+          <div className="ans-body qcode">{c.files.map((b, i) => codeBox(b, null, k + ':q' + i))}</div>
+        </Reveal>
         {c.hint ? (
           <div className="chint">
             <span className="chl">
@@ -450,7 +462,7 @@ export default function App() {
             <div className="chh" dir="ltr" dangerouslySetInnerHTML={{ __html: c.hint }} />
           </div>
         ) : null}
-        {open && (
+        <Reveal open={open}>
           <div className="ans-body">
             <div className="dpage" style={{ marginBottom: 2 }}>
               {t('answerLabel')}
@@ -458,7 +470,7 @@ export default function App() {
             {c.answer.trim() ? <div className="chq" dir="ltr" dangerouslySetInnerHTML={{ __html: c.answer }} /> : null}
             {c.answerFiles.map((b, i) => codeBox(b, null, k + ':a' + i))}
           </div>
-        )}
+        </Reveal>
       </div>
     )
   }
