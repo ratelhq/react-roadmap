@@ -9,7 +9,7 @@
       },
       {
         "title": "حالتان مختلفتان لغير الموجود",
-        "detail": "‏/courses/sd لا تطابق أي مسار، فيلتقطها مسار النجمة ويعرض Page Not Found. أما /courses/105 فتطابق /courses/:id، فتُفتح الصفحة عاديًا، لكن courses.find يعيد undefined فيخرج العنوان فارغًا. حالة صفحة غير موجودة، وحالة بيانات غير موجودة داخل صفحة موجودة."
+        "detail": "/courses/sd لا تطابق أي مسار، فيلتقطها مسار النجمة ويعرض Page Not Found. أما /courses/105 فتطابق /courses/:id، فتُفتح الصفحة عاديًا، لكن courses.find يعيد undefined فيخرج العنوان فارغًا. حالة صفحة غير موجودة، وحالة بيانات غير موجودة داخل صفحة موجودة."
       },
       {
         "title": "مسار النجمة لا يغطي هذه الحالة",
@@ -21,11 +21,11 @@
       },
       {
         "title": "الشرط قبل التفكيك",
-        "detail": "الفحص يأتي قبل الـ destructuring، لأن تفكيك undefined يرمي خطأ. ‏if (!course) يعيد بلوك غير الموجود، وباقي الـ component يعمل فقط عندما يوجد كورس."
+        "detail": "الفحص يأتي قبل الـ destructuring، لأن تفكيك undefined يرمي خطأ. if (!course) يعيد بلوك غير الموجود، وباقي الـ component يعمل فقط عندما يوجد كورس."
       },
       {
         "title": "بلوك غير الموجود",
-        "detail": "‏div بالكلاس course-details-empty، عنوان h1 باسم Course Not Found، فقرة توضح الأمر، ورابط Link إلى /courses بنص Back To Courses حتى يجد الزائر طريقًا للرجوع."
+        "detail": "div بالكلاس course-details-empty، عنوان h1 باسم Course Not Found، فقرة توضح الأمر، ورابط Link إلى /courses بنص Back To Courses حتى يجد الزائر طريقًا للرجوع."
       }
     ],
     "instructorExamples": [
@@ -44,19 +44,19 @@
   },
   "56": {
     "title": "التنقل بين الكورسات",
-    "summary": "يضيف تنقلًا للسابق والتالي تحت تفاصيل الكورس. ‏findIndex يعطي موقع الكورس الحالي داخل مصفوفة الكورسات الكاملة، والجارَان هما index - 1 و index + 1. وعندما لا يوجد جار يظهر نص معطّل بدل الرابط. النصف الثاني يعيد بناء الشريط بتنسيقاته: عنوان صغير فوق اسم الكورس على كل جهة.",
+    "summary": "يضيف تنقلًا للسابق والتالي تحت تفاصيل الكورس. findIndex يعطي موقع الكورس الحالي داخل مصفوفة الكورسات الكاملة، والجارَان هما index - 1 و index + 1. وعندما لا يوجد جار يظهر نص معطّل بدل الرابط. النصف الثاني يعيد بناء الشريط بتنسيقاته: عنوان صغير فوق اسم الكورس على كل جهة.",
     "topics": [
       {
         "title": "findIndex",
-        "detail": "‏courses.findIndex يعيد موقع الكورس المطابق، بنفس المقارنة المستخدمة في find: ‏course.id === Number(id). الموقع وليس الكائن هو ما يجعل السابق والتالي ممكنين."
+        "detail": "courses.findIndex يعيد موقع الكورس المطابق، بنفس المقارنة المستخدمة في find: course.id === Number(id). الموقع وليس الكائن هو ما يجعل السابق والتالي ممكنين."
       },
       {
         "title": "الجارَان بالموقع",
-        "detail": "‏const prevCourse = courses[courseIndex - 1] و const nextCourse = courses[courseIndex + 1]. في أول كورس السابق undefined، وفي آخر كورس التالي undefined، فالحالتان تحتاجان معالجة."
+        "detail": "const prevCourse = courses[courseIndex - 1] و const nextCourse = courses[courseIndex + 1]. في أول كورس السابق undefined، وفي آخر كورس التالي undefined، فالحالتان تحتاجان معالجة."
       },
       {
         "title": "رابط أو نص معطّل",
-        "detail": "شرط ثلاثي لكل جهة: ‏prevCourse ? رابط إلى /courses/<prevCourse.id> : ‏span بنص No Previous Course، ونفس الشيء للجهة الأخرى مع No Next Course."
+        "detail": "شرط ثلاثي لكل جهة: prevCourse ? رابط إلى /courses/<prevCourse.id> : span بنص No Previous Course، ونفس الشيء للجهة الأخرى مع No Next Course."
       },
       {
         "title": "الترتيب من البيانات لا من القائمة التي أتيت منها",
@@ -64,11 +64,11 @@
       },
       {
         "title": "النسخة النهائية المنسّقة",
-        "detail": "‏nav.course-navigation فيه رابطان، ‏course-navigation-prev و course-navigation-next. كل رابط يحمل span بالتسمية (Previous Course أو Next Course) و strong باسم الكورس المجاور، والجهة المفقودة تستخدم course-navigation-disabled بنفس الشكل."
+        "detail": "nav.course-navigation فيه رابطان، course-navigation-prev و course-navigation-next. كل رابط يحمل span بالتسمية (Previous Course أو Next Course) و strong باسم الكورس المجاور، والجهة المفقودة تستخدم course-navigation-disabled بنفس الشكل."
       },
       {
         "title": "التنقل بالنقر",
-        "detail": "الضغط على Next يغيّر الرابط والصفحة معًا: ‏/courses/<next id>، عنوان جديد، وصف جديد، وجارَان جديدان، ونفس الحالة لرابط السابق."
+        "detail": "الضغط على Next يغيّر الرابط والصفحة معًا: /courses/<next id>، عنوان جديد، وصف جديد، وجارَان جديدان، ونفس الحالة لرابط السابق."
       }
     ],
     "instructorExamples": [
@@ -87,23 +87,23 @@
   },
   "57": {
     "title": "فهم useEffect والاعتماديات",
-    "summary": "‏useEffect يشغّل كودًا بعد عرض React، ومصفوفة الاعتماديات تحدد متى يعمل مرة أخرى. يستخدمه لربط عنوان تاب المتصفح بحقل البحث: يصبح العنوان Courses عندما يكون البحث فارغًا و Searching For <word> غير ذلك، مع [search] كاعتمادية.",
+    "summary": "useEffect يشغّل كودًا بعد عرض React، ومصفوفة الاعتماديات تحدد متى يعمل مرة أخرى. يستخدمه لربط عنوان تاب المتصفح بحقل البحث: يصبح العنوان Courses عندما يكون البحث فارغًا و Searching For <word> غير ذلك، مع [search] كاعتمادية.",
     "topics": [
       {
         "title": "لماذا هذا الـ hook",
-        "detail": "بعض العمل خارج شجرة React: عنوان الصفحة، مؤقت، طلب. ‏useEffect يعطي هذا العمل مكانًا يعمل بعد العرض لا خلاله."
+        "detail": "بعض العمل خارج شجرة React: عنوان الصفحة، مؤقت، طلب. useEffect يعطي هذا العمل مكانًا يعمل بعد العرض لا خلاله."
       },
       {
         "title": "مصفوفة الاعتماديات تحدد التوقيت",
-        "detail": "‏useEffect(callback, [search]) يعمل بعد أول عرض ثم فقط عندما تتغير search. المصفوفة الفارغة تعمل مرة واحدة. وغياب الوسيط الثاني يجعلها تعمل بعد كل عرض. تلك المصفوفة هي التحكم كله."
+        "detail": "useEffect(callback, [search]) يعمل بعد أول عرض ثم فقط عندما تتغير search. المصفوفة الفارغة تعمل مرة واحدة. وغياب الوسيط الثاني يجعلها تعمل بعد كل عرض. تلك المصفوفة هي التحكم كله."
       },
       {
         "title": "تأثير العنوان",
-        "detail": "في Courses.jsx: ‏document.title = search === \"\" ? \"Courses\" : `Searching For ${search}` مع [search]. الكتابة تغيّر العنوان مع كل حرف، ومسح الحقل يعيد Courses."
+        "detail": "في Courses.jsx: document.title = search === \"\" ? \"Courses\" : `Searching For ${search}` مع [search]. الكتابة تغيّر العنوان مع كل حرف، ومسح الحقل يعيد Courses."
       },
       {
         "title": "الاستيراد",
-        "detail": "‏useEffect تأتي من react بجانب useState. بدون الاستيراد تفشل الصفحة في أول عرض."
+        "detail": "useEffect تأتي من react بجانب useState. بدون الاستيراد تفشل الصفحة في أول عرض."
       },
       {
         "title": "مكان ملفات الكورسات",
@@ -133,7 +133,7 @@
       },
       {
         "title": "تأثير التدريب",
-        "detail": "في Stats.jsx: ‏useEffect(() => { document.title = `Total (${totalCourses})`; }, [totalCourses]). و totalCourses هو courses.length، فيعمل التأثير عندما يتغير حجم القائمة المعروضة."
+        "detail": "في Stats.jsx: useEffect(() => { document.title = `Total (${totalCourses})`; }, [totalCourses]). و totalCourses هو courses.length، فيعمل التأثير عندما يتغير حجم القائمة المعروضة."
       },
       {
         "title": "الاختبار",
@@ -163,11 +163,11 @@
     "topics": [
       {
         "title": "ملف البيانات",
-        "detail": "‏src/data/users.js يصدّر مصفوفة من خمسة مستخدمين، كل واحد بـ id و firstName و email و age. نفس شكل ملف الكورسات: جافاسكربت عادي يُستورد عند الحاجة."
+        "detail": "src/data/users.js يصدّر مصفوفة من خمسة مستخدمين، كل واحد بـ id و firstName و email و age. نفس شكل ملف الكورسات: جافاسكربت عادي يُستورد عند الحاجة."
       },
       {
         "title": "صفحة Users",
-        "detail": "‏Users.jsx تستورد المصفوفة وتعرضها: ‏div لكل مستخدم مع key={user.id}، و h2 بالاسم الأول، وفقرة بالعمر."
+        "detail": "Users.jsx تستورد المصفوفة وتعرضها: div لكل مستخدم مع key={user.id}، و h2 بالاسم الأول، وفقرة بالعمر."
       },
       {
         "title": "المسار",
@@ -197,19 +197,19 @@
   },
   "60": {
     "title": "جلب المستخدمين من API تجريبي",
-    "summary": "تُستبدل المصفوفة المحلية بطلب شبكة. يصبح users حالة، وتأثير بمصفوفة اعتماديات فارغة يجلب https://fooapi.com/api/users مرة واحدة، ويُقرأ الرد بـ res.json() ثم data.data لأن القائمة تأتي داخل خاصية data. حقول الـ API تختلف عن الملف المحلي: ‏name و lastname بدل firstName، مع gender.",
+    "summary": "تُستبدل المصفوفة المحلية بطلب شبكة. يصبح users حالة، وتأثير بمصفوفة اعتماديات فارغة يجلب https://fooapi.com/api/users مرة واحدة، ويُقرأ الرد بـ res.json() ثم data.data لأن القائمة تأتي داخل خاصية data. حقول الـ API تختلف عن الملف المحلي: name و lastname بدل firstName، مع gender.",
     "topics": [
       {
         "title": "حالة بدل الاستيراد",
-        "detail": "‏const [users, setUsers] = useState([]) تحل مكان الاستيراد. الصفحة تُعرض قبل وجود البيانات، فالقيمة الابتدائية قائمة فارغة والـ map يعمل على لا شيء."
+        "detail": "const [users, setUsers] = useState([]) تحل مكان الاستيراد. الصفحة تُعرض قبل وجود البيانات، فالقيمة الابتدائية قائمة فارغة والـ map يعمل على لا شيء."
       },
       {
         "title": "التأثير الذي يعمل مرة واحدة",
-        "detail": "‏useEffect(() => { fetch(...).then(...).then(...) }, []) بمصفوفة اعتماديات فارغة: الطلب يخرج بعد أول عرض ولا يتكرر."
+        "detail": "useEffect(() => { fetch(...).then(...).then(...) }, []) بمصفوفة اعتماديات فارغة: الطلب يخرج بعد أول عرض ولا يتكرر."
       },
       {
         "title": "قراءة الرد",
-        "detail": "‏fetch يعيد Response وليس بيانات. ‏res.json() يقرأ الجسم ويعيد وعدًا، و then التالية تستقبل الكائن المقروء."
+        "detail": "fetch يعيد Response وليس بيانات. res.json() يقرأ الجسم ويعيد وعدًا، و then التالية تستقبل الكائن المقروء."
       },
       {
         "title": "خاصية data",
@@ -236,11 +236,11 @@
   },
   "61": {
     "title": "إظهار حالة التحميل أثناء الجلب",
-    "summary": "حالة تحميل حتى لا تبدو الصفحة فارغة أثناء الطلب: ‏isLoading تبدأ true، والصفحة تعرض Users Is Loading ... ما دامت كذلك، والطلب يعيدها false بعد وصول البيانات.",
+    "summary": "حالة تحميل حتى لا تبدو الصفحة فارغة أثناء الطلب: isLoading تبدأ true، والصفحة تعرض Users Is Loading ... ما دامت كذلك، والطلب يعيدها false بعد وصول البيانات.",
     "topics": [
       {
         "title": "القطعة الثالثة من الحالة",
-        "detail": "‏const [isLoading, setIsLoading] = useState(true). تبدأ true لأن الطلب يبدأ في أول عرض."
+        "detail": "const [isLoading, setIsLoading] = useState(true). تبدأ true لأن الطلب يبدأ في أول عرض."
       },
       {
         "title": "ما يراه الزائر",
@@ -269,7 +269,7 @@
   },
   "62": {
     "title": "معالجة الأخطاء أثناء الجلب",
-    "summary": "معالجة أخطاء حول الطلب. ‏fetch لا يرفض عند حالة HTTP خطأ، لذلك يفحص الكود res.ok ويرمي Error داخل then الأولى. ‏catch يستقبلها ويخزّن problem.message في حالة خطأ، و finally ينهي التحميل مهما حدث.",
+    "summary": "معالجة أخطاء حول الطلب. fetch لا يرفض عند حالة HTTP خطأ، لذلك يفحص الكود res.ok ويرمي Error داخل then الأولى. catch يستقبلها ويخزّن problem.message في حالة خطأ، و finally ينهي التحميل مهما حدث.",
     "topics": [
       {
         "title": "fetch لا يفشل عند 404",
@@ -277,11 +277,11 @@
       },
       {
         "title": "res.ok",
-        "detail": "‏res.ok صحيحة لحالات 2xx. وعندما تكون خاطئة يرمي الكود new Error(\"Failed To Load Users\") داخل then، فيتحول الرد السيئ إلى وعد مرفوض."
+        "detail": "res.ok صحيحة لحالات 2xx. وعندما تكون خاطئة يرمي الكود new Error(\"Failed To Load Users\") داخل then، فيتحول الرد السيئ إلى وعد مرفوض."
       },
       {
         "title": "حالة الخطأ",
-        "detail": "‏const [error, setError] = useState(\"\"). الـ catch يخزّن problem.message، وفقرة Error: {error} تُعرض فقط عندما يكون النص غير فارغ."
+        "detail": "const [error, setError] = useState(\"\"). الـ catch يخزّن problem.message، وفقرة Error: {error} تُعرض فقط عندما يكون النص غير فارغ."
       },
       {
         "title": "فحص الخطأ",
@@ -289,7 +289,7 @@
       },
       {
         "title": "finally",
-        "detail": "‏finally(() => setIsLoading(false)) يعمل عند النجاح وعند الفشل، فلا يمكن أن يبقى سطر التحميل على الشاشة بعد طلب فاشل."
+        "detail": "finally(() => setIsLoading(false)) يعمل عند النجاح وعند الفشل، فلا يمكن أن يبقى سطر التحميل على الشاشة بعد طلب فاشل."
       }
     ],
     "instructorExamples": [
@@ -316,7 +316,7 @@
       },
       {
         "title": "شرط الفراغ",
-        "detail": "‏{!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}. الشروط الثلاثة معًا، فلا تظهر الرسالة والطلب ما زال يعمل أو بعد خطأ."
+        "detail": "{!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}. الشروط الثلاثة معًا، فلا تظهر الرسالة والطلب ما زال يعمل أو بعد خطأ."
       },
       {
         "title": "بنية الكارت",
@@ -324,7 +324,7 @@
       },
       {
         "title": "التنسيق",
-        "detail": "‏users.css يضيف الشبكة: ‏repeat(auto-fit, minmax(min(100%, 280px), 1fr)) فتملأ الكروت السطر على الشاشة الكبيرة وتتكدس على الهاتف، مع حد علوي وظل عند المرور."
+        "detail": "users.css يضيف الشبكة: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) فتملأ الكروت السطر على الشاشة الكبيرة وتتكدس على الهاتف، مع حد علوي وظل عند المرور."
       },
       {
         "title": "الاسم واللقب",
@@ -346,19 +346,19 @@
   },
   "64": {
     "title": "إنشاء صفحة تسجيل الدخول",
-    "summary": "صفحة تسجيل دخول: مسار /login داخل الـ master layout، ورابط في الـ navbar، ونموذج بحقلين مربوطين بالحالة. ‏onSubmit ينادي preventDefault حتى لا يعيد المتصفح تحميل الصفحة. النصف الثاني يضيف شكل الكارت من login.css.",
+    "summary": "صفحة تسجيل دخول: مسار /login داخل الـ master layout، ورابط في الـ navbar، ونموذج بحقلين مربوطين بالحالة. onSubmit ينادي preventDefault حتى لا يعيد المتصفح تحميل الصفحة. النصف الثاني يضيف شكل الكارت من login.css.",
     "topics": [
       {
         "title": "المسار والرابط",
-        "detail": "‏pages/Login.jsx يُستورد في App.jsx ويوضع على /login داخل مسار MasterLayout، ويأخذ الـ navbar رابط Login بجوار Users."
+        "detail": "pages/Login.jsx يُستورد في App.jsx ويوضع على /login داخل مسار MasterLayout، ويأخذ الـ navbar رابط Login بجوار Users."
       },
       {
         "title": "حقول مربوطة بالحالة",
-        "detail": "‏username و password حالتان. كل حقل له value={...} و onChange={(event) => setUsername(event.target.value)}، فيحمل React القيمة ولا ينفصل الحقل عن الحالة."
+        "detail": "username و password حالتان. كل حقل له value={...} و onChange={(event) => setUsername(event.target.value)}، فيحمل React القيمة ولا ينفصل الحقل عن الحالة."
       },
       {
         "title": "preventDefault",
-        "detail": "‏onSubmit في النموذج ينادي event.preventDefault() أولًا. بدونها يرسل المتصفح النموذج بالطريقة الكلاسيكية ويعيد تحميل الصفحة."
+        "detail": "onSubmit في النموذج ينادي event.preventDefault() أولًا. بدونها يرسل المتصفح النموذج بالطريقة الكلاسيكية ويعيد تحميل الصفحة."
       },
       {
         "title": "التسميات والـ id",
@@ -366,11 +366,11 @@
       },
       {
         "title": "autoComplete",
-        "detail": "‏username و current-password تجعل المتصفح يملأ الحقلين بشكل صحيح. حقل كلمة المرور يستخدم current-password هنا لأنها صفحة دخول لا تسجيل."
+        "detail": "username و current-password تجعل المتصفح يملأ الحقلين بشكل صحيح. حقل كلمة المرور يستخدم current-password هنا لأنها صفحة دخول لا تسجيل."
       },
       {
         "title": "النسخة المنسّقة",
-        "detail": "‏login.css يضيف login-page و login-form و login-heading و login-field و login-button: كارت في الوسط بعنوان، و placeholder لكل حقل، وحلقة تركيز، وزر بعرض كامل، وقاعدة للشاشات الصغيرة."
+        "detail": "login.css يضيف login-page و login-form و login-heading و login-field و login-button: كارت في الوسط بعنوان، و placeholder لكل حقل، وحلقة تركيز، وزر بعرض كامل، وقاعدة للشاشات الصغيرة."
       }
     ],
     "instructorExamples": [
@@ -389,19 +389,19 @@
   },
   "65": {
     "title": "التحقق من نموذج الدخول",
-    "summary": "تحقق قبل إرسال أي شيء: ‏handleSubmit يخرج من الـ JSX، ويمسح الخطأ السابق، ويتوقف برسالة Username & Password Cant Be Empty عندما يكون أي حقل فارغًا بعد trim. الرسالة تُعرض في فقرة بالكلاس login-error.",
+    "summary": "تحقق قبل إرسال أي شيء: handleSubmit يخرج من الـ JSX، ويمسح الخطأ السابق، ويتوقف برسالة Username & Password Cant Be Empty عندما يكون أي حقل فارغًا بعد trim. الرسالة تُعرض في فقرة بالكلاس login-error.",
     "topics": [
       {
         "title": "دالة باسمها",
-        "detail": "‏handleSubmit(e) تُعرّف داخل الـ component وتُمرّر كـ onSubmit={handleSubmit}. النموذج يصبح أسهل قراءة والمنطق له اسم."
+        "detail": "handleSubmit(e) تُعرّف داخل الـ component وتُمرّر كـ onSubmit={handleSubmit}. النموذج يصبح أسهل قراءة والمنطق له اسم."
       },
       {
         "title": "امسح الخطأ القديم أولًا",
-        "detail": "‏setError(\"\") في أعلى الدالة. بدونها تبقى رسالة قديمة على الشاشة بعد أن يصلح الزائر الحقل."
+        "detail": "setError(\"\") في أعلى الدالة. بدونها تبقى رسالة قديمة على الشاشة بعد أن يصلح الزائر الحقل."
       },
       {
         "title": "trim",
-        "detail": "‏username.trim() === \"\" تعتبر المسافات فارغة، فلا يمر حقل فيه مسافة واحدة."
+        "detail": "username.trim() === \"\" تعتبر المسافات فارغة، فلا يمر حقل فيه مسافة واحدة."
       },
       {
         "title": "الخروج المبكر",
@@ -409,7 +409,7 @@
       },
       {
         "title": "عنصر الخطأ",
-        "detail": "‏{error && <p className=\"login-error\">{error}</p>} فوق الزر، فتظهر الرسالة في نفس المكان كل مرة."
+        "detail": "{error && <p className=\"login-error\">{error}</p>} فوق الزر، فتظهر الرسالة في نفس المكان كل مرة."
       }
     ],
     "instructorExamples": [
@@ -436,15 +436,15 @@
       },
       {
         "title": "JSON.stringify",
-        "detail": "الجسم يجب أن يكون نصًا لا كائنًا. ‏JSON.stringify({ username, password }) يحوّل قيمتَي الحالة إلى JSON الذي يتوقعه الـ API."
+        "detail": "الجسم يجب أن يكون نصًا لا كائنًا. JSON.stringify({ username, password }) يحوّل قيمتَي الحالة إلى JSON الذي يتوقعه الـ API."
       },
       {
         "title": "قراءة الرد",
-        "detail": "‏res.json() يقرأ الرد، و then التالية تطبعه. الطباعة أولًا: رؤية الشكل هي ما يجعل الخطوة القادمة ممكنة."
+        "detail": "res.json() يقرأ الرد، و then التالية تطبعه. الطباعة أولًا: رؤية الشكل هي ما يجعل الخطوة القادمة ممكنة."
       },
       {
         "title": "نقطة النهاية",
-        "detail": "‏dummyjson.com/auth/login واجهة اختبار عامة تقبل اسم مستخدم وكلمة مرور وتجيب بكائن مستخدم، فالدرس يعمل بلا خادم خلفي."
+        "detail": "dummyjson.com/auth/login واجهة اختبار عامة تقبل اسم مستخدم وكلمة مرور وتجيب بكائن مستخدم، فالدرس يعمل بلا خادم خلفي."
       },
       {
         "title": "مكانها",
@@ -466,27 +466,27 @@
   },
   "67": {
     "title": "معالجة حالة تحميل الدخول",
-    "summary": "الزر يقول الحقيقة أثناء الطلب: ‏isLoading تصبح true قبل الـ fetch، والزر معطّل ونصه Trying To Login ...، والرد يُفحص بـ res.ok، و finally يعيد الحالة.",
+    "summary": "الزر يقول الحقيقة أثناء الطلب: isLoading تصبح true قبل الـ fetch، والزر معطّل ونصه Trying To Login ...، والرد يُفحص بـ res.ok، و finally يعيد الحالة.",
     "topics": [
       {
         "title": "تحميل حول الطلب",
-        "detail": "‏setIsLoading(true) قبل fetch و finally(() => setIsLoading(false)) في النهاية. الفترة بينهما هي بالضبط وقت انتظار الزائر."
+        "detail": "setIsLoading(true) قبل fetch و finally(() => setIsLoading(false)) في النهاية. الفترة بينهما هي بالضبط وقت انتظار الزائر."
       },
       {
         "title": "زر معطّل",
-        "detail": "‏disabled={isLoading} يمنع إرسالًا ثانيًا والطلب الأول ما زال يعمل، وهو ما كان سيرسل البيانات مرتين."
+        "detail": "disabled={isLoading} يمنع إرسالًا ثانيًا والطلب الأول ما زال يعمل، وهو ما كان سيرسل البيانات مرتين."
       },
       {
         "title": "تبديل النص",
-        "detail": "‏{isLoading ? \"Trying To Login ...\" : \"Login\"} يخبر الزائر بما يحدث دون إضافة عنصر آخر."
+        "detail": "{isLoading ? \"Trying To Login ...\" : \"Login\"} يخبر الزائر بما يحدث دون إضافة عنصر آخر."
       },
       {
         "title": "فشل الدخول خطأ HTTP",
-        "detail": "‏if (!res.ok) throw new Error(\"Failed To Login\")، نفس نمط طلب المستخدمين، فكلمة مرور خاطئة تصل إلى catch وتظهر رسالتها في فقرة الخطأ."
+        "detail": "if (!res.ok) throw new Error(\"Failed To Login\")، نفس نمط طلب المستخدمين، فكلمة مرور خاطئة تصل إلى catch وتظهر رسالتها في فقرة الخطأ."
       },
       {
         "title": "catch و finally معًا",
-        "detail": "‏catch يخزّن الرسالة، و finally ينظّف حالة التحميل، ويعود النموذج صالحًا في الحالتين."
+        "detail": "catch يخزّن الرسالة، و finally ينظّف حالة التحميل، ويعود النموذج صالحًا في الحالتين."
       }
     ],
     "instructorExamples": [
@@ -505,19 +505,19 @@
   },
   "68": {
     "title": "عرض المستخدم المسجل",
-    "summary": "الرد يصبح حالة: ‏loggedUser تبدأ null، وتستقبل كائن الرد، وما دامت مضبوطة يعيد الـ component كارت ترحيب بدل النموذج.",
+    "summary": "الرد يصبح حالة: loggedUser تبدأ null، وتستقبل كائن الرد، وما دامت مضبوطة يعيد الـ component كارت ترحيب بدل النموذج.",
     "topics": [
       {
         "title": "حالة المستخدم",
-        "detail": "‏const [loggedUser, setLoggedUser] = useState(null). ‏null تعني لا أحد مسجل، وهي شيء مختلف عن كائن فارغ."
+        "detail": "const [loggedUser, setLoggedUser] = useState(null). null تعني لا أحد مسجل، وهي شيء مختلف عن كائن فارغ."
       },
       {
         "title": "من الرد",
-        "detail": "‏.then((data) => setLoggedUser(data)) يحل مكان console.log: نفس الكائن، لكنه الآن في يد الـ component."
+        "detail": ".then((data) => setLoggedUser(data)) يحل مكان console.log: نفس الكائن، لكنه الآن في يد الـ component."
       },
       {
         "title": "الخروج المبكر",
-        "detail": "‏if (loggedUser) يعيد كارت الترحيب قبل الوصول إلى النموذج، فالنموذج وواجهة المسجّل فرعان في component واحد."
+        "detail": "if (loggedUser) يعيد كارت الترحيب قبل الوصول إلى النموذج، فالنموذج وواجهة المسجّل فرعان في component واحد."
       },
       {
         "title": "قراءة الاسم",
@@ -543,7 +543,7 @@
   },
   "69": {
     "title": "الاحتفاظ بالدخول بعد التحديث",
-    "summary": "يحفظ الدخول عبر إعادة التحميل. الحالة تُهيّأ كسولًا من localStorage، ومعالج الدخول يحفظ كائن مستخدم صغيرًا هناك: ‏id و firstName، لا الرد كله.",
+    "summary": "يحفظ الدخول عبر إعادة التحميل. الحالة تُهيّأ كسولًا من localStorage، ومعالج الدخول يحفظ كائن مستخدم صغيرًا هناك: id و firstName، لا الرد كله.",
     "topics": [
       {
         "title": "لماذا يضيع الدخول",
@@ -551,19 +551,19 @@
       },
       {
         "title": "تهيئة كسولة",
-        "detail": "‏useState(() => { const savedUser = localStorage.getItem(\"userData\"); return savedUser ? JSON.parse(savedUser) : null; }). الدالة تعمل مرة واحدة، في أول عرض، فالقراءة تحدث قبل أول رسم."
+        "detail": "useState(() => { const savedUser = localStorage.getItem(\"userData\"); return savedUser ? JSON.parse(savedUser) : null; }). الدالة تعمل مرة واحدة، في أول عرض، فالقراءة تحدث قبل أول رسم."
       },
       {
         "title": "الحماية من null",
-        "detail": "‏getItem يعيد null عندما لا يوجد محفوظ، والشرط الثلاثي يتجاوز JSON.parse في تلك الحالة. ويطبع النص الخام والقيمة المقروءة لبيان الفرق."
+        "detail": "getItem يعيد null عندما لا يوجد محفوظ، والشرط الثلاثي يتجاوز JSON.parse في تلك الحالة. ويطبع النص الخام والقيمة المقروءة لبيان الفرق."
       },
       {
         "title": "الحفظ عند الدخول",
-        "detail": "‏localStorage.setItem(\"userData\", JSON.stringify(user)) حيث user هو { id: data.id, firstName: data.firstName }: ما تحتاجه الواجهة فقط، لا الرد كله."
+        "detail": "localStorage.setItem(\"userData\", JSON.stringify(user)) حيث user هو { id: data.id, firstName: data.firstName }: ما تحتاجه الواجهة فقط، لا الرد كله."
       },
       {
         "title": "التخزين نص",
-        "detail": "‏localStorage يخزّن نصوصًا فقط، فالكائنات تمر بـ JSON.stringify عند الدخول و JSON.parse عند القراءة."
+        "detail": "localStorage يخزّن نصوصًا فقط، فالكائنات تمر بـ JSON.stringify عند الدخول و JSON.parse عند القراءة."
       }
     ],
     "instructorExamples": [
@@ -581,19 +581,19 @@
   },
   "70": {
     "title": "تسجيل الخروج وتفريغ بيانات الحالة",
-    "summary": "تسجيل الخروج يغلق الدائرة: ‏logOut يحذف المستخدم المحفوظ، ويفرّغ الحقلين والخطأ، ويعيد loggedUser إلى null. وكارت الترحيب يأخذ زر Logout.",
+    "summary": "تسجيل الخروج يغلق الدائرة: logOut يحذف المستخدم المحفوظ، ويفرّغ الحقلين والخطأ، ويعيد loggedUser إلى null. وكارت الترحيب يأخذ زر Logout.",
     "topics": [
       {
         "title": "احذف المحفوظ",
-        "detail": "‏localStorage.removeItem(\"userData\") هو الجزء الذي يعيش بعد التحديث. بدونه يعيد التحميل القادم الدخول تلقائيًا."
+        "detail": "localStorage.removeItem(\"userData\") هو الجزء الذي يعيش بعد التحديث. بدونه يعيد التحميل القادم الدخول تلقائيًا."
       },
       {
         "title": "أعد ضبط حالة النموذج",
-        "detail": "‏setUsername(\"\") و setPassword(\"\") و setError(\"\"). الزائر التالي لا يرث اسم السابق ولا رسالة خطأ قديمة."
+        "detail": "setUsername(\"\") و setPassword(\"\") و setError(\"\"). الزائر التالي لا يرث اسم السابق ولا رسالة خطأ قديمة."
       },
       {
         "title": "العودة إلى null",
-        "detail": "‏setLoggedUser(null) يوقف الخروج المبكر، فيعيد الـ component عرض النموذج."
+        "detail": "setLoggedUser(null) يوقف الخروج المبكر، فيعيد الـ component عرض النموذج."
       },
       {
         "title": "الزر",
@@ -620,19 +620,19 @@
   },
   "71": {
     "title": "رفع حالة المستخدم إلى App",
-    "summary": "حالة المستخدم تنتقل من Login إلى App حتى تقرأها صفحات أخرى. ‏App تحمل الحالة مع تهيئة localStorage، وتمرّر loggedUser و setLoggedUser إلى Login، و loggedUser إلى About؛ و Login تحتفظ بحقول النموذج فقط.",
+    "summary": "حالة المستخدم تنتقل من Login إلى App حتى تقرأها صفحات أخرى. App تحمل الحالة مع تهيئة localStorage، وتمرّر loggedUser و setLoggedUser إلى Login، و loggedUser إلى About؛ و Login تحتفظ بحقول النموذج فقط.",
     "topics": [
       {
         "title": "لماذا نرفعها",
-        "detail": "‏Login صفحة واحدة، لكن الهيدر وصفحات أخرى تحتاج معرفة من المسجل. الحالة التي تقرأها مكوّنات متعددة مكانها أقرب أب مشترك، وهو App هنا."
+        "detail": "Login صفحة واحدة، لكن الهيدر وصفحات أخرى تحتاج معرفة من المسجل. الحالة التي تقرأها مكوّنات متعددة مكانها أقرب أب مشترك، وهو App هنا."
       },
       {
         "title": "الحالة تنتقل والتهيئة معها",
-        "detail": "‏App تأخذ نفس useState بالدالة التي تقرأ localStorage، فيبقى التحديث يعيد المستخدم قبل أول عرض."
+        "detail": "App تأخذ نفس useState بالدالة التي تقرأ localStorage، فيبقى التحديث يعيد المستخدم قبل أول عرض."
       },
       {
         "title": "Props نازلة ودالة صاعدة",
-        "detail": "‏<Login loggedUser={loggedUser} setLoggedUser={setLoggedUser} /> يعطي الصفحة القيمة وطريقة تغييرها. ‏Login لم تعد تملك المستخدم، بل تبلّغ عنه."
+        "detail": "<Login loggedUser={loggedUser} setLoggedUser={setLoggedUser} /> يعطي الصفحة القيمة وطريقة تغييرها. Login لم تعد تملك المستخدم، بل تبلّغ عنه."
       },
       {
         "title": "Login تصبح نموذجًا",
@@ -640,7 +640,7 @@
       },
       {
         "title": "About تقرأها",
-        "detail": "‏<About loggedUser={loggedUser} /> و About يعرض loggedUser.firstName. كما هو مكتوب بلا حماية، فزيارة /about وأنت خارج الحساب ترمي خطأ: هذا الفحص الناقص هو ما يُصلح بعدها."
+        "detail": "<About loggedUser={loggedUser} /> و About يعرض loggedUser.firstName. كما هو مكتوب بلا حماية، فزيارة /about وأنت خارج الحساب ترمي خطأ: هذا الفحص الناقص هو ما يُصلح بعدها."
       }
     ],
     "instructorExamples": [
