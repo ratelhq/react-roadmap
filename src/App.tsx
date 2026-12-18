@@ -44,7 +44,10 @@ const SECTION_INTRO: string[] = [
   'Showing the right thing at the right time: conditions, lists with map, keys, filtering and stats.',
   'Handling clicks and other events, passing arguments, the event object and propagation.',
   'Making components remember: useState, counters, toggles, styles from state and live filters.',
-  'Moving between pages: why routing, installing React Router, and your first routes, creating pages and linking them with Link, moving the courses into their own page, organizing CSS, highlighting the active link with NavLink, a Not Found page, multiple layouts with Outlet, and dynamic routes with the course details page.',
+  'Moving between pages: why routing, installing React Router, and your first routes, creating pages and linking them with Link, moving the courses into their own page, organizing CSS, highlighting the active link with NavLink, a Not Found page, multiple layouts with Outlet, dynamic routes with the course details page, handling a course that does not exist, and previous/next navigation.',
+  'After the render: useEffect, the dependency array, when an effect runs again, and keeping the tab title in step with the page state.',
+  'Data from the network: users from a local file, then a fetch request, with the loading, error and empty states and the card layout.',
+  'The user session: a login form and its validation, sending the data with POST, the login loading state, showing the logged-in user, keeping the session in localStorage, logging out, and lifting the state to App so the navbar follows it.',
 ]
 
 type CodeBlk = { file: string; lang: string; code: string }
@@ -253,7 +256,7 @@ export default function App() {
   const arMeta = arc?.arMeta ?? { sections: [] as string[], intros: [] as string[] }
   const loc = (e: Episode): Episode => (isAr && arEpisodes[e.episode] ? ({ ...e, ...arEpisodes[e.episode] } as Episode) : e)
   const secName = (i: number) => (isAr ? arMeta.sections[i] || sections[i].name : sections[i].name)
-  const secIntro = (i: number) => (isAr ? arMeta.intros[i] || SECTION_INTRO[i] : SECTION_INTRO[i])
+  const secIntro = (i: number) => (isAr ? arMeta.intros[i] || SECTION_INTRO[i] || '' : SECTION_INTRO[i] || '')
   const init = useMemo(load, [])
   const [done, setDone] = useState<Set<number>>(new Set(init.done))
   const [sec, setSec] = useState(Math.min(Math.max(init.section, 0), sections.length - 1))
