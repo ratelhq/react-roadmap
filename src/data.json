@@ -4,8 +4,8 @@
     "author": "Elzero Web School (Osama Elzero)",
     "language": "Arabic",
     "playlistUrl": "https://youtube.com/playlist?list=PLOORLoXkJA58",
-    "episodeCount": 54,
-    "totalDurationSeconds": 22476,
+    "episodeCount": 72,
+    "totalDurationSeconds": 28519,
     "courseProject": "A courses listing app built incrementally across the playlist: course cards rendered from a data file (map), layout with header/navbar/footer, stats dashboard (total/free/paid/special counts), and live search + type + special filters, plus side mini-apps (counter, name preview) teaching state and events.",
     "sources": "Per-episode content extracted from each video's full YouTube transcript (English auto-translation where available, original Arabic otherwise), cross-checked against video titles."
   },
@@ -56,7 +56,28 @@
       "name": "Routing",
       "episodeRange": [
         46,
-        54
+        56
+      ]
+    },
+    {
+      "name": "useEffect",
+      "episodeRange": [
+        57,
+        58
+      ]
+    },
+    {
+      "name": "Fetching Data",
+      "episodeRange": [
+        59,
+        63
+      ]
+    },
+    {
+      "name": "Login & Session",
+      "episodeRange": [
+        64,
+        72
       ]
     }
   ],
@@ -2229,6 +2250,805 @@
         "Opened several course cards and checked each page shows its own course"
       ],
       "note": "Original Arabic transcript read in full and checked against the instructor's published lesson code."
+    },
+    {
+      "episode": 55,
+      "title": "Handling Course Not Found",
+      "section": "Routing",
+      "videoId": "03kkJjvB1dM",
+      "url": "https://www.youtube.com/watch?v=03kkJjvB1dM",
+      "duration": "5:58",
+      "summary": "A practice lesson on the missing course case. He adds more courses to the data file and finishes the details page, then separates two different failures: /courses/sd has no route at all and falls through to Page Not Found, while /courses/105 matches the dynamic route and opens a page with no data. The fix is a guard that returns a Course Not Found block before the course is destructured.",
+      "topics": [
+        {
+          "title": "Practice before the new idea",
+          "detail": "He adds courses to src/data/courses.js, up to 20, with the full data shape, and builds the details page structure with its CSS. The CSS is not the point: what matters is reading the data correctly and knowing what to do when it is not there."
+        },
+        {
+          "title": "Two different not-found cases",
+          "detail": "/courses/sd matches no route, so the star route shows Page Not Found. /courses/105 does match /courses/:id, so the page opens normally, but courses.find returns undefined and the title comes out empty. One case is a page that does not exist, the other is data that does not exist inside a page that does."
+        },
+        {
+          "title": "The star route does not cover this",
+          "detail": "The * route only catches URLs that no route matched. A dynamic route that matched with a bad id is not a missing page, so it has to handle its own empty case."
+        },
+        {
+          "title": "A console message is not a fix",
+          "detail": "If the component returns nothing after failing to find the course, React renders nothing and the visitor sees a broken page. That branch has to return real content."
+        },
+        {
+          "title": "Guard before destructuring",
+          "detail": "The check goes before the destructuring, because destructuring undefined throws. if (!course) returns the not-found block, and the rest of the component runs only when a course was found."
+        },
+        {
+          "title": "The not-found block",
+          "detail": "A div with the class course-details-empty, an h1 reading Course Not Found, a paragraph explaining it, and a Link to /courses labelled Back To Courses so the visitor has a way out."
+        }
+      ],
+      "instructorExamples": [
+        "CourseDetails.jsx: if (!course) { return (<div className=\"course-details-empty\"><h1>Course Not Found</h1><p>...</p><Link to=\"/courses\">Back To Courses</Link></div>); }",
+        "The guard sits above const { title, description, ... } = course;",
+        "Tested /courses/105 and /courses/sd side by side to show the two outcomes."
+      ],
+      "projectSteps": [
+        "Added courses to src/data/courses.js up to 20 with the full data shape",
+        "Built the details page structure and its CSS",
+        "Opened /courses/105 and saw the page render with no title",
+        "Wrote the if (!course) guard before the destructuring",
+        "Returned the Course Not Found block with a Back To Courses link",
+        "Checked that /courses/sd still falls through to Page Not Found"
+      ],
+      "note": "The instructor added courses up to 20 in src/data/courses.js in this lesson. Original Arabic transcript and the instructor's published lesson code checked."
+    },
+    {
+      "episode": 56,
+      "title": "Navigate Between Courses",
+      "section": "Routing",
+      "videoId": "tWWqMHnJb50",
+      "url": "https://www.youtube.com/watch?v=tWWqMHnJb50",
+      "duration": "7:02",
+      "summary": "Adds previous and next navigation under the course details. findIndex gives the position of the current course inside the full courses array, and the neighbours are index - 1 and index + 1. A missing neighbour shows a disabled label instead of a link. The second half rebuilds the nav with its own CSS: a small label over the course title on each side.",
+      "topics": [
+        {
+          "title": "findIndex",
+          "detail": "courses.findIndex returns the position of the matching course, using the same comparison as find: course.id === Number(id). The position, not the object, is what makes previous and next possible."
+        },
+        {
+          "title": "Neighbours by index",
+          "detail": "const prevCourse = courses[courseIndex - 1] and const nextCourse = courses[courseIndex + 1]. On the first course the previous is undefined, on the last the next is undefined, so both ends need handling."
+        },
+        {
+          "title": "Link or disabled text",
+          "detail": "A ternary per side: prevCourse ? a Link to /courses/<prevCourse.id> : a span reading No Previous Course, and the same for the next side with No Next Course."
+        },
+        {
+          "title": "Order comes from the data, not from the list you came from",
+          "detail": "The index is taken from the full courses array, so opening a course from the free courses page or from a filtered list still gives the neighbours of the original order."
+        },
+        {
+          "title": "The final styled version",
+          "detail": "nav.course-navigation with two links, course-navigation-prev and course-navigation-next. Each link holds a span with the label (Previous Course, Next Course) and a strong with the neighbour title, and the missing side uses course-navigation-disabled with the same layout."
+        },
+        {
+          "title": "Clicking through",
+          "detail": "Following Next changes the URL and the page together: /courses/<next id>, new title, new description, new neighbours, and the same state for the previous link."
+        }
+      ],
+      "instructorExamples": [
+        "const courseIndex = courses.findIndex((course) => course.id === Number(id));",
+        "const prevCourse = courses[courseIndex - 1]; const nextCourse = courses[courseIndex + 1];",
+        "<Link className=\"course-navigation-link course-navigation-prev\" to={`/courses/${prevCourse.id}`}><span>Previous Course</span><strong>{prevCourse.title}</strong></Link>"
+      ],
+      "projectSteps": [
+        "Found the position of the current course with findIndex",
+        "Read the neighbours with courseIndex - 1 and courseIndex + 1",
+        "Rendered a link per side and a span when the neighbour does not exist",
+        "Moved the nav into nav.course-navigation with its CSS",
+        "Added the disabled classes for the first and last course",
+        "Clicked Previous and Next on a middle course and checked the page and the URL"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 57,
+      "title": "Understanding useEffect And Dependencies",
+      "section": "useEffect",
+      "videoId": "rfhL2HGlUaQ",
+      "url": "https://www.youtube.com/watch?v=rfhL2HGlUaQ",
+      "duration": "4:32",
+      "summary": "useEffect runs code after React renders, and its dependency array decides when that code runs again. He uses it to keep the browser tab title in step with the search field: the title becomes Courses when the search is empty and Searching For <word> otherwise, with [search] as the dependency.",
+      "topics": [
+        {
+          "title": "What the hook is for",
+          "detail": "Some work lives outside React's tree: the document title, a timer, a request. useEffect gives that work a place that runs after the render instead of during it."
+        },
+        {
+          "title": "The dependency array decides the timing",
+          "detail": "useEffect(callback, [search]) runs after the first render and again only when search changes. An empty array runs once. No second argument runs after every render. That array is the whole control."
+        },
+        {
+          "title": "The title effect",
+          "detail": "In Courses.jsx: document.title = search === \"\" ? \"Courses\" : `Searching For ${search}`, with [search] as the dependency. Typing changes the title on each keystroke, and clearing the field brings back Courses."
+        },
+        {
+          "title": "The import",
+          "detail": "useEffect comes from react next to useState. Without the import the page fails on the first render."
+        },
+        {
+          "title": "Where the course components live",
+          "detail": "The page imports Stats and Filter from src/components/courses/ after the lesson 49 reorganisation. If your files are still CoursesStats.jsx and CoursesFilter.jsx, move them into src/components/courses/ as Stats.jsx and Filter.jsx so the import paths match."
+        }
+      ],
+      "instructorExamples": [
+        "Courses.jsx: useEffect(() => { document.title = search === \"\" ? \"Courses\" : `Searching For ${search}`; }, [search]);",
+        "import { useEffect, useState } from \"react\";",
+        "import Stats from \"../components/courses/Stats\"; import Filter from \"../components/courses/Filter\";"
+      ],
+      "projectSteps": [
+        "Imported useEffect from react",
+        "Added the effect that writes document.title from the search value",
+        "Passed [search] as the dependency array",
+        "Typed in the search field and watched the tab title change",
+        "Checked the import paths of Stats and Filter after the folder reorganisation"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 58,
+      "title": "useEffect Hook Training",
+      "section": "useEffect",
+      "videoId": "3zyupS5nGMk",
+      "url": "https://www.youtube.com/watch?v=3zyupS5nGMk",
+      "duration": "2:43",
+      "summary": "A second effect, this time inside Stats.jsx: the tab title shows how many courses are currently displayed, with totalCourses as the dependency. The search effect in Courses.jsx has to be deleted first, otherwise both write the title and the last one wins.",
+      "topics": [
+        {
+          "title": "One effect, one owner",
+          "detail": "Two effects writing document.title fight over it. He removes the search effect from Courses.jsx, including useEffect from its import, and keeps a single effect in Stats.jsx."
+        },
+        {
+          "title": "The training effect",
+          "detail": "In Stats.jsx: useEffect(() => { document.title = `Total (${totalCourses})`; }, [totalCourses]). totalCourses is courses.length, so the effect runs when the displayed list changes size."
+        },
+        {
+          "title": "The test",
+          "detail": "With no filters the title shows the full count. Searching GitHub and then React, each returning one course, leaves the title at Total (1), because the count did not change."
+        },
+        {
+          "title": "Dependencies are values, not events",
+          "detail": "The effect reacts to the value of totalCourses, not to the act of searching. Two different searches that end with the same count are the same dependency value, so nothing re-runs."
+        }
+      ],
+      "instructorExamples": [
+        "Stats.jsx: useEffect(() => { document.title = `Total (${totalCourses})`; }, [totalCourses]);",
+        "const totalCourses = courses.length;",
+        "Courses.jsx: the old useEffect with document.title removed, and useEffect dropped from the react import."
+      ],
+      "projectSteps": [
+        "Removed the search effect from Courses.jsx and from its import",
+        "Added an effect inside Stats.jsx writing Total (count) to the title",
+        "Passed [totalCourses] as the dependency",
+        "Searched for two different words that each return one course",
+        "Confirmed the title stayed at Total (1)"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 59,
+      "title": "Display Users From Local Data",
+      "section": "Fetching Data",
+      "videoId": "f2EgDm6sCKY",
+      "url": "https://www.youtube.com/watch?v=f2EgDm6sCKY",
+      "duration": "3:59",
+      "summary": "Starts the users part of the project with a local data file: five users with id, firstName, email and age, a Users page that maps them into a block each, the /users route inside the master layout, and a link in the navbar.",
+      "topics": [
+        {
+          "title": "The data file",
+          "detail": "src/data/users.js exports an array of five users, each with id, firstName, email and age. Same shape as the courses file: plain JavaScript, imported where needed."
+        },
+        {
+          "title": "The Users page",
+          "detail": "Users.jsx imports the array and maps it: one div per user with key={user.id}, an h2 with firstName and a paragraph with the age."
+        },
+        {
+          "title": "The route",
+          "detail": "A new /users route inside the MasterLayout route in App.jsx, so the page keeps the header, navbar and footer."
+        },
+        {
+          "title": "The navbar link",
+          "detail": "A Users link is added between Courses and Register, using the same NavLink as the other entries."
+        },
+        {
+          "title": "What is not shown yet",
+          "detail": "The email is in the data but not printed. The page is a plain list on purpose: the next lessons replace this file with a request and then style the list."
+        }
+      ],
+      "instructorExamples": [
+        "src/data/users.js: { id: 1, firstName: \"Osama\", email: \"...\", age: 42 }",
+        "<Route path=\"/users\" element={<Users />} /> inside the MasterLayout route.",
+        "Users.jsx: users.map((user) => (<div key={user.id}><h2>{user.firstName}</h2><p>Age: {user.age}</p></div>))"
+      ],
+      "projectSteps": [
+        "Created src/data/users.js with five users",
+        "Created pages/Users.jsx that imports the array and maps it",
+        "Added the /users route inside the master layout",
+        "Added the Users link to the navbar",
+        "Opened /users and checked the five names and ages"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 60,
+      "title": "Fetch Users From Fake API",
+      "section": "Fetching Data",
+      "videoId": "LG_o3hMJqPY",
+      "url": "https://www.youtube.com/watch?v=LG_o3hMJqPY",
+      "duration": "7:58",
+      "summary": "The local array is replaced by a request. users becomes state, an effect with an empty dependency array fetches https://fooapi.com/api/users once, and the answer is read with res.json() and then data.data, because the list arrives wrapped in a data property. The API fields are not the same as the local file: name and lastname instead of firstName, plus gender.",
+      "topics": [
+        {
+          "title": "State instead of an import",
+          "detail": "const [users, setUsers] = useState([]) replaces the import. The page renders before the data exists, so the starting value is an empty list and the map runs on nothing."
+        },
+        {
+          "title": "The effect that runs once",
+          "detail": "useEffect(() => { fetch(...).then(...).then(...) }, []) with an empty dependency array: the request goes out after the first render and not again."
+        },
+        {
+          "title": "Reading the response",
+          "detail": "fetch returns a Response, not data. res.json() parses the body and returns a promise, and the next then receives the parsed object."
+        },
+        {
+          "title": "The data property",
+          "detail": "The API answers with an object holding the list under data, so the call is setUsers(data.data). Passing the whole object would put an object where map expects an array."
+        },
+        {
+          "title": "New field names",
+          "detail": "The API user has name, lastname, age and gender. The card prints user.name and user.age and adds gender, because the fields differ from the local file."
+        }
+      ],
+      "instructorExamples": [
+        "const [users, setUsers] = useState([]);",
+        "useEffect(() => { fetch('https://fooapi.com/api/users').then(res => res.json()).then(data => setUsers(data.data)); }, []);",
+        "The local import of ../data/users is commented out."
+      ],
+      "projectSteps": [
+        "Replaced the local import with users state",
+        "Added an effect with an empty dependency array",
+        "Fetched the users endpoint and parsed the JSON",
+        "Set the state from data.data",
+        "Updated the printed fields to name, age and gender",
+        "Opened /users and checked the list comes from the network"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 61,
+      "title": "Show Loading State While Fetching",
+      "section": "Fetching Data",
+      "videoId": "e7U7HrG_6QU",
+      "url": "https://www.youtube.com/watch?v=e7U7HrG_6QU",
+      "duration": "5:00",
+      "summary": "A loading state so the page does not look empty while the request is in flight: isLoading starts true, the page shows Users Is Loading ... while it is true, and the request sets it to false once the data is in state.",
+      "topics": [
+        {
+          "title": "The third piece of state",
+          "detail": "const [isLoading, setIsLoading] = useState(true). It starts true because the request starts on the first render."
+        },
+        {
+          "title": "What the visitor sees",
+          "detail": "A paragraph reading Users Is Loading ... rendered only while isLoading is true, above the list."
+        },
+        {
+          "title": "Turning it off",
+          "detail": "Inside the second then, after setUsers(data.data), the call setIsLoading(false) runs. Both updates happen in the same tick, so the list appears already filled."
+        },
+        {
+          "title": "Why the starting value matters",
+          "detail": "Starting at false would show the empty state for a moment before the data arrives. Starting at true tells the truth about the first render."
+        }
+      ],
+      "instructorExamples": [
+        "const [isLoading, setIsLoading] = useState(true);",
+        "{isLoading && <p>Users Is Loading ...</p>}",
+        ".then(data => { setUsers(data.data); setIsLoading(false); })"
+      ],
+      "projectSteps": [
+        "Added the isLoading state with a true starting value",
+        "Rendered the loading paragraph behind the state",
+        "Set the state to false after the users were stored",
+        "Reloaded /users and watched the loading line before the cards"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 62,
+      "title": "Handle Errors While Fetching",
+      "section": "Fetching Data",
+      "videoId": "FjGvKcqEwfo",
+      "url": "https://www.youtube.com/watch?v=FjGvKcqEwfo",
+      "duration": "8:05",
+      "summary": "Error handling around the request. fetch does not reject on an HTTP error status, so the code checks res.ok and throws an Error inside the first then. catch receives it and stores problem.message in an error state, and finally ends the loading state whatever happened.",
+      "topics": [
+        {
+          "title": "fetch does not fail on 404",
+          "detail": "A response with status 404 or 500 still resolves the promise. Without a check, the code goes on and tries to parse an error body as if it were the users."
+        },
+        {
+          "title": "res.ok",
+          "detail": "res.ok is true for 2xx statuses. When it is false the code throws new Error(\"Failed To Load Users\") inside the then, which turns a bad response into a rejected promise."
+        },
+        {
+          "title": "The error state",
+          "detail": "const [error, setError] = useState(\"\"). The catch stores problem.message, and a paragraph with Error: {error} renders only when the string is not empty."
+        },
+        {
+          "title": "Inspecting the error",
+          "detail": "He logs problem, typeof problem and problem.message in the catch: an Error object, not a string, which is why the message is read from .message."
+        },
+        {
+          "title": "finally",
+          "detail": "finally(() => setIsLoading(false)) runs on success and on failure, so the loading line can never stay on screen after a failed request."
+        }
+      ],
+      "instructorExamples": [
+        "if (!res.ok) { throw new Error(\"Failed To Load Users\"); }",
+        ".catch((problem) => { console.log(problem); console.log(typeof problem); console.log(problem.message); setError(problem.message); })",
+        ".finally(() => setIsLoading(false))"
+      ],
+      "projectSteps": [
+        "Checked res.ok inside the first then",
+        "Threw an Error with a readable message",
+        "Added the error state and the catch that fills it",
+        "Rendered the error paragraph",
+        "Moved setIsLoading(false) into finally",
+        "Broke the endpoint on purpose and read the three console lines"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 63,
+      "title": "Handle Empty Users List",
+      "section": "Fetching Data",
+      "videoId": "_HOhJJyaj4E",
+      "url": "https://www.youtube.com/watch?v=_HOhJJyaj4E",
+      "duration": "4:19",
+      "summary": "The third state of the page: a successful request that returns nobody. The condition !isLoading && !error && users.length === 0 shows No Users To Show, and the list gets its card styling: a grid, an article per user, and a description list for age and gender.",
+      "topics": [
+        {
+          "title": "Three states, one page",
+          "detail": "Loading, error and empty are three different outcomes and each needs its own message. A page that only handles success shows a blank area for the other two."
+        },
+        {
+          "title": "The empty condition",
+          "detail": "{!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}. All three checks together, so the message cannot appear while the request is still running or after an error."
+        },
+        {
+          "title": "The card markup",
+          "detail": "Each user becomes an article.user-card with a header holding the name and lastname, then a dl with two rows: Age and Gender."
+        },
+        {
+          "title": "The styling",
+          "detail": "users.css adds the grid: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) so the cards fill the row on desktop and stack on a phone, with a top border and a hover shadow."
+        },
+        {
+          "title": "Name and lastname",
+          "detail": "The API sends the two parts separately, so the card prints {user.name} {user.lastname} inside one h2."
+        }
+      ],
+      "instructorExamples": [
+        "{!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}",
+        "<article className=\"user-card\" key={user.id}> ... <dl className=\"user-card-details\"> ... </dl></article>",
+        "grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));"
+      ],
+      "projectSteps": [
+        "Added the empty condition with all three checks",
+        "Rebuilt the card as an article with a header and a dl",
+        "Printed name and lastname together",
+        "Added users.css and imported it in the page",
+        "Tested the grid on a wide and a narrow window"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 64,
+      "title": "Create Login Form",
+      "section": "Login & Session",
+      "videoId": "2mqOtmP2vYA",
+      "url": "https://www.youtube.com/watch?v=2mqOtmP2vYA",
+      "duration": "5:31",
+      "summary": "A login page: the /login route inside the master layout, a navbar link, and a form with two controlled inputs. onSubmit calls preventDefault so the browser does not reload the page. The second half adds the card layout from login.css.",
+      "topics": [
+        {
+          "title": "Route and link",
+          "detail": "pages/Login.jsx is imported in App.jsx and placed on /login inside the MasterLayout route, and the navbar gets a Login link next to Users."
+        },
+        {
+          "title": "Controlled inputs",
+          "detail": "username and password are state. Each input has value={...} and onChange={(event) => setUsername(event.target.value)}, so React holds the value and the field cannot drift from the state."
+        },
+        {
+          "title": "preventDefault",
+          "detail": "The form's onSubmit calls event.preventDefault() first. Without it the browser submits the form the classic way and reloads the page."
+        },
+        {
+          "title": "Labels and ids",
+          "detail": "Each input has an id and the label points at it with htmlFor, so clicking the label focuses the field and a screen reader reads the pair together."
+        },
+        {
+          "title": "autoComplete",
+          "detail": "username and current-password let the browser fill the fields correctly. The password field uses current-password here because this is a login, not a signup."
+        },
+        {
+          "title": "The styled version",
+          "detail": "login.css adds login-page, login-form, login-heading, login-field and login-button: a centered card with a heading, a placeholder per field, a focus ring and a full-width button, plus a small-screen rule."
+        }
+      ],
+      "instructorExamples": [
+        "<form className=\"login-form\" onSubmit={(event) => event.preventDefault()}>",
+        "<input type=\"text\" id=\"username\" autoComplete=\"username\" value={username} onChange={(event) => setUsername(event.target.value)} />",
+        "<input type=\"password\" id=\"password\" autoComplete=\"current-password\" value={password} onChange={(event) => setPassword(event.target.value)} />"
+      ],
+      "projectSteps": [
+        "Created pages/Login.jsx with two controlled inputs",
+        "Added the /login route inside the master layout",
+        "Added the Login link to the navbar",
+        "Stopped the default submit with preventDefault",
+        "Added login.css and rebuilt the form as a card",
+        "Typed in both fields and checked the state follows the text"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 65,
+      "title": "Validate Login Form",
+      "section": "Login & Session",
+      "videoId": "e-Vftd4R9Rs",
+      "url": "https://www.youtube.com/watch?v=e-Vftd4R9Rs",
+      "duration": "5:22",
+      "summary": "Validation before anything is sent: handleSubmit moves out of the JSX, clears the previous error, and stops with Username & Password Cant Be Empty when either field is empty after trim. The message renders in a paragraph with the class login-error.",
+      "topics": [
+        {
+          "title": "A named handler",
+          "detail": "handleSubmit(e) is defined inside the component and passed as onSubmit={handleSubmit}. The form gets easier to read and the logic has a name."
+        },
+        {
+          "title": "Clear the old error first",
+          "detail": "setError(\"\") at the top of the handler. Without it a stale message stays on screen after the visitor fixes the field."
+        },
+        {
+          "title": "trim",
+          "detail": "username.trim() === \"\" treats spaces as empty, so a field holding a single space cannot pass."
+        },
+        {
+          "title": "Early return",
+          "detail": "When the check fails the handler sets the message and returns, so nothing after it runs. That return is what makes it validation and not a warning."
+        },
+        {
+          "title": "The error element",
+          "detail": "{error && <p className=\"login-error\">{error}</p>} placed above the button, so the message appears in the same place every time."
+        }
+      ],
+      "instructorExamples": [
+        "function handleSubmit(e) { e.preventDefault(); setError(\"\"); if (username.trim() === \"\" || password.trim() === \"\") { setError(\"Username & Password Cant Be Empty\"); return; } }",
+        "<form className=\"login-form\" onSubmit={handleSubmit}>",
+        "{error && <p className=\"login-error\">{error}</p>}"
+      ],
+      "projectSteps": [
+        "Moved the submit logic into a handleSubmit function",
+        "Cleared the error at the start of the handler",
+        "Checked both fields with trim",
+        "Returned early when a field was empty",
+        "Rendered the message above the button",
+        "Submitted an empty form and then a form with spaces only"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 66,
+      "title": "Send Login Data With POST",
+      "section": "Login & Session",
+      "videoId": "sVEzsWaDf6k",
+      "url": "https://www.youtube.com/watch?v=sVEzsWaDf6k",
+      "duration": "5:41",
+      "summary": "The form now posts. After the validation passes, fetch sends the credentials to https://dummyjson.com/auth/login with method POST, a JSON content-type header and JSON.stringify({ username, password }) as the body, and the answer is parsed and logged.",
+      "topics": [
+        {
+          "title": "The three parts of a POST",
+          "detail": "A method, headers with Content-Type: application/json, and a body. A GET sends nothing, so without all three the server cannot read the credentials."
+        },
+        {
+          "title": "JSON.stringify",
+          "detail": "The body has to be text, not an object. JSON.stringify({ username, password }) turns the two state values into the JSON the API expects."
+        },
+        {
+          "title": "Reading the answer",
+          "detail": "res.json() parses the response, and the next then logs it. The log comes first: seeing the shape is what makes the next step possible."
+        },
+        {
+          "title": "The endpoint",
+          "detail": "dummyjson.com/auth/login is a public test API that accepts a username and password and answers with a user object, so the lesson can run without a backend."
+        },
+        {
+          "title": "Where it sits",
+          "detail": "The fetch call goes after the validation block, so an empty form never reaches the network."
+        }
+      ],
+      "instructorExamples": [
+        "fetch('https://dummyjson.com/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) })",
+        ".then(res => res.json()).then(console.log);",
+        "The call sits below the trim check and its return."
+      ],
+      "projectSteps": [
+        "Added the fetch call after the validation block",
+        "Set method to POST and the JSON content type",
+        "Sent username and password through JSON.stringify",
+        "Parsed the answer with res.json()",
+        "Logged the answer and read its fields in the console"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 67,
+      "title": "Handle Login Loading State",
+      "section": "Login & Session",
+      "videoId": "BalH_JG-ARY",
+      "url": "https://www.youtube.com/watch?v=BalH_JG-ARY",
+      "duration": "4:48",
+      "summary": "The button tells the truth while the request runs: isLoading goes true before the fetch, the button is disabled and its label becomes Trying To Login ..., the response is checked with res.ok, and finally puts the state back.",
+      "topics": [
+        {
+          "title": "Loading around a request",
+          "detail": "setIsLoading(true) right before fetch and finally(() => setIsLoading(false)) at the end. The window between them is exactly the time the visitor is waiting."
+        },
+        {
+          "title": "A disabled button",
+          "detail": "disabled={isLoading} blocks a second submit while the first is still in flight, which would otherwise send the credentials twice."
+        },
+        {
+          "title": "The label swap",
+          "detail": "{isLoading ? \"Trying To Login ...\" : \"Login\"} tells the visitor what is happening without adding another element."
+        },
+        {
+          "title": "A failed login is an HTTP error",
+          "detail": "if (!res.ok) throw new Error(\"Failed To Login\"), the same pattern as the users request, so a wrong password lands in catch and shows the message in the error paragraph."
+        },
+        {
+          "title": "catch and finally together",
+          "detail": "catch stores the message, finally clears the loading state, and the form comes back usable either way."
+        }
+      ],
+      "instructorExamples": [
+        "setIsLoading(true); fetch(...).then(res => { if (!res.ok) throw new Error(\"Failed To Login\"); return res.json(); }).then(console.log).catch((problem) => setError(problem.message)).finally(() => setIsLoading(false))",
+        "<button className=\"login-button\" type=\"submit\" disabled={isLoading}>{isLoading ? \"Trying To Login ...\" : \"Login\"}</button>",
+        "const [isLoading, setIsLoading] = useState(false);"
+      ],
+      "projectSteps": [
+        "Added the isLoading state starting at false",
+        "Set it to true before the request",
+        "Disabled the button and swapped its label",
+        "Threw on a failed response",
+        "Cleared the loading state in finally",
+        "Tried a wrong password and read the message"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 68,
+      "title": "Display Logged In User",
+      "section": "Login & Session",
+      "videoId": "hN_iyNLQg-o",
+      "url": "https://www.youtube.com/watch?v=hN_iyNLQg-o",
+      "duration": "4:06",
+      "summary": "The answer becomes state: loggedUser starts null, receives the response object, and while it is set the component returns a welcome card instead of the form.",
+      "topics": [
+        {
+          "title": "The user state",
+          "detail": "const [loggedUser, setLoggedUser] = useState(null). Null means nobody is logged in, which is a different thing from an empty object."
+        },
+        {
+          "title": "From the response",
+          "detail": ".then((data) => setLoggedUser(data)) replaces the console.log: the same object, now held by the component."
+        },
+        {
+          "title": "Early return",
+          "detail": "if (loggedUser) returns the welcome card before the form is reached, so the form and the logged-in view are two branches of one component."
+        },
+        {
+          "title": "Reading the name",
+          "detail": "The card prints Welcome Back {loggedUser.firstName}. The first name comes from the API answer, not from the username field the visitor typed."
+        },
+        {
+          "title": "What is missing",
+          "detail": "There is no way back to the form yet: no logout. That is the next step, and it needs the stored user first."
+        }
+      ],
+      "instructorExamples": [
+        "const [loggedUser, setLoggedUser] = useState(null);",
+        ".then((data) => setLoggedUser(data))",
+        "if (loggedUser) { return (<div className=\"login-page\"><div className=\"login-form\"><div className=\"login-heading\"><h1>Welcome Back {loggedUser.firstName}</h1><p>You Have Been Logged In</p></div></div></div>); }"
+      ],
+      "projectSteps": [
+        "Added the loggedUser state starting at null",
+        "Stored the answer in it instead of logging it",
+        "Returned the welcome card when a user is set",
+        "Printed the first name from the answer",
+        "Logged in with the test credentials and checked the card"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 69,
+      "title": "Persist Login After Refresh",
+      "section": "Login & Session",
+      "videoId": "H_RE2oIgL-M",
+      "url": "https://www.youtube.com/watch?v=H_RE2oIgL-M",
+      "duration": "7:47",
+      "summary": "Keeps the login across a refresh. The state is initialised lazily from localStorage, and the login handler saves a small user object there: id and firstName, not the whole answer.",
+      "topics": [
+        {
+          "title": "Why the login disappears",
+          "detail": "State lives in memory. A refresh throws the component away and starts again with the initial value, so the user is logged out."
+        },
+        {
+          "title": "A lazy initial state",
+          "detail": "useState(() => { const savedUser = localStorage.getItem(\"userData\"); return savedUser ? JSON.parse(savedUser) : null; }). The function runs once, on the first render, so the read happens before the first paint."
+        },
+        {
+          "title": "The null guard",
+          "detail": "getItem returns null when nothing is saved, and the ternary skips JSON.parse in that case. It also logs the raw string and the parsed value to show the difference."
+        },
+        {
+          "title": "Saving on login",
+          "detail": "localStorage.setItem(\"userData\", JSON.stringify(user)) where user is { id: data.id, firstName: data.firstName }: only what the interface needs, not the whole response."
+        },
+        {
+          "title": "Storage is text",
+          "detail": "localStorage only stores strings, so objects go through JSON.stringify on the way in and JSON.parse on the way out."
+        }
+      ],
+      "instructorExamples": [
+        "const [loggedUser, setLoggedUser] = useState(() => { const savedUser = localStorage.getItem(\"userData\"); return savedUser ? JSON.parse(savedUser) : null; });",
+        "const user = { id: data.id, firstName: data.firstName }; localStorage.setItem(\"userData\", JSON.stringify(user)); setLoggedUser(user);",
+        "console.log(savedUser); console.log(JSON.parse(savedUser));"
+      ],
+      "projectSteps": [
+        "Replaced the plain initial value with a function that reads localStorage",
+        "Guarded the parse against a missing value",
+        "Saved { id, firstName } after a successful login",
+        "Refreshed the page and stayed logged in",
+        "Cleared the storage in the browser tools and refreshed again"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 70,
+      "title": "Handle Logout and Empty State Data",
+      "section": "Login & Session",
+      "videoId": "lrYC0kTVWxo",
+      "url": "https://www.youtube.com/watch?v=lrYC0kTVWxo",
+      "duration": "4:15",
+      "summary": "Logout closes the loop: logOut removes the saved user, empties the form fields and the error, and sets loggedUser back to null. The welcome card gets a Logout button.",
+      "topics": [
+        {
+          "title": "Remove the saved user",
+          "detail": "localStorage.removeItem(\"userData\") is the part that survives the refresh. Without it the next reload logs the user back in."
+        },
+        {
+          "title": "Reset the form state",
+          "detail": "setUsername(\"\"), setPassword(\"\") and setError(\"\"). The next visitor does not inherit the previous name or a stale error message."
+        },
+        {
+          "title": "Back to null",
+          "detail": "setLoggedUser(null) flips the early return off, so the component renders the form again."
+        },
+        {
+          "title": "The button",
+          "detail": "A plain button inside the logged-in card calls logOut. It is not a form submit, so no preventDefault is needed."
+        },
+        {
+          "title": "Everything the login wrote, the logout undoes",
+          "detail": "State, storage and the form are cleared in one function. Missing any of the three leaves the page in a state that does not match reality."
+        }
+      ],
+      "instructorExamples": [
+        "function logOut() { localStorage.removeItem(\"userData\"); setUsername(\"\"); setPassword(\"\"); setError(\"\"); setLoggedUser(null); }",
+        "<button onClick={logOut}>Logout</button> inside the welcome card.",
+        "The form fields come back empty after a logout."
+      ],
+      "projectSteps": [
+        "Added the logOut function",
+        "Removed the saved user from localStorage",
+        "Emptied the two fields and the error",
+        "Set loggedUser back to null",
+        "Added the Logout button to the welcome card",
+        "Logged out, refreshed and confirmed the form came back empty"
+      ],
+      "note": "The instructor's published lesson code checked."
+    },
+    {
+      "episode": 71,
+      "title": "Lift User State To App",
+      "section": "Login & Session",
+      "videoId": "FyLS7qEWX58",
+      "url": "https://www.youtube.com/watch?v=FyLS7qEWX58",
+      "duration": "6:19",
+      "summary": "The user state moves from Login up to App so other pages can read it. App holds the state with the localStorage initialiser, passes loggedUser and setLoggedUser to Login, and loggedUser to About; Login keeps only the form fields.",
+      "topics": [
+        {
+          "title": "Why lift it",
+          "detail": "Login is one page, but the header and other pages also need to know who is logged in. State that several components read belongs in their closest common parent, here App."
+        },
+        {
+          "title": "The state moves, the initialiser follows",
+          "detail": "App gets the same useState with the function that reads localStorage, so a refresh still restores the user before the first render."
+        },
+        {
+          "title": "Props down, callback up",
+          "detail": "<Login loggedUser={loggedUser} setLoggedUser={setLoggedUser} /> gives the page the value and the way to change it. Login no longer owns the user, it reports it."
+        },
+        {
+          "title": "Login becomes a form",
+          "detail": "Inside Login the user state is gone; it keeps username, password, error and isLoading, and calls setLoggedUser after a successful login and in logOut."
+        },
+        {
+          "title": "About reads it",
+          "detail": "<About loggedUser={loggedUser} /> and About prints loggedUser.firstName. As written there is no guard, so visiting /about while logged out throws: that missing check is the thing to fix next."
+        }
+      ],
+      "instructorExamples": [
+        "App.jsx: const [loggedUser, setLoggedUser] = useState(() => { const savedUser = localStorage.getItem(\"userData\"); return savedUser ? JSON.parse(savedUser) : null; });",
+        "<Route path=\"/login\" element={<Login loggedUser={loggedUser} setLoggedUser={setLoggedUser} />} />",
+        "About.jsx: function About({ loggedUser }) { return <h2>About Page Hello, {loggedUser.firstName}</h2>; }"
+      ],
+      "projectSteps": [
+        "Moved loggedUser and its localStorage initialiser into App",
+        "Passed loggedUser and setLoggedUser to the Login route",
+        "Removed the user state from Login",
+        "Passed loggedUser to About and printed the first name",
+        "Logged in, opened /about, and checked the name follows the session",
+        "Opened /about logged out and saw the error the missing guard causes"
+      ],
+      "note": "The instructor's published lesson code checked. The unguarded loggedUser.firstName in About is in that code."
+    },
+    {
+      "episode": 72,
+      "title": "Update Navbar Based On Login Status",
+      "section": "Login & Session",
+      "videoId": "qwSf7FsOU0g",
+      "url": "https://www.youtube.com/watch?v=qwSf7FsOU0g",
+      "duration": "7:18",
+      "summary": "The navbar follows the session: with the user state lifted to App in lesson 71, the navbar can read it and show Login only while nobody is logged in, with the logged-in state replacing it.",
+      "topics": [
+        {
+          "title": "The navbar as a consumer",
+          "detail": "The navbar is rendered inside MasterLayout, so the lifted state reaches it as a prop: App to the layout, the layout to the navbar."
+        },
+        {
+          "title": "One condition, two states",
+          "detail": "A logged-out visitor sees Login; a logged-in one sees the session state instead. The condition is the same loggedUser that the login page writes."
+        },
+        {
+          "title": "No new state",
+          "detail": "The lesson adds no state of its own. Everything it shows comes from the state lifted in lesson 71, which is the point of lifting it."
+        },
+        {
+          "title": "Keeping the logout in reach",
+          "detail": "Logout already exists on the login page. Once the navbar knows the user, the same logOut can live where the session is visible on every page."
+        }
+      ],
+      "instructorExamples": [
+        "Navbar receives the user through MasterLayout: App -> MasterLayout -> Navbar.",
+        "The Login link is rendered only when loggedUser is null.",
+        "The same setLoggedUser / logOut is reused for the navbar state."
+      ],
+      "projectSteps": [
+        "Passed the user state from App through MasterLayout to Navbar",
+        "Read it in the navbar and rendered Login only when it is null",
+        "Checked the navbar after a login and after a logout",
+        "Refreshed the page and confirmed the navbar matched the restored session"
+      ],
+      "note": "The instructor's lesson code for this episode was not published on elzero.org when this entry was written (the course page stops at lesson 71). The points above are read from the lesson title and from the state lifted in lesson 71; check the video before relying on exact names."
     }
   ]
 }

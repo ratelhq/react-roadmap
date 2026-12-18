@@ -969,5 +969,85 @@
         "code": []
       }
     ]
+  },
+  {
+    "slug": "dynamic-routes-and-course-details",
+    "from": 53,
+    "to": 56,
+    "section": 6,
+    "tasks": [
+      {
+        "ar": [
+          "كمل على تطبيق الكورسات من آخر تكليف في قسم Routing, Pages And Layouts ونفذ التكليفات بالترتيب",
+          "ضيف رابط View Details في CourseCard يفتح تفاصيل الكورس باستخدام الـ id بتاعه من غير إعادة تحميل الصفحة",
+          "خلي الضغط على الرابط يفتح التفاصيل من غير طباعة رسالة الكارت في الـ Console",
+          "اعمل مسار واحد /courses/:id جوة LearningLayout واعرض رقم الكورس في صفحة CourseDetails مع رابط Back To Courses",
+          "جرب Practice Plan وافتح الكورس الوحيد في النتيجة ولاحظ إن الرابط هو /courses/4 رغم إن الكارت ظاهر في أول القائمة",
+          "جرب الرابط من صفحات All Courses و Free Courses و Practice Courses"
+        ],
+        "en": [
+          "Continue on the courses app from the last assignment in Routing, Pages And Layouts, and do this section's assignments in order",
+          "Add a View Details link in CourseCard that opens the course details using its id, without reloading the page",
+          "Make the link open the details without printing the card message in the Console",
+          "Add one route /courses/:id inside LearningLayout and show the course id on the CourseDetails page with a Back To Courses link",
+          "Try Practice Plan, open the single course in the result and notice the URL is /courses/4 even though the card is first in the list",
+          "Try the link from the All Courses, Free Courses and Practice Courses pages"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "بدل رقم الكورس اعرض بياناته من ملف src/data/courses.js باستخدام الـ id الموجود في الرابط",
+          "اعرض اسم الكورس والوصف وعدد الدروس وهل فيه تكليفات ولا لأ وخلي عبارة Special Course تظهر للكورس المميز فقط",
+          "اعرض السعر بالجنيه زي 120 EGP ولو الكورس مجاني اعرض Free",
+          "جرب /courses/2 وتأكد إنك شايف بيانات كورس CSS وسعره وعدد دروسه",
+          "افتح /courses/4 واعرض No Description Available مكان الوصف الناقص من غير تعديل البيانات",
+          "خلي تنسيقات التفاصيل في ملف خاص بالصفحة"
+        ],
+        "en": [
+          "Instead of the course id, show its data from src/data/courses.js using the id in the URL",
+          "Show the course name, description, lesson count and whether it has assignments, and show Special Course only for the special course",
+          "Show the price in pounds like 120 EGP, and Free when the course is free",
+          "Try /courses/2 and confirm you see the CSS course data, its price and its lesson count",
+          "Open /courses/4 and show No Description Available in place of the missing description, without editing the data",
+          "Keep the details styles in a file of their own for the page"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "لو المستخدم فتح /courses/999 أو /courses/abc اعرض عنوان Course Not Found ورسالة تساعده يرجع للقائمة ورابط Back To Courses",
+          "خلي الهيدر والفوتر ظاهرين في حالة الكورس غير الموجود",
+          "جرب /courses/free و /courses/practice واتأكد إن كل رابط لسه بيفتح القائمة الخاصة بيه",
+          "جرب مسار مش موجود زي /unknown واتأكد إنك شايف Page Not Found بنفس التصميم البسيط من القسم السابق"
+        ],
+        "en": [
+          "If the visitor opens /courses/999 or /courses/abc, show a Course Not Found heading, a message that helps them back to the list, and a Back To Courses link",
+          "Keep the header and footer visible on the not-found course page",
+          "Try /courses/free and /courses/practice and confirm each link still opens its own list",
+          "Try a route that does not exist such as /unknown and confirm you see Page Not Found in the same simple layout as the previous section"
+        ],
+        "code": []
+      },
+      {
+        "ar": [
+          "ضيف تحت بيانات الكورس رابط للكورس السابق ورابط للكورس التالي واكتب اسم الكورس مع اتجاه التنقل",
+          "اعتمد على ترتيب الكورسات في الملف الأصلي حتى لو المستخدم فتح التفاصيل من قائمة مفلترة",
+          "جرب كورس CSS ولاحظ إن السابق هو HTML والتالي هو JavaScript",
+          "خلي رابط السابق يختفي في أول كورس ورابط التالي يختفي في آخر كورس",
+          "افتح React من صفحة الكورسات المجانية واضغط Previous واتأكد إنك وصلت لكورس JavaScript وإن بيانات الصفحة والرابط اتغيروا مع بعض",
+          "جرب زر الرجوع في المتصفح وبعدها رابط Back To Courses"
+        ],
+        "en": [
+          "Under the course data, add a link to the previous course and a link to the next one, with the course name and the direction of travel",
+          "Use the order of the courses in the original file even when the visitor opened the details from a filtered list",
+          "Try the CSS course and notice the previous is HTML and the next is JavaScript",
+          "Hide the previous link on the first course and the next link on the last course",
+          "Open React from the free courses page, press Previous and confirm you reach the JavaScript course and that the page and the URL changed together",
+          "Try the browser back button and then the Back To Courses link"
+        ],
+        "code": []
+      }
+    ]
   }
 ]
